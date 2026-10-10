@@ -1,0 +1,2909 @@
+{
+  "version": 2,
+  "id": "fellowship-echo",
+  "title": "The Misfiled Heirloom",
+  "seed": "road-3018",
+  "stages": [
+    {
+      "name": "Mosswick",
+      "biome": "meadow",
+      "steps": 32,
+      "palette": [
+        "#698957",
+        "#97b59b"
+      ],
+      "encounters": [
+        {
+          "kind": "battle",
+          "name": "Hedge wolf",
+          "weight": 5,
+          "family": "wolf"
+        },
+        {
+          "kind": "discovery",
+          "name": "Lost orchard cache",
+          "weight": 2
+        },
+        {
+          "kind": "gather",
+          "name": "Foraging beside the road",
+          "weight": 2
+        },
+        {
+          "kind": "shrine",
+          "name": "A quiet place to recover",
+          "weight": 1
+        },
+        {
+          "kind": "pursuit",
+          "name": "Shadows along the ridge",
+          "weight": 1,
+          "lootTags": [
+            "weapon",
+            "head"
+          ],
+          "family": "wraith"
+        },
+        {
+          "kind": "sanctuary",
+          "name": "Sheltered spring",
+          "weight": 1
+        }
+      ],
+      "pool": "woodland-0",
+      "templates": [
+        "lake-edge",
+        "ridge",
+        "grove"
+      ],
+      "landmark": {
+        "kind": "landmark",
+        "name": "A forwarding address",
+        "weight": 1
+      },
+      "story": "Your aunt\u2019s heirloom hums in the pack. The village clerk points you toward the road.",
+      "campSites": [
+        {
+          "name": "Sheltered roadside clearing",
+          "kind": "clearing",
+          "water": false
+        }
+      ]
+    },
+    {
+      "name": "Last Receipt Inn",
+      "biome": "village",
+      "steps": 32,
+      "palette": [
+        "#68764c",
+        "#788b84"
+      ],
+      "encounters": [
+        {
+          "kind": "battle",
+          "name": "Roadside brigand",
+          "weight": 5,
+          "family": "wraith"
+        },
+        {
+          "kind": "discovery",
+          "name": "An innkeeper\u2019s parcel",
+          "weight": 2
+        },
+        {
+          "kind": "gather",
+          "name": "Foraging beside the road",
+          "weight": 2
+        },
+        {
+          "kind": "shrine",
+          "name": "A quiet place to recover",
+          "weight": 1
+        },
+        {
+          "kind": "pursuit",
+          "name": "Shadows along the ridge",
+          "weight": 1,
+          "lootTags": [
+            "weapon",
+            "head"
+          ],
+          "family": "wraith"
+        },
+        {
+          "kind": "sanctuary",
+          "name": "Sheltered spring",
+          "weight": 1
+        }
+      ],
+      "pool": "woodland-1",
+      "templates": [
+        "lake-edge",
+        "ridge",
+        "grove"
+      ],
+      "landmark": {
+        "kind": "landmark",
+        "name": "A receipt for the receipt",
+        "weight": 1
+      },
+      "story": "The innkeeper recognizes the parcel, but requires a receipt from an office uphill.",
+      "campSites": [
+        {
+          "name": "Sheltered roadside clearing",
+          "kind": "clearing",
+          "water": false
+        }
+      ]
+    },
+    {
+      "name": "Surveyor\u2019s Rise",
+      "biome": "ruins",
+      "steps": 32,
+      "palette": [
+        "#636c59",
+        "#81919c"
+      ],
+      "encounters": [
+        {
+          "kind": "battle",
+          "name": "Lost surveyor",
+          "weight": 5,
+          "family": "wraith"
+        },
+        {
+          "kind": "discovery",
+          "name": "Ruined watchtower",
+          "weight": 2
+        },
+        {
+          "kind": "gather",
+          "name": "Foraging beside the road",
+          "weight": 2
+        },
+        {
+          "kind": "shrine",
+          "name": "A quiet place to recover",
+          "weight": 1
+        },
+        {
+          "kind": "pursuit",
+          "name": "Shadows along the ridge",
+          "weight": 1,
+          "lootTags": [
+            "weapon",
+            "head"
+          ],
+          "family": "wraith"
+        },
+        {
+          "kind": "sanctuary",
+          "name": "Sheltered spring",
+          "weight": 1
+        }
+      ],
+      "pool": "woodland-2",
+      "templates": [
+        "lake-edge",
+        "ridge",
+        "grove"
+      ],
+      "landmark": {
+        "kind": "landmark",
+        "name": "A corrected map",
+        "weight": 1
+      },
+      "story": "A weathered sign declares the next outpost temporarily elsewhere.",
+      "campSites": [
+        {
+          "name": "Sheltered roadside clearing",
+          "kind": "clearing",
+          "water": false
+        }
+      ]
+    },
+    {
+      "name": "Silverwater Outpost",
+      "biome": "alpine",
+      "steps": 32,
+      "palette": [
+        "#647f87",
+        "#a6c3c5"
+      ],
+      "encounters": [
+        {
+          "kind": "battle",
+          "name": "Cliff guardian",
+          "weight": 5,
+          "family": "golem"
+        },
+        {
+          "kind": "discovery",
+          "name": "Silver waterfall",
+          "weight": 2
+        },
+        {
+          "kind": "gather",
+          "name": "Foraging beside the road",
+          "weight": 2
+        },
+        {
+          "kind": "shrine",
+          "name": "A quiet place to recover",
+          "weight": 1
+        },
+        {
+          "kind": "pursuit",
+          "name": "Shadows along the ridge",
+          "weight": 1,
+          "lootTags": [
+            "weapon",
+            "head"
+          ],
+          "family": "wraith"
+        },
+        {
+          "kind": "sanctuary",
+          "name": "Sheltered spring",
+          "weight": 1
+        }
+      ],
+      "pool": "woodland-3",
+      "templates": [
+        "lake-edge",
+        "ridge",
+        "grove"
+      ],
+      "landmark": {
+        "kind": "landmark",
+        "name": "The fish-shaped stamp",
+        "weight": 1
+      },
+      "story": "The keeper stamps your papers with a fish and sends you over the pass.",
+      "campSites": [
+        {
+          "name": "Sheltered roadside clearing",
+          "kind": "clearing",
+          "water": false
+        }
+      ]
+    },
+    {
+      "name": "Frostpass",
+      "biome": "snow",
+      "steps": 32,
+      "palette": [
+        "#98a5ad",
+        "#c4cbd2"
+      ],
+      "encounters": [
+        {
+          "kind": "battle",
+          "name": "Frost warg",
+          "weight": 5,
+          "family": "wraith"
+        },
+        {
+          "kind": "discovery",
+          "name": "Shelter beneath the snow",
+          "weight": 2
+        },
+        {
+          "kind": "gather",
+          "name": "Foraging beside the road",
+          "weight": 2
+        },
+        {
+          "kind": "shrine",
+          "name": "A quiet place to recover",
+          "weight": 1
+        },
+        {
+          "kind": "pursuit",
+          "name": "Shadows along the ridge",
+          "weight": 1,
+          "lootTags": [
+            "weapon",
+            "head"
+          ],
+          "family": "wraith"
+        },
+        {
+          "kind": "sanctuary",
+          "name": "Sheltered spring",
+          "weight": 1
+        }
+      ],
+      "pool": "woodland-4",
+      "templates": [
+        "lake-edge",
+        "ridge",
+        "grove"
+      ],
+      "landmark": {
+        "kind": "landmark",
+        "name": "A frostproof forwarding label",
+        "weight": 1
+      },
+      "story": "Snow hides the trail markers. Your stubborn parcel keeps the lantern warm.",
+      "campSites": [
+        {
+          "name": "Sheltered roadside clearing",
+          "kind": "clearing",
+          "water": false
+        }
+      ]
+    },
+    {
+      "name": "The Closed Archives",
+      "biome": "cavern",
+      "steps": 32,
+      "palette": [
+        "#282e32",
+        "#323c45"
+      ],
+      "encounters": [
+        {
+          "kind": "battle",
+          "name": "Archive scavenger",
+          "weight": 5,
+          "family": "wraith"
+        },
+        {
+          "kind": "discovery",
+          "name": "Forgotten rune chamber",
+          "weight": 2
+        },
+        {
+          "kind": "gather",
+          "name": "Foraging beside the road",
+          "weight": 2
+        },
+        {
+          "kind": "shrine",
+          "name": "A quiet place to recover",
+          "weight": 1
+        },
+        {
+          "kind": "pursuit",
+          "name": "Shadows along the ridge",
+          "weight": 1,
+          "lootTags": [
+            "weapon",
+            "head"
+          ],
+          "family": "wraith"
+        },
+        {
+          "kind": "sanctuary",
+          "name": "Sheltered spring",
+          "weight": 1
+        }
+      ],
+      "pool": "woodland-5",
+      "templates": [
+        "lake-edge",
+        "ridge",
+        "grove"
+      ],
+      "landmark": {
+        "kind": "landmark",
+        "name": "The night sorter\u2019s directions",
+        "weight": 1
+      },
+      "story": "The archives are closed. Something downstairs is still sorting the post.",
+      "campSites": [
+        {
+          "name": "Sheltered sorting chamber",
+          "kind": "shelter",
+          "water": false
+        }
+      ],
+      "boss": {
+        "name": "The Brass Night Sorter",
+        "kind": "battle",
+        "family": "golem",
+        "mechanic": "pulse"
+      }
+    },
+    {
+      "name": "Amberwood",
+      "biome": "goldwood",
+      "steps": 32,
+      "palette": [
+        "#7e8050",
+        "#bdba85"
+      ],
+      "encounters": [
+        {
+          "kind": "battle",
+          "name": "Bramble sentinel",
+          "weight": 5,
+          "family": "wraith"
+        },
+        {
+          "kind": "discovery",
+          "name": "A gift beneath golden leaves",
+          "weight": 2
+        },
+        {
+          "kind": "gather",
+          "name": "Foraging beside the road",
+          "weight": 2
+        },
+        {
+          "kind": "shrine",
+          "name": "A quiet place to recover",
+          "weight": 1
+        },
+        {
+          "kind": "pursuit",
+          "name": "Shadows along the ridge",
+          "weight": 1,
+          "lootTags": [
+            "weapon",
+            "head"
+          ],
+          "family": "wraith"
+        },
+        {
+          "kind": "sanctuary",
+          "name": "Sheltered spring",
+          "weight": 1
+        }
+      ],
+      "pool": "woodland-6",
+      "templates": [
+        "lake-edge",
+        "ridge",
+        "grove"
+      ],
+      "landmark": {
+        "kind": "landmark",
+        "name": "An address in the bark",
+        "weight": 1
+      },
+      "story": "A quiet grove offers rest and a very old address written inside a hollow tree.",
+      "campSites": [
+        {
+          "name": "Sheltered roadside clearing",
+          "kind": "clearing",
+          "water": false
+        }
+      ]
+    },
+    {
+      "name": "The Siltwater",
+      "biome": "river",
+      "steps": 32,
+      "palette": [
+        "#5c8588",
+        "#9db7ad"
+      ],
+      "encounters": [
+        {
+          "kind": "battle",
+          "name": "River stalker",
+          "weight": 5,
+          "family": "wraith"
+        },
+        {
+          "kind": "discovery",
+          "name": "Lost river shrine",
+          "weight": 2
+        },
+        {
+          "kind": "gather",
+          "name": "Foraging beside the road",
+          "weight": 2
+        },
+        {
+          "kind": "shrine",
+          "name": "A quiet place to recover",
+          "weight": 1
+        },
+        {
+          "kind": "pursuit",
+          "name": "Shadows along the ridge",
+          "weight": 1,
+          "lootTags": [
+            "weapon",
+            "head"
+          ],
+          "family": "wraith"
+        },
+        {
+          "kind": "sanctuary",
+          "name": "Sheltered spring",
+          "weight": 1
+        }
+      ],
+      "pool": "woodland-7",
+      "templates": [
+        "lake-edge",
+        "ridge",
+        "grove"
+      ],
+      "landmark": {
+        "kind": "landmark",
+        "name": "The last crossing marker",
+        "weight": 1
+      },
+      "story": "Following the river, you finally glimpse a light above the return counter.",
+      "campSites": [
+        {
+          "name": "Waterside rest",
+          "kind": "clearing",
+          "water": true
+        }
+      ]
+    },
+    {
+      "name": "Return Counter",
+      "biome": "ruins",
+      "steps": 32,
+      "palette": [
+        "#657559",
+        "#96a38d"
+      ],
+      "encounters": [
+        {
+          "kind": "battle",
+          "name": "Hill ambusher",
+          "weight": 5,
+          "family": "wraith"
+        },
+        {
+          "kind": "discovery",
+          "name": "An abandoned return desk",
+          "weight": 2
+        },
+        {
+          "kind": "gather",
+          "name": "Foraging beside the road",
+          "weight": 2
+        },
+        {
+          "kind": "shrine",
+          "name": "A quiet place to recover",
+          "weight": 1
+        },
+        {
+          "kind": "pursuit",
+          "name": "Shadows along the ridge",
+          "weight": 1,
+          "lootTags": [
+            "weapon",
+            "head"
+          ],
+          "family": "wraith"
+        },
+        {
+          "kind": "sanctuary",
+          "name": "Sheltered spring",
+          "weight": 1
+        }
+      ],
+      "pool": "woodland-8",
+      "templates": [
+        "lake-edge",
+        "ridge",
+        "grove"
+      ],
+      "landmark": {
+        "kind": "landmark",
+        "name": "The final delivery",
+        "weight": 1
+      },
+      "story": "The keeper offers a choice: return the hungry heirloom, or carry its power onward.",
+      "campSites": [
+        {
+          "name": "Sheltered roadside clearing",
+          "kind": "clearing",
+          "water": false
+        }
+      ]
+    }
+  ],
+  "loot": [
+    {
+      "key": "star-glass-staff",
+      "name": "Star-glass staff",
+      "kind": "staff",
+      "rarity": 2,
+      "power": 10,
+      "glow": "#9ee4d0",
+      "perk": "healing"
+    },
+    {
+      "key": "wayfarer-blade",
+      "name": "Wayfarer\u2019s glowing blade",
+      "kind": "blade",
+      "rarity": 3,
+      "power": 14,
+      "glow": "#93cafa",
+      "perk": "damage"
+    },
+    {
+      "key": "gold-leaf-rune",
+      "name": "Golden leaf rune",
+      "kind": "rune",
+      "rarity": 2,
+      "power": 5,
+      "glow": "#ebcf85",
+      "perk": "food"
+    },
+    {
+      "key": "watchtower-charm",
+      "name": "Watchtower charm",
+      "kind": "charm",
+      "rarity": 1,
+      "power": 7,
+      "glow": "#bca9e8",
+      "perk": "ward"
+    }
+  ],
+  "catalogVersion": 2,
+  "pools": {
+    "woodland-0": [
+      {
+        "id": "hedge-knife",
+        "weight": 3
+      },
+      {
+        "id": "wayfarer-sabre",
+        "weight": 0.5
+      },
+      {
+        "id": "copper-falchion",
+        "weight": 0.5
+      },
+      {
+        "id": "frost-rapier",
+        "weight": 0.5
+      },
+      {
+        "id": "moon-cleaver",
+        "weight": 0.5
+      },
+      {
+        "id": "glass-longsword",
+        "weight": 0.5
+      },
+      {
+        "id": "marsh-scimitar",
+        "weight": 0.5
+      },
+      {
+        "id": "ash-greatsword",
+        "weight": 0.5
+      },
+      {
+        "id": "dusk-estoc",
+        "weight": 0.5
+      },
+      {
+        "id": "willow-crook",
+        "weight": 3
+      },
+      {
+        "id": "ember-wand",
+        "weight": 0.5
+      },
+      {
+        "id": "rain-rod",
+        "weight": 0.5
+      },
+      {
+        "id": "starglass-staff",
+        "weight": 0.5
+      },
+      {
+        "id": "root-scepter",
+        "weight": 0.5
+      },
+      {
+        "id": "storm-baton",
+        "weight": 0.5
+      },
+      {
+        "id": "quartz-focus",
+        "weight": 0.5
+      },
+      {
+        "id": "sun-cane",
+        "weight": 0.5
+      },
+      {
+        "id": "tide-trident",
+        "weight": 0.5
+      },
+      {
+        "id": "felt-hood",
+        "weight": 3
+      },
+      {
+        "id": "scout-cap",
+        "weight": 0.5
+      },
+      {
+        "id": "iron-sallet",
+        "weight": 0.5
+      },
+      {
+        "id": "antler-crown",
+        "weight": 0.5
+      },
+      {
+        "id": "reed-hat",
+        "weight": 0.5
+      },
+      {
+        "id": "moth-veil",
+        "weight": 0.5
+      },
+      {
+        "id": "copper-visor",
+        "weight": 0.5
+      },
+      {
+        "id": "snow-cowl",
+        "weight": 0.5
+      },
+      {
+        "id": "pilgrim-mask",
+        "weight": 0.5
+      },
+      {
+        "id": "linen-coat",
+        "weight": 3
+      },
+      {
+        "id": "hearth-apron",
+        "weight": 0.5
+      },
+      {
+        "id": "moss-mantle",
+        "weight": 0.5
+      },
+      {
+        "id": "wool-parka",
+        "weight": 0.5
+      },
+      {
+        "id": "ash-mail",
+        "weight": 0.5
+      },
+      {
+        "id": "river-robe",
+        "weight": 0.5
+      },
+      {
+        "id": "dusk-cuirass",
+        "weight": 0.5
+      },
+      {
+        "id": "patchwork-cloak",
+        "weight": 0.5
+      },
+      {
+        "id": "golden-vest",
+        "weight": 0.5
+      },
+      {
+        "id": "canvas-satchel",
+        "weight": 3
+      },
+      {
+        "id": "survey-frame",
+        "weight": 0.5
+      },
+      {
+        "id": "herbalist-basket",
+        "weight": 0.5
+      },
+      {
+        "id": "bedroll-harness",
+        "weight": 0.5
+      },
+      {
+        "id": "courier-pack",
+        "weight": 0.5
+      },
+      {
+        "id": "cookpot-carrier",
+        "weight": 0.5
+      },
+      {
+        "id": "glass-specimen-case",
+        "weight": 0.5
+      },
+      {
+        "id": "storm-pannier",
+        "weight": 0.5
+      },
+      {
+        "id": "rope-bundle",
+        "weight": 0.5
+      },
+      {
+        "id": "hollow-bell",
+        "weight": 3
+      },
+      {
+        "id": "fox-tooth",
+        "weight": 0.5
+      },
+      {
+        "id": "watchtower-seal",
+        "weight": 0.5
+      },
+      {
+        "id": "amber-beetle",
+        "weight": 0.5
+      },
+      {
+        "id": "silver-thimble",
+        "weight": 0.5
+      },
+      {
+        "id": "rain-compass",
+        "weight": 0.5
+      },
+      {
+        "id": "pocket-sundial",
+        "weight": 0.5
+      },
+      {
+        "id": "moss-locket",
+        "weight": 0.5
+      },
+      {
+        "id": "moon-token",
+        "weight": 0.5
+      },
+      {
+        "id": "artifact-1",
+        "weight": 0.44999999999999996
+      },
+      {
+        "id": "artifact-2",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-3",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-4",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-5",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-6",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-7",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-8",
+        "weight": 0.075
+      }
+    ],
+    "woodland-1": [
+      {
+        "id": "hedge-knife",
+        "weight": 0.5
+      },
+      {
+        "id": "wayfarer-sabre",
+        "weight": 3
+      },
+      {
+        "id": "copper-falchion",
+        "weight": 0.5
+      },
+      {
+        "id": "frost-rapier",
+        "weight": 0.5
+      },
+      {
+        "id": "moon-cleaver",
+        "weight": 0.5
+      },
+      {
+        "id": "glass-longsword",
+        "weight": 0.5
+      },
+      {
+        "id": "marsh-scimitar",
+        "weight": 0.5
+      },
+      {
+        "id": "ash-greatsword",
+        "weight": 0.5
+      },
+      {
+        "id": "dusk-estoc",
+        "weight": 0.5
+      },
+      {
+        "id": "willow-crook",
+        "weight": 0.5
+      },
+      {
+        "id": "ember-wand",
+        "weight": 3
+      },
+      {
+        "id": "rain-rod",
+        "weight": 0.5
+      },
+      {
+        "id": "starglass-staff",
+        "weight": 0.5
+      },
+      {
+        "id": "root-scepter",
+        "weight": 0.5
+      },
+      {
+        "id": "storm-baton",
+        "weight": 0.5
+      },
+      {
+        "id": "quartz-focus",
+        "weight": 0.5
+      },
+      {
+        "id": "sun-cane",
+        "weight": 0.5
+      },
+      {
+        "id": "tide-trident",
+        "weight": 0.5
+      },
+      {
+        "id": "felt-hood",
+        "weight": 0.5
+      },
+      {
+        "id": "scout-cap",
+        "weight": 3
+      },
+      {
+        "id": "iron-sallet",
+        "weight": 0.5
+      },
+      {
+        "id": "antler-crown",
+        "weight": 0.5
+      },
+      {
+        "id": "reed-hat",
+        "weight": 0.5
+      },
+      {
+        "id": "moth-veil",
+        "weight": 0.5
+      },
+      {
+        "id": "copper-visor",
+        "weight": 0.5
+      },
+      {
+        "id": "snow-cowl",
+        "weight": 0.5
+      },
+      {
+        "id": "pilgrim-mask",
+        "weight": 0.5
+      },
+      {
+        "id": "linen-coat",
+        "weight": 0.5
+      },
+      {
+        "id": "hearth-apron",
+        "weight": 3
+      },
+      {
+        "id": "moss-mantle",
+        "weight": 0.5
+      },
+      {
+        "id": "wool-parka",
+        "weight": 0.5
+      },
+      {
+        "id": "ash-mail",
+        "weight": 0.5
+      },
+      {
+        "id": "river-robe",
+        "weight": 0.5
+      },
+      {
+        "id": "dusk-cuirass",
+        "weight": 0.5
+      },
+      {
+        "id": "patchwork-cloak",
+        "weight": 0.5
+      },
+      {
+        "id": "golden-vest",
+        "weight": 0.5
+      },
+      {
+        "id": "canvas-satchel",
+        "weight": 0.5
+      },
+      {
+        "id": "survey-frame",
+        "weight": 3
+      },
+      {
+        "id": "herbalist-basket",
+        "weight": 0.5
+      },
+      {
+        "id": "bedroll-harness",
+        "weight": 0.5
+      },
+      {
+        "id": "courier-pack",
+        "weight": 0.5
+      },
+      {
+        "id": "cookpot-carrier",
+        "weight": 0.5
+      },
+      {
+        "id": "glass-specimen-case",
+        "weight": 0.5
+      },
+      {
+        "id": "storm-pannier",
+        "weight": 0.5
+      },
+      {
+        "id": "rope-bundle",
+        "weight": 0.5
+      },
+      {
+        "id": "hollow-bell",
+        "weight": 0.5
+      },
+      {
+        "id": "fox-tooth",
+        "weight": 3
+      },
+      {
+        "id": "watchtower-seal",
+        "weight": 0.5
+      },
+      {
+        "id": "amber-beetle",
+        "weight": 0.5
+      },
+      {
+        "id": "silver-thimble",
+        "weight": 0.5
+      },
+      {
+        "id": "rain-compass",
+        "weight": 0.5
+      },
+      {
+        "id": "pocket-sundial",
+        "weight": 0.5
+      },
+      {
+        "id": "moss-locket",
+        "weight": 0.5
+      },
+      {
+        "id": "moon-token",
+        "weight": 0.5
+      },
+      {
+        "id": "artifact-1",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-2",
+        "weight": 0.44999999999999996
+      },
+      {
+        "id": "artifact-3",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-4",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-5",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-6",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-7",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-8",
+        "weight": 0.075
+      }
+    ],
+    "woodland-2": [
+      {
+        "id": "hedge-knife",
+        "weight": 0.5
+      },
+      {
+        "id": "wayfarer-sabre",
+        "weight": 0.5
+      },
+      {
+        "id": "copper-falchion",
+        "weight": 3
+      },
+      {
+        "id": "frost-rapier",
+        "weight": 0.5
+      },
+      {
+        "id": "moon-cleaver",
+        "weight": 0.5
+      },
+      {
+        "id": "glass-longsword",
+        "weight": 0.5
+      },
+      {
+        "id": "marsh-scimitar",
+        "weight": 0.5
+      },
+      {
+        "id": "ash-greatsword",
+        "weight": 0.5
+      },
+      {
+        "id": "dusk-estoc",
+        "weight": 0.5
+      },
+      {
+        "id": "willow-crook",
+        "weight": 0.5
+      },
+      {
+        "id": "ember-wand",
+        "weight": 0.5
+      },
+      {
+        "id": "rain-rod",
+        "weight": 3
+      },
+      {
+        "id": "starglass-staff",
+        "weight": 0.5
+      },
+      {
+        "id": "root-scepter",
+        "weight": 0.5
+      },
+      {
+        "id": "storm-baton",
+        "weight": 0.5
+      },
+      {
+        "id": "quartz-focus",
+        "weight": 0.5
+      },
+      {
+        "id": "sun-cane",
+        "weight": 0.5
+      },
+      {
+        "id": "tide-trident",
+        "weight": 0.5
+      },
+      {
+        "id": "felt-hood",
+        "weight": 0.5
+      },
+      {
+        "id": "scout-cap",
+        "weight": 0.5
+      },
+      {
+        "id": "iron-sallet",
+        "weight": 3
+      },
+      {
+        "id": "antler-crown",
+        "weight": 0.5
+      },
+      {
+        "id": "reed-hat",
+        "weight": 0.5
+      },
+      {
+        "id": "moth-veil",
+        "weight": 0.5
+      },
+      {
+        "id": "copper-visor",
+        "weight": 0.5
+      },
+      {
+        "id": "snow-cowl",
+        "weight": 0.5
+      },
+      {
+        "id": "pilgrim-mask",
+        "weight": 0.5
+      },
+      {
+        "id": "linen-coat",
+        "weight": 0.5
+      },
+      {
+        "id": "hearth-apron",
+        "weight": 0.5
+      },
+      {
+        "id": "moss-mantle",
+        "weight": 3
+      },
+      {
+        "id": "wool-parka",
+        "weight": 0.5
+      },
+      {
+        "id": "ash-mail",
+        "weight": 0.5
+      },
+      {
+        "id": "river-robe",
+        "weight": 0.5
+      },
+      {
+        "id": "dusk-cuirass",
+        "weight": 0.5
+      },
+      {
+        "id": "patchwork-cloak",
+        "weight": 0.5
+      },
+      {
+        "id": "golden-vest",
+        "weight": 0.5
+      },
+      {
+        "id": "canvas-satchel",
+        "weight": 0.5
+      },
+      {
+        "id": "survey-frame",
+        "weight": 0.5
+      },
+      {
+        "id": "herbalist-basket",
+        "weight": 3
+      },
+      {
+        "id": "bedroll-harness",
+        "weight": 0.5
+      },
+      {
+        "id": "courier-pack",
+        "weight": 0.5
+      },
+      {
+        "id": "cookpot-carrier",
+        "weight": 0.5
+      },
+      {
+        "id": "glass-specimen-case",
+        "weight": 0.5
+      },
+      {
+        "id": "storm-pannier",
+        "weight": 0.5
+      },
+      {
+        "id": "rope-bundle",
+        "weight": 0.5
+      },
+      {
+        "id": "hollow-bell",
+        "weight": 0.5
+      },
+      {
+        "id": "fox-tooth",
+        "weight": 0.5
+      },
+      {
+        "id": "watchtower-seal",
+        "weight": 3
+      },
+      {
+        "id": "amber-beetle",
+        "weight": 0.5
+      },
+      {
+        "id": "silver-thimble",
+        "weight": 0.5
+      },
+      {
+        "id": "rain-compass",
+        "weight": 0.5
+      },
+      {
+        "id": "pocket-sundial",
+        "weight": 0.5
+      },
+      {
+        "id": "moss-locket",
+        "weight": 0.5
+      },
+      {
+        "id": "moon-token",
+        "weight": 0.5
+      },
+      {
+        "id": "artifact-1",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-2",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-3",
+        "weight": 0.44999999999999996
+      },
+      {
+        "id": "artifact-4",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-5",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-6",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-7",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-8",
+        "weight": 0.075
+      }
+    ],
+    "woodland-3": [
+      {
+        "id": "hedge-knife",
+        "weight": 0.5
+      },
+      {
+        "id": "wayfarer-sabre",
+        "weight": 0.5
+      },
+      {
+        "id": "copper-falchion",
+        "weight": 0.5
+      },
+      {
+        "id": "frost-rapier",
+        "weight": 3
+      },
+      {
+        "id": "moon-cleaver",
+        "weight": 0.5
+      },
+      {
+        "id": "glass-longsword",
+        "weight": 0.5
+      },
+      {
+        "id": "marsh-scimitar",
+        "weight": 0.5
+      },
+      {
+        "id": "ash-greatsword",
+        "weight": 0.5
+      },
+      {
+        "id": "dusk-estoc",
+        "weight": 0.5
+      },
+      {
+        "id": "willow-crook",
+        "weight": 0.5
+      },
+      {
+        "id": "ember-wand",
+        "weight": 0.5
+      },
+      {
+        "id": "rain-rod",
+        "weight": 0.5
+      },
+      {
+        "id": "starglass-staff",
+        "weight": 3
+      },
+      {
+        "id": "root-scepter",
+        "weight": 0.5
+      },
+      {
+        "id": "storm-baton",
+        "weight": 0.5
+      },
+      {
+        "id": "quartz-focus",
+        "weight": 0.5
+      },
+      {
+        "id": "sun-cane",
+        "weight": 0.5
+      },
+      {
+        "id": "tide-trident",
+        "weight": 0.5
+      },
+      {
+        "id": "felt-hood",
+        "weight": 0.5
+      },
+      {
+        "id": "scout-cap",
+        "weight": 0.5
+      },
+      {
+        "id": "iron-sallet",
+        "weight": 0.5
+      },
+      {
+        "id": "antler-crown",
+        "weight": 3
+      },
+      {
+        "id": "reed-hat",
+        "weight": 0.5
+      },
+      {
+        "id": "moth-veil",
+        "weight": 0.5
+      },
+      {
+        "id": "copper-visor",
+        "weight": 0.5
+      },
+      {
+        "id": "snow-cowl",
+        "weight": 0.5
+      },
+      {
+        "id": "pilgrim-mask",
+        "weight": 0.5
+      },
+      {
+        "id": "linen-coat",
+        "weight": 0.5
+      },
+      {
+        "id": "hearth-apron",
+        "weight": 0.5
+      },
+      {
+        "id": "moss-mantle",
+        "weight": 0.5
+      },
+      {
+        "id": "wool-parka",
+        "weight": 3
+      },
+      {
+        "id": "ash-mail",
+        "weight": 0.5
+      },
+      {
+        "id": "river-robe",
+        "weight": 0.5
+      },
+      {
+        "id": "dusk-cuirass",
+        "weight": 0.5
+      },
+      {
+        "id": "patchwork-cloak",
+        "weight": 0.5
+      },
+      {
+        "id": "golden-vest",
+        "weight": 0.5
+      },
+      {
+        "id": "canvas-satchel",
+        "weight": 0.5
+      },
+      {
+        "id": "survey-frame",
+        "weight": 0.5
+      },
+      {
+        "id": "herbalist-basket",
+        "weight": 0.5
+      },
+      {
+        "id": "bedroll-harness",
+        "weight": 3
+      },
+      {
+        "id": "courier-pack",
+        "weight": 0.5
+      },
+      {
+        "id": "cookpot-carrier",
+        "weight": 0.5
+      },
+      {
+        "id": "glass-specimen-case",
+        "weight": 0.5
+      },
+      {
+        "id": "storm-pannier",
+        "weight": 0.5
+      },
+      {
+        "id": "rope-bundle",
+        "weight": 0.5
+      },
+      {
+        "id": "hollow-bell",
+        "weight": 0.5
+      },
+      {
+        "id": "fox-tooth",
+        "weight": 0.5
+      },
+      {
+        "id": "watchtower-seal",
+        "weight": 0.5
+      },
+      {
+        "id": "amber-beetle",
+        "weight": 3
+      },
+      {
+        "id": "silver-thimble",
+        "weight": 0.5
+      },
+      {
+        "id": "rain-compass",
+        "weight": 0.5
+      },
+      {
+        "id": "pocket-sundial",
+        "weight": 0.5
+      },
+      {
+        "id": "moss-locket",
+        "weight": 0.5
+      },
+      {
+        "id": "moon-token",
+        "weight": 0.5
+      },
+      {
+        "id": "artifact-1",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-2",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-3",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-4",
+        "weight": 0.44999999999999996
+      },
+      {
+        "id": "artifact-5",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-6",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-7",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-8",
+        "weight": 0.075
+      }
+    ],
+    "woodland-4": [
+      {
+        "id": "hedge-knife",
+        "weight": 0.5
+      },
+      {
+        "id": "wayfarer-sabre",
+        "weight": 0.5
+      },
+      {
+        "id": "copper-falchion",
+        "weight": 0.5
+      },
+      {
+        "id": "frost-rapier",
+        "weight": 0.5
+      },
+      {
+        "id": "moon-cleaver",
+        "weight": 3
+      },
+      {
+        "id": "glass-longsword",
+        "weight": 0.5
+      },
+      {
+        "id": "marsh-scimitar",
+        "weight": 0.5
+      },
+      {
+        "id": "ash-greatsword",
+        "weight": 0.5
+      },
+      {
+        "id": "dusk-estoc",
+        "weight": 0.5
+      },
+      {
+        "id": "willow-crook",
+        "weight": 0.5
+      },
+      {
+        "id": "ember-wand",
+        "weight": 0.5
+      },
+      {
+        "id": "rain-rod",
+        "weight": 0.5
+      },
+      {
+        "id": "starglass-staff",
+        "weight": 0.5
+      },
+      {
+        "id": "root-scepter",
+        "weight": 3
+      },
+      {
+        "id": "storm-baton",
+        "weight": 0.5
+      },
+      {
+        "id": "quartz-focus",
+        "weight": 0.5
+      },
+      {
+        "id": "sun-cane",
+        "weight": 0.5
+      },
+      {
+        "id": "tide-trident",
+        "weight": 0.5
+      },
+      {
+        "id": "felt-hood",
+        "weight": 0.5
+      },
+      {
+        "id": "scout-cap",
+        "weight": 0.5
+      },
+      {
+        "id": "iron-sallet",
+        "weight": 0.5
+      },
+      {
+        "id": "antler-crown",
+        "weight": 0.5
+      },
+      {
+        "id": "reed-hat",
+        "weight": 3
+      },
+      {
+        "id": "moth-veil",
+        "weight": 0.5
+      },
+      {
+        "id": "copper-visor",
+        "weight": 0.5
+      },
+      {
+        "id": "snow-cowl",
+        "weight": 0.5
+      },
+      {
+        "id": "pilgrim-mask",
+        "weight": 0.5
+      },
+      {
+        "id": "linen-coat",
+        "weight": 0.5
+      },
+      {
+        "id": "hearth-apron",
+        "weight": 0.5
+      },
+      {
+        "id": "moss-mantle",
+        "weight": 0.5
+      },
+      {
+        "id": "wool-parka",
+        "weight": 0.5
+      },
+      {
+        "id": "ash-mail",
+        "weight": 3
+      },
+      {
+        "id": "river-robe",
+        "weight": 0.5
+      },
+      {
+        "id": "dusk-cuirass",
+        "weight": 0.5
+      },
+      {
+        "id": "patchwork-cloak",
+        "weight": 0.5
+      },
+      {
+        "id": "golden-vest",
+        "weight": 0.5
+      },
+      {
+        "id": "canvas-satchel",
+        "weight": 0.5
+      },
+      {
+        "id": "survey-frame",
+        "weight": 0.5
+      },
+      {
+        "id": "herbalist-basket",
+        "weight": 0.5
+      },
+      {
+        "id": "bedroll-harness",
+        "weight": 0.5
+      },
+      {
+        "id": "courier-pack",
+        "weight": 3
+      },
+      {
+        "id": "cookpot-carrier",
+        "weight": 0.5
+      },
+      {
+        "id": "glass-specimen-case",
+        "weight": 0.5
+      },
+      {
+        "id": "storm-pannier",
+        "weight": 0.5
+      },
+      {
+        "id": "rope-bundle",
+        "weight": 0.5
+      },
+      {
+        "id": "hollow-bell",
+        "weight": 0.5
+      },
+      {
+        "id": "fox-tooth",
+        "weight": 0.5
+      },
+      {
+        "id": "watchtower-seal",
+        "weight": 0.5
+      },
+      {
+        "id": "amber-beetle",
+        "weight": 0.5
+      },
+      {
+        "id": "silver-thimble",
+        "weight": 3
+      },
+      {
+        "id": "rain-compass",
+        "weight": 0.5
+      },
+      {
+        "id": "pocket-sundial",
+        "weight": 0.5
+      },
+      {
+        "id": "moss-locket",
+        "weight": 0.5
+      },
+      {
+        "id": "moon-token",
+        "weight": 0.5
+      },
+      {
+        "id": "artifact-1",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-2",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-3",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-4",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-5",
+        "weight": 0.44999999999999996
+      },
+      {
+        "id": "artifact-6",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-7",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-8",
+        "weight": 0.075
+      }
+    ],
+    "woodland-5": [
+      {
+        "id": "hedge-knife",
+        "weight": 0.5
+      },
+      {
+        "id": "wayfarer-sabre",
+        "weight": 0.5
+      },
+      {
+        "id": "copper-falchion",
+        "weight": 0.5
+      },
+      {
+        "id": "frost-rapier",
+        "weight": 0.5
+      },
+      {
+        "id": "moon-cleaver",
+        "weight": 0.5
+      },
+      {
+        "id": "glass-longsword",
+        "weight": 3
+      },
+      {
+        "id": "marsh-scimitar",
+        "weight": 0.5
+      },
+      {
+        "id": "ash-greatsword",
+        "weight": 0.5
+      },
+      {
+        "id": "dusk-estoc",
+        "weight": 0.5
+      },
+      {
+        "id": "willow-crook",
+        "weight": 0.5
+      },
+      {
+        "id": "ember-wand",
+        "weight": 0.5
+      },
+      {
+        "id": "rain-rod",
+        "weight": 0.5
+      },
+      {
+        "id": "starglass-staff",
+        "weight": 0.5
+      },
+      {
+        "id": "root-scepter",
+        "weight": 0.5
+      },
+      {
+        "id": "storm-baton",
+        "weight": 3
+      },
+      {
+        "id": "quartz-focus",
+        "weight": 0.5
+      },
+      {
+        "id": "sun-cane",
+        "weight": 0.5
+      },
+      {
+        "id": "tide-trident",
+        "weight": 0.5
+      },
+      {
+        "id": "felt-hood",
+        "weight": 0.5
+      },
+      {
+        "id": "scout-cap",
+        "weight": 0.5
+      },
+      {
+        "id": "iron-sallet",
+        "weight": 0.5
+      },
+      {
+        "id": "antler-crown",
+        "weight": 0.5
+      },
+      {
+        "id": "reed-hat",
+        "weight": 0.5
+      },
+      {
+        "id": "moth-veil",
+        "weight": 3
+      },
+      {
+        "id": "copper-visor",
+        "weight": 0.5
+      },
+      {
+        "id": "snow-cowl",
+        "weight": 0.5
+      },
+      {
+        "id": "pilgrim-mask",
+        "weight": 0.5
+      },
+      {
+        "id": "linen-coat",
+        "weight": 0.5
+      },
+      {
+        "id": "hearth-apron",
+        "weight": 0.5
+      },
+      {
+        "id": "moss-mantle",
+        "weight": 0.5
+      },
+      {
+        "id": "wool-parka",
+        "weight": 0.5
+      },
+      {
+        "id": "ash-mail",
+        "weight": 0.5
+      },
+      {
+        "id": "river-robe",
+        "weight": 3
+      },
+      {
+        "id": "dusk-cuirass",
+        "weight": 0.5
+      },
+      {
+        "id": "patchwork-cloak",
+        "weight": 0.5
+      },
+      {
+        "id": "golden-vest",
+        "weight": 0.5
+      },
+      {
+        "id": "canvas-satchel",
+        "weight": 0.5
+      },
+      {
+        "id": "survey-frame",
+        "weight": 0.5
+      },
+      {
+        "id": "herbalist-basket",
+        "weight": 0.5
+      },
+      {
+        "id": "bedroll-harness",
+        "weight": 0.5
+      },
+      {
+        "id": "courier-pack",
+        "weight": 0.5
+      },
+      {
+        "id": "cookpot-carrier",
+        "weight": 3
+      },
+      {
+        "id": "glass-specimen-case",
+        "weight": 0.5
+      },
+      {
+        "id": "storm-pannier",
+        "weight": 0.5
+      },
+      {
+        "id": "rope-bundle",
+        "weight": 0.5
+      },
+      {
+        "id": "hollow-bell",
+        "weight": 0.5
+      },
+      {
+        "id": "fox-tooth",
+        "weight": 0.5
+      },
+      {
+        "id": "watchtower-seal",
+        "weight": 0.5
+      },
+      {
+        "id": "amber-beetle",
+        "weight": 0.5
+      },
+      {
+        "id": "silver-thimble",
+        "weight": 0.5
+      },
+      {
+        "id": "rain-compass",
+        "weight": 3
+      },
+      {
+        "id": "pocket-sundial",
+        "weight": 0.5
+      },
+      {
+        "id": "moss-locket",
+        "weight": 0.5
+      },
+      {
+        "id": "moon-token",
+        "weight": 0.5
+      },
+      {
+        "id": "artifact-1",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-2",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-3",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-4",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-5",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-6",
+        "weight": 0.44999999999999996
+      },
+      {
+        "id": "artifact-7",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-8",
+        "weight": 0.075
+      }
+    ],
+    "woodland-6": [
+      {
+        "id": "hedge-knife",
+        "weight": 0.5
+      },
+      {
+        "id": "wayfarer-sabre",
+        "weight": 0.5
+      },
+      {
+        "id": "copper-falchion",
+        "weight": 0.5
+      },
+      {
+        "id": "frost-rapier",
+        "weight": 0.5
+      },
+      {
+        "id": "moon-cleaver",
+        "weight": 0.5
+      },
+      {
+        "id": "glass-longsword",
+        "weight": 0.5
+      },
+      {
+        "id": "marsh-scimitar",
+        "weight": 3
+      },
+      {
+        "id": "ash-greatsword",
+        "weight": 0.5
+      },
+      {
+        "id": "dusk-estoc",
+        "weight": 0.5
+      },
+      {
+        "id": "willow-crook",
+        "weight": 0.5
+      },
+      {
+        "id": "ember-wand",
+        "weight": 0.5
+      },
+      {
+        "id": "rain-rod",
+        "weight": 0.5
+      },
+      {
+        "id": "starglass-staff",
+        "weight": 0.5
+      },
+      {
+        "id": "root-scepter",
+        "weight": 0.5
+      },
+      {
+        "id": "storm-baton",
+        "weight": 0.5
+      },
+      {
+        "id": "quartz-focus",
+        "weight": 3
+      },
+      {
+        "id": "sun-cane",
+        "weight": 0.5
+      },
+      {
+        "id": "tide-trident",
+        "weight": 0.5
+      },
+      {
+        "id": "felt-hood",
+        "weight": 0.5
+      },
+      {
+        "id": "scout-cap",
+        "weight": 0.5
+      },
+      {
+        "id": "iron-sallet",
+        "weight": 0.5
+      },
+      {
+        "id": "antler-crown",
+        "weight": 0.5
+      },
+      {
+        "id": "reed-hat",
+        "weight": 0.5
+      },
+      {
+        "id": "moth-veil",
+        "weight": 0.5
+      },
+      {
+        "id": "copper-visor",
+        "weight": 3
+      },
+      {
+        "id": "snow-cowl",
+        "weight": 0.5
+      },
+      {
+        "id": "pilgrim-mask",
+        "weight": 0.5
+      },
+      {
+        "id": "linen-coat",
+        "weight": 0.5
+      },
+      {
+        "id": "hearth-apron",
+        "weight": 0.5
+      },
+      {
+        "id": "moss-mantle",
+        "weight": 0.5
+      },
+      {
+        "id": "wool-parka",
+        "weight": 0.5
+      },
+      {
+        "id": "ash-mail",
+        "weight": 0.5
+      },
+      {
+        "id": "river-robe",
+        "weight": 0.5
+      },
+      {
+        "id": "dusk-cuirass",
+        "weight": 3
+      },
+      {
+        "id": "patchwork-cloak",
+        "weight": 0.5
+      },
+      {
+        "id": "golden-vest",
+        "weight": 0.5
+      },
+      {
+        "id": "canvas-satchel",
+        "weight": 0.5
+      },
+      {
+        "id": "survey-frame",
+        "weight": 0.5
+      },
+      {
+        "id": "herbalist-basket",
+        "weight": 0.5
+      },
+      {
+        "id": "bedroll-harness",
+        "weight": 0.5
+      },
+      {
+        "id": "courier-pack",
+        "weight": 0.5
+      },
+      {
+        "id": "cookpot-carrier",
+        "weight": 0.5
+      },
+      {
+        "id": "glass-specimen-case",
+        "weight": 3
+      },
+      {
+        "id": "storm-pannier",
+        "weight": 0.5
+      },
+      {
+        "id": "rope-bundle",
+        "weight": 0.5
+      },
+      {
+        "id": "hollow-bell",
+        "weight": 0.5
+      },
+      {
+        "id": "fox-tooth",
+        "weight": 0.5
+      },
+      {
+        "id": "watchtower-seal",
+        "weight": 0.5
+      },
+      {
+        "id": "amber-beetle",
+        "weight": 0.5
+      },
+      {
+        "id": "silver-thimble",
+        "weight": 0.5
+      },
+      {
+        "id": "rain-compass",
+        "weight": 0.5
+      },
+      {
+        "id": "pocket-sundial",
+        "weight": 3
+      },
+      {
+        "id": "moss-locket",
+        "weight": 0.5
+      },
+      {
+        "id": "moon-token",
+        "weight": 0.5
+      },
+      {
+        "id": "artifact-1",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-2",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-3",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-4",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-5",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-6",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-7",
+        "weight": 0.44999999999999996
+      },
+      {
+        "id": "artifact-8",
+        "weight": 0.075
+      }
+    ],
+    "woodland-7": [
+      {
+        "id": "hedge-knife",
+        "weight": 0.5
+      },
+      {
+        "id": "wayfarer-sabre",
+        "weight": 0.5
+      },
+      {
+        "id": "copper-falchion",
+        "weight": 0.5
+      },
+      {
+        "id": "frost-rapier",
+        "weight": 0.5
+      },
+      {
+        "id": "moon-cleaver",
+        "weight": 0.5
+      },
+      {
+        "id": "glass-longsword",
+        "weight": 0.5
+      },
+      {
+        "id": "marsh-scimitar",
+        "weight": 0.5
+      },
+      {
+        "id": "ash-greatsword",
+        "weight": 3
+      },
+      {
+        "id": "dusk-estoc",
+        "weight": 0.5
+      },
+      {
+        "id": "willow-crook",
+        "weight": 0.5
+      },
+      {
+        "id": "ember-wand",
+        "weight": 0.5
+      },
+      {
+        "id": "rain-rod",
+        "weight": 0.5
+      },
+      {
+        "id": "starglass-staff",
+        "weight": 0.5
+      },
+      {
+        "id": "root-scepter",
+        "weight": 0.5
+      },
+      {
+        "id": "storm-baton",
+        "weight": 0.5
+      },
+      {
+        "id": "quartz-focus",
+        "weight": 0.5
+      },
+      {
+        "id": "sun-cane",
+        "weight": 3
+      },
+      {
+        "id": "tide-trident",
+        "weight": 0.5
+      },
+      {
+        "id": "felt-hood",
+        "weight": 0.5
+      },
+      {
+        "id": "scout-cap",
+        "weight": 0.5
+      },
+      {
+        "id": "iron-sallet",
+        "weight": 0.5
+      },
+      {
+        "id": "antler-crown",
+        "weight": 0.5
+      },
+      {
+        "id": "reed-hat",
+        "weight": 0.5
+      },
+      {
+        "id": "moth-veil",
+        "weight": 0.5
+      },
+      {
+        "id": "copper-visor",
+        "weight": 0.5
+      },
+      {
+        "id": "snow-cowl",
+        "weight": 3
+      },
+      {
+        "id": "pilgrim-mask",
+        "weight": 0.5
+      },
+      {
+        "id": "linen-coat",
+        "weight": 0.5
+      },
+      {
+        "id": "hearth-apron",
+        "weight": 0.5
+      },
+      {
+        "id": "moss-mantle",
+        "weight": 0.5
+      },
+      {
+        "id": "wool-parka",
+        "weight": 0.5
+      },
+      {
+        "id": "ash-mail",
+        "weight": 0.5
+      },
+      {
+        "id": "river-robe",
+        "weight": 0.5
+      },
+      {
+        "id": "dusk-cuirass",
+        "weight": 0.5
+      },
+      {
+        "id": "patchwork-cloak",
+        "weight": 3
+      },
+      {
+        "id": "golden-vest",
+        "weight": 0.5
+      },
+      {
+        "id": "canvas-satchel",
+        "weight": 0.5
+      },
+      {
+        "id": "survey-frame",
+        "weight": 0.5
+      },
+      {
+        "id": "herbalist-basket",
+        "weight": 0.5
+      },
+      {
+        "id": "bedroll-harness",
+        "weight": 0.5
+      },
+      {
+        "id": "courier-pack",
+        "weight": 0.5
+      },
+      {
+        "id": "cookpot-carrier",
+        "weight": 0.5
+      },
+      {
+        "id": "glass-specimen-case",
+        "weight": 0.5
+      },
+      {
+        "id": "storm-pannier",
+        "weight": 3
+      },
+      {
+        "id": "rope-bundle",
+        "weight": 0.5
+      },
+      {
+        "id": "hollow-bell",
+        "weight": 0.5
+      },
+      {
+        "id": "fox-tooth",
+        "weight": 0.5
+      },
+      {
+        "id": "watchtower-seal",
+        "weight": 0.5
+      },
+      {
+        "id": "amber-beetle",
+        "weight": 0.5
+      },
+      {
+        "id": "silver-thimble",
+        "weight": 0.5
+      },
+      {
+        "id": "rain-compass",
+        "weight": 0.5
+      },
+      {
+        "id": "pocket-sundial",
+        "weight": 0.5
+      },
+      {
+        "id": "moss-locket",
+        "weight": 3
+      },
+      {
+        "id": "moon-token",
+        "weight": 0.5
+      },
+      {
+        "id": "artifact-1",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-2",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-3",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-4",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-5",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-6",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-7",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-8",
+        "weight": 0.44999999999999996
+      }
+    ],
+    "woodland-8": [
+      {
+        "id": "hedge-knife",
+        "weight": 0.5
+      },
+      {
+        "id": "wayfarer-sabre",
+        "weight": 0.5
+      },
+      {
+        "id": "copper-falchion",
+        "weight": 0.5
+      },
+      {
+        "id": "frost-rapier",
+        "weight": 0.5
+      },
+      {
+        "id": "moon-cleaver",
+        "weight": 0.5
+      },
+      {
+        "id": "glass-longsword",
+        "weight": 0.5
+      },
+      {
+        "id": "marsh-scimitar",
+        "weight": 0.5
+      },
+      {
+        "id": "ash-greatsword",
+        "weight": 0.5
+      },
+      {
+        "id": "dusk-estoc",
+        "weight": 3
+      },
+      {
+        "id": "willow-crook",
+        "weight": 0.5
+      },
+      {
+        "id": "ember-wand",
+        "weight": 0.5
+      },
+      {
+        "id": "rain-rod",
+        "weight": 0.5
+      },
+      {
+        "id": "starglass-staff",
+        "weight": 0.5
+      },
+      {
+        "id": "root-scepter",
+        "weight": 0.5
+      },
+      {
+        "id": "storm-baton",
+        "weight": 0.5
+      },
+      {
+        "id": "quartz-focus",
+        "weight": 0.5
+      },
+      {
+        "id": "sun-cane",
+        "weight": 0.5
+      },
+      {
+        "id": "tide-trident",
+        "weight": 3
+      },
+      {
+        "id": "felt-hood",
+        "weight": 0.5
+      },
+      {
+        "id": "scout-cap",
+        "weight": 0.5
+      },
+      {
+        "id": "iron-sallet",
+        "weight": 0.5
+      },
+      {
+        "id": "antler-crown",
+        "weight": 0.5
+      },
+      {
+        "id": "reed-hat",
+        "weight": 0.5
+      },
+      {
+        "id": "moth-veil",
+        "weight": 0.5
+      },
+      {
+        "id": "copper-visor",
+        "weight": 0.5
+      },
+      {
+        "id": "snow-cowl",
+        "weight": 0.5
+      },
+      {
+        "id": "pilgrim-mask",
+        "weight": 3
+      },
+      {
+        "id": "linen-coat",
+        "weight": 0.5
+      },
+      {
+        "id": "hearth-apron",
+        "weight": 0.5
+      },
+      {
+        "id": "moss-mantle",
+        "weight": 0.5
+      },
+      {
+        "id": "wool-parka",
+        "weight": 0.5
+      },
+      {
+        "id": "ash-mail",
+        "weight": 0.5
+      },
+      {
+        "id": "river-robe",
+        "weight": 0.5
+      },
+      {
+        "id": "dusk-cuirass",
+        "weight": 0.5
+      },
+      {
+        "id": "patchwork-cloak",
+        "weight": 0.5
+      },
+      {
+        "id": "golden-vest",
+        "weight": 3
+      },
+      {
+        "id": "canvas-satchel",
+        "weight": 0.5
+      },
+      {
+        "id": "survey-frame",
+        "weight": 0.5
+      },
+      {
+        "id": "herbalist-basket",
+        "weight": 0.5
+      },
+      {
+        "id": "bedroll-harness",
+        "weight": 0.5
+      },
+      {
+        "id": "courier-pack",
+        "weight": 0.5
+      },
+      {
+        "id": "cookpot-carrier",
+        "weight": 0.5
+      },
+      {
+        "id": "glass-specimen-case",
+        "weight": 0.5
+      },
+      {
+        "id": "storm-pannier",
+        "weight": 0.5
+      },
+      {
+        "id": "rope-bundle",
+        "weight": 3
+      },
+      {
+        "id": "hollow-bell",
+        "weight": 0.5
+      },
+      {
+        "id": "fox-tooth",
+        "weight": 0.5
+      },
+      {
+        "id": "watchtower-seal",
+        "weight": 0.5
+      },
+      {
+        "id": "amber-beetle",
+        "weight": 0.5
+      },
+      {
+        "id": "silver-thimble",
+        "weight": 0.5
+      },
+      {
+        "id": "rain-compass",
+        "weight": 0.5
+      },
+      {
+        "id": "pocket-sundial",
+        "weight": 0.5
+      },
+      {
+        "id": "moss-locket",
+        "weight": 0.5
+      },
+      {
+        "id": "moon-token",
+        "weight": 3
+      },
+      {
+        "id": "artifact-1",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-2",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-3",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-4",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-5",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-6",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-7",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-8",
+        "weight": 0.075
+      }
+    ]
+  },
+  "premise": "A cursed heirloom. One wrong address. Nine outposts insisting it belongs somewhere else.",
+  "ending": {
+    "keep": "Carry the hungry heirloom onward.",
+    "release": "Return it and travel lighter."
+  },
+  "worldPack": {
+    "version": 1,
+    "provenance": "Original authored prototype. Genre references inform mood; no screenplay text, franchise names or extracted assets.",
+    "summary": "Ordered landmarks, seeded encounters, compatible camp sites and carried possessions."
+  }
+}

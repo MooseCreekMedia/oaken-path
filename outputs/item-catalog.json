@@ -1,0 +1,2561 @@
+{
+  "version": 2,
+  "items": [
+    {
+      "id": "hedge-knife",
+      "name": "Hedge knife",
+      "kind": "blade",
+      "slot": "weapon",
+      "tags": [
+        "blade",
+        "woodland"
+      ],
+      "power": 2,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "damage",
+      "visual": "short-blade",
+      "color": "#a6b8a0",
+      "glow": {
+        "color": "#9ed6cb",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "wayfarer-sabre",
+      "name": "Wayfarer sabre",
+      "kind": "blade",
+      "slot": "weapon",
+      "tags": [
+        "blade",
+        "woodland"
+      ],
+      "power": 3,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "healing",
+      "visual": "curved-blade",
+      "color": "#91bdb6",
+      "glow": {
+        "color": "#b5b8ed",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "copper-falchion",
+      "name": "Copper falchion",
+      "kind": "blade",
+      "slot": "weapon",
+      "tags": [
+        "blade",
+        "woodland"
+      ],
+      "power": 4,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "guard",
+      "visual": "curved-blade",
+      "color": "#c6aa72",
+      "glow": {
+        "color": "#eac988",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "frost-rapier",
+      "name": "Frost rapier",
+      "kind": "blade",
+      "slot": "weapon",
+      "tags": [
+        "blade",
+        "woodland"
+      ],
+      "power": 5,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "lifesteal",
+      "visual": "long-blade",
+      "color": "#a9a0bf",
+      "glow": {
+        "color": "#9ed6cb",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "moon-cleaver",
+      "name": "Moon cleaver",
+      "kind": "blade",
+      "slot": "weapon",
+      "tags": [
+        "blade",
+        "woodland"
+      ],
+      "power": 6,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "poison",
+      "visual": "cleaver-blade",
+      "color": "#a6b8a0",
+      "glow": {
+        "color": "#b5b8ed",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "glass-longsword",
+      "name": "Glass longsword",
+      "kind": "blade",
+      "slot": "weapon",
+      "tags": [
+        "blade",
+        "woodland"
+      ],
+      "power": 2,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "chain",
+      "visual": "long-blade",
+      "color": "#91bdb6",
+      "glow": {
+        "color": "#eac988",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "marsh-scimitar",
+      "name": "Marsh scimitar",
+      "kind": "blade",
+      "slot": "weapon",
+      "tags": [
+        "blade",
+        "woodland"
+      ],
+      "power": 3,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "recovery",
+      "visual": "curved-blade",
+      "color": "#c6aa72",
+      "glow": {
+        "color": "#9ed6cb",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "ash-greatsword",
+      "name": "Ash greatsword",
+      "kind": "blade",
+      "slot": "weapon",
+      "tags": [
+        "blade",
+        "woodland"
+      ],
+      "power": 4,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "conversion",
+      "visual": "long-blade",
+      "color": "#a9a0bf",
+      "glow": {
+        "color": "#b5b8ed",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "lantern-cutlass",
+      "name": "Lantern cutlass",
+      "kind": "blade",
+      "slot": "weapon",
+      "tags": [
+        "blade",
+        "neon"
+      ],
+      "power": 5,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "yield",
+      "visual": "curved-blade",
+      "color": "#a6b8a0",
+      "glow": {
+        "color": "#eac988",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "neon"
+      ]
+    },
+    {
+      "id": "dusk-estoc",
+      "name": "Dusk estoc",
+      "kind": "blade",
+      "slot": "weapon",
+      "tags": [
+        "blade",
+        "woodland"
+      ],
+      "power": 6,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "thorns",
+      "visual": "long-blade",
+      "color": "#91bdb6",
+      "glow": {
+        "color": "#9ed6cb",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "rain-dagger",
+      "name": "Rain dagger",
+      "kind": "blade",
+      "slot": "weapon",
+      "tags": [
+        "blade",
+        "neon"
+      ],
+      "power": 2,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "haste",
+      "visual": "short-blade",
+      "color": "#c6aa72",
+      "glow": {
+        "color": "#b5b8ed",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "neon"
+      ]
+    },
+    {
+      "id": "prism-katana",
+      "name": "Prism katana",
+      "kind": "blade",
+      "slot": "weapon",
+      "tags": [
+        "blade",
+        "neon"
+      ],
+      "power": 3,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "scavenger",
+      "visual": "long-blade",
+      "color": "#a9a0bf",
+      "glow": {
+        "color": "#eac988",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "neon"
+      ]
+    },
+    {
+      "id": "willow-crook",
+      "name": "Willow crook",
+      "kind": "staff",
+      "slot": "weapon",
+      "tags": [
+        "staff",
+        "woodland"
+      ],
+      "power": 2,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "damage",
+      "visual": "crook",
+      "color": "#a6b8a0",
+      "glow": {
+        "color": "#9ed6cb",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "ember-wand",
+      "name": "Ember wand",
+      "kind": "staff",
+      "slot": "weapon",
+      "tags": [
+        "staff",
+        "woodland"
+      ],
+      "power": 3,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "healing",
+      "visual": "wand",
+      "color": "#91bdb6",
+      "glow": {
+        "color": "#b5b8ed",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "rain-rod",
+      "name": "Rain rod",
+      "kind": "staff",
+      "slot": "weapon",
+      "tags": [
+        "staff",
+        "woodland"
+      ],
+      "power": 4,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "guard",
+      "visual": "staff",
+      "color": "#c6aa72",
+      "glow": {
+        "color": "#eac988",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "starglass-staff",
+      "name": "Starglass staff",
+      "kind": "staff",
+      "slot": "weapon",
+      "tags": [
+        "staff",
+        "woodland"
+      ],
+      "power": 5,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "lifesteal",
+      "visual": "orb-staff",
+      "color": "#a9a0bf",
+      "glow": {
+        "color": "#9ed6cb",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "root-scepter",
+      "name": "Root scepter",
+      "kind": "staff",
+      "slot": "weapon",
+      "tags": [
+        "staff",
+        "woodland"
+      ],
+      "power": 6,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "poison",
+      "visual": "orb-staff",
+      "color": "#a6b8a0",
+      "glow": {
+        "color": "#b5b8ed",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "storm-baton",
+      "name": "Storm baton",
+      "kind": "staff",
+      "slot": "weapon",
+      "tags": [
+        "staff",
+        "woodland"
+      ],
+      "power": 2,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "chain",
+      "visual": "wand",
+      "color": "#91bdb6",
+      "glow": {
+        "color": "#eac988",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "quartz-focus",
+      "name": "Quartz focus",
+      "kind": "staff",
+      "slot": "weapon",
+      "tags": [
+        "staff",
+        "woodland"
+      ],
+      "power": 3,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "recovery",
+      "visual": "orb-staff",
+      "color": "#c6aa72",
+      "glow": {
+        "color": "#9ed6cb",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "sun-cane",
+      "name": "Sun cane",
+      "kind": "staff",
+      "slot": "weapon",
+      "tags": [
+        "staff",
+        "woodland"
+      ],
+      "power": 4,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "conversion",
+      "visual": "crook",
+      "color": "#a9a0bf",
+      "glow": {
+        "color": "#b5b8ed",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "moth-spindle",
+      "name": "Moth spindle",
+      "kind": "staff",
+      "slot": "weapon",
+      "tags": [
+        "staff",
+        "neon"
+      ],
+      "power": 5,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "yield",
+      "visual": "fork-staff",
+      "color": "#a6b8a0",
+      "glow": {
+        "color": "#eac988",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "neon"
+      ]
+    },
+    {
+      "id": "tide-trident",
+      "name": "Tide trident",
+      "kind": "staff",
+      "slot": "weapon",
+      "tags": [
+        "staff",
+        "woodland"
+      ],
+      "power": 6,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "thorns",
+      "visual": "trident",
+      "color": "#91bdb6",
+      "glow": {
+        "color": "#9ed6cb",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "bellwood-pole",
+      "name": "Bellwood pole",
+      "kind": "staff",
+      "slot": "weapon",
+      "tags": [
+        "staff",
+        "neon"
+      ],
+      "power": 2,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "haste",
+      "visual": "bell-staff",
+      "color": "#c6aa72",
+      "glow": {
+        "color": "#b5b8ed",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "neon"
+      ]
+    },
+    {
+      "id": "aurora-branch",
+      "name": "Aurora branch",
+      "kind": "staff",
+      "slot": "weapon",
+      "tags": [
+        "staff",
+        "neon"
+      ],
+      "power": 3,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "scavenger",
+      "visual": "fork-staff",
+      "color": "#a9a0bf",
+      "glow": {
+        "color": "#eac988",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "neon"
+      ]
+    },
+    {
+      "id": "felt-hood",
+      "name": "Felt hood",
+      "kind": "head",
+      "slot": "head",
+      "tags": [
+        "head",
+        "woodland"
+      ],
+      "power": 2,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "damage",
+      "visual": "hood",
+      "color": "#a6b8a0",
+      "glow": {
+        "color": "#9ed6cb",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "scout-cap",
+      "name": "Scout cap",
+      "kind": "head",
+      "slot": "head",
+      "tags": [
+        "head",
+        "woodland"
+      ],
+      "power": 3,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "healing",
+      "visual": "cap",
+      "color": "#91bdb6",
+      "glow": {
+        "color": "#b5b8ed",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "iron-sallet",
+      "name": "Iron sallet",
+      "kind": "head",
+      "slot": "head",
+      "tags": [
+        "head",
+        "woodland"
+      ],
+      "power": 4,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "guard",
+      "visual": "helmet",
+      "color": "#c6aa72",
+      "glow": {
+        "color": "#eac988",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "antler-crown",
+      "name": "Antler crown",
+      "kind": "head",
+      "slot": "head",
+      "tags": [
+        "head",
+        "woodland"
+      ],
+      "power": 5,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "lifesteal",
+      "visual": "crown",
+      "color": "#a9a0bf",
+      "glow": {
+        "color": "#9ed6cb",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "reed-hat",
+      "name": "Reed hat",
+      "kind": "head",
+      "slot": "head",
+      "tags": [
+        "head",
+        "woodland"
+      ],
+      "power": 6,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "poison",
+      "visual": "cap",
+      "color": "#a6b8a0",
+      "glow": {
+        "color": "#b5b8ed",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "moth-veil",
+      "name": "Moth veil",
+      "kind": "head",
+      "slot": "head",
+      "tags": [
+        "head",
+        "woodland"
+      ],
+      "power": 2,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "chain",
+      "visual": "hood",
+      "color": "#91bdb6",
+      "glow": {
+        "color": "#eac988",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "copper-visor",
+      "name": "Copper visor",
+      "kind": "head",
+      "slot": "head",
+      "tags": [
+        "head",
+        "woodland"
+      ],
+      "power": 3,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "recovery",
+      "visual": "helmet",
+      "color": "#c6aa72",
+      "glow": {
+        "color": "#9ed6cb",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "snow-cowl",
+      "name": "Snow cowl",
+      "kind": "head",
+      "slot": "head",
+      "tags": [
+        "head",
+        "woodland"
+      ],
+      "power": 4,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "conversion",
+      "visual": "hood",
+      "color": "#a9a0bf",
+      "glow": {
+        "color": "#b5b8ed",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "glass-circlet",
+      "name": "Glass circlet",
+      "kind": "head",
+      "slot": "head",
+      "tags": [
+        "head",
+        "neon"
+      ],
+      "power": 5,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "yield",
+      "visual": "crown",
+      "color": "#a6b8a0",
+      "glow": {
+        "color": "#eac988",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "neon"
+      ]
+    },
+    {
+      "id": "pilgrim-mask",
+      "name": "Pilgrim mask",
+      "kind": "head",
+      "slot": "head",
+      "tags": [
+        "head",
+        "woodland"
+      ],
+      "power": 6,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "thorns",
+      "visual": "helmet",
+      "color": "#91bdb6",
+      "glow": {
+        "color": "#9ed6cb",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "rain-helmet",
+      "name": "Rain helmet",
+      "kind": "head",
+      "slot": "head",
+      "tags": [
+        "head",
+        "neon"
+      ],
+      "power": 2,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "haste",
+      "visual": "helmet",
+      "color": "#c6aa72",
+      "glow": {
+        "color": "#b5b8ed",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "neon"
+      ]
+    },
+    {
+      "id": "signal-goggles",
+      "name": "Signal goggles",
+      "kind": "head",
+      "slot": "head",
+      "tags": [
+        "head",
+        "neon"
+      ],
+      "power": 3,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "scavenger",
+      "visual": "goggles",
+      "color": "#a9a0bf",
+      "glow": {
+        "color": "#eac988",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "neon"
+      ]
+    },
+    {
+      "id": "linen-coat",
+      "name": "Linen coat",
+      "kind": "outfit",
+      "slot": "outfit",
+      "tags": [
+        "outfit",
+        "woodland"
+      ],
+      "power": 2,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "damage",
+      "visual": "robe",
+      "color": "#a6b8a0",
+      "glow": {
+        "color": "#9ed6cb",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "hearth-apron",
+      "name": "Hearth apron",
+      "kind": "outfit",
+      "slot": "outfit",
+      "tags": [
+        "outfit",
+        "woodland"
+      ],
+      "power": 3,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "healing",
+      "visual": "apron",
+      "color": "#91bdb6",
+      "glow": {
+        "color": "#b5b8ed",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "moss-mantle",
+      "name": "Moss mantle",
+      "kind": "outfit",
+      "slot": "outfit",
+      "tags": [
+        "outfit",
+        "woodland"
+      ],
+      "power": 4,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "guard",
+      "visual": "cloak",
+      "color": "#c6aa72",
+      "glow": {
+        "color": "#eac988",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "wool-parka",
+      "name": "Wool parka",
+      "kind": "outfit",
+      "slot": "outfit",
+      "tags": [
+        "outfit",
+        "woodland"
+      ],
+      "power": 5,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "lifesteal",
+      "visual": "coat",
+      "color": "#a9a0bf",
+      "glow": {
+        "color": "#9ed6cb",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "ash-mail",
+      "name": "Ash mail",
+      "kind": "outfit",
+      "slot": "outfit",
+      "tags": [
+        "outfit",
+        "woodland"
+      ],
+      "power": 6,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "poison",
+      "visual": "mail",
+      "color": "#a6b8a0",
+      "glow": {
+        "color": "#b5b8ed",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "river-robe",
+      "name": "River robe",
+      "kind": "outfit",
+      "slot": "outfit",
+      "tags": [
+        "outfit",
+        "woodland"
+      ],
+      "power": 2,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "chain",
+      "visual": "robe",
+      "color": "#91bdb6",
+      "glow": {
+        "color": "#eac988",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "dusk-cuirass",
+      "name": "Dusk cuirass",
+      "kind": "outfit",
+      "slot": "outfit",
+      "tags": [
+        "outfit",
+        "woodland"
+      ],
+      "power": 3,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "recovery",
+      "visual": "mail",
+      "color": "#c6aa72",
+      "glow": {
+        "color": "#9ed6cb",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "patchwork-cloak",
+      "name": "Patchwork cloak",
+      "kind": "outfit",
+      "slot": "outfit",
+      "tags": [
+        "outfit",
+        "woodland"
+      ],
+      "power": 4,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "conversion",
+      "visual": "cloak",
+      "color": "#a9a0bf",
+      "glow": {
+        "color": "#b5b8ed",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "signal-jacket",
+      "name": "Signal jacket",
+      "kind": "outfit",
+      "slot": "outfit",
+      "tags": [
+        "outfit",
+        "neon"
+      ],
+      "power": 5,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "yield",
+      "visual": "coat",
+      "color": "#a6b8a0",
+      "glow": {
+        "color": "#eac988",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "neon"
+      ]
+    },
+    {
+      "id": "golden-vest",
+      "name": "Golden vest",
+      "kind": "outfit",
+      "slot": "outfit",
+      "tags": [
+        "outfit",
+        "woodland"
+      ],
+      "power": 6,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "thorns",
+      "visual": "coat",
+      "color": "#91bdb6",
+      "glow": {
+        "color": "#9ed6cb",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "miner-overalls",
+      "name": "Miner overalls",
+      "kind": "outfit",
+      "slot": "outfit",
+      "tags": [
+        "outfit",
+        "neon"
+      ],
+      "power": 2,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "haste",
+      "visual": "overalls",
+      "color": "#c6aa72",
+      "glow": {
+        "color": "#b5b8ed",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "neon"
+      ]
+    },
+    {
+      "id": "cloud-shawl",
+      "name": "Cloud shawl",
+      "kind": "outfit",
+      "slot": "outfit",
+      "tags": [
+        "outfit",
+        "neon"
+      ],
+      "power": 3,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "scavenger",
+      "visual": "cloak",
+      "color": "#a9a0bf",
+      "glow": {
+        "color": "#eac988",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "neon"
+      ]
+    },
+    {
+      "id": "canvas-satchel",
+      "name": "Canvas satchel",
+      "kind": "pack",
+      "slot": "pack",
+      "tags": [
+        "pack",
+        "woodland"
+      ],
+      "power": 2,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "damage",
+      "visual": "satchel",
+      "color": "#a6b8a0",
+      "glow": {
+        "color": "#9ed6cb",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "survey-frame",
+      "name": "Survey frame",
+      "kind": "pack",
+      "slot": "pack",
+      "tags": [
+        "pack",
+        "woodland"
+      ],
+      "power": 3,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "healing",
+      "visual": "frame-pack",
+      "color": "#91bdb6",
+      "glow": {
+        "color": "#b5b8ed",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "herbalist-basket",
+      "name": "Herbalist basket",
+      "kind": "pack",
+      "slot": "pack",
+      "tags": [
+        "pack",
+        "woodland"
+      ],
+      "power": 4,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "guard",
+      "visual": "basket",
+      "color": "#c6aa72",
+      "glow": {
+        "color": "#eac988",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "bedroll-harness",
+      "name": "Bedroll harness",
+      "kind": "pack",
+      "slot": "pack",
+      "tags": [
+        "pack",
+        "woodland"
+      ],
+      "power": 5,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "lifesteal",
+      "visual": "bedroll",
+      "color": "#a9a0bf",
+      "glow": {
+        "color": "#9ed6cb",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "courier-pack",
+      "name": "Courier pack",
+      "kind": "pack",
+      "slot": "pack",
+      "tags": [
+        "pack",
+        "woodland"
+      ],
+      "power": 6,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "poison",
+      "visual": "satchel",
+      "color": "#a6b8a0",
+      "glow": {
+        "color": "#b5b8ed",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "cookpot-carrier",
+      "name": "Cookpot carrier",
+      "kind": "pack",
+      "slot": "pack",
+      "tags": [
+        "pack",
+        "woodland"
+      ],
+      "power": 2,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "chain",
+      "visual": "cookpot-pack",
+      "color": "#91bdb6",
+      "glow": {
+        "color": "#eac988",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "glass-specimen-case",
+      "name": "Glass specimen case",
+      "kind": "pack",
+      "slot": "pack",
+      "tags": [
+        "pack",
+        "woodland"
+      ],
+      "power": 3,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "recovery",
+      "visual": "case-pack",
+      "color": "#c6aa72",
+      "glow": {
+        "color": "#9ed6cb",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "storm-pannier",
+      "name": "Storm pannier",
+      "kind": "pack",
+      "slot": "pack",
+      "tags": [
+        "pack",
+        "woodland"
+      ],
+      "power": 4,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "conversion",
+      "visual": "satchel",
+      "color": "#a9a0bf",
+      "glow": {
+        "color": "#b5b8ed",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "lantern-rucksack",
+      "name": "Lantern rucksack",
+      "kind": "pack",
+      "slot": "pack",
+      "tags": [
+        "pack",
+        "neon"
+      ],
+      "power": 5,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "yield",
+      "visual": "lantern-pack",
+      "color": "#a6b8a0",
+      "glow": {
+        "color": "#eac988",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "neon"
+      ]
+    },
+    {
+      "id": "rope-bundle",
+      "name": "Rope bundle",
+      "kind": "pack",
+      "slot": "pack",
+      "tags": [
+        "pack",
+        "woodland"
+      ],
+      "power": 6,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "thorns",
+      "visual": "rope-pack",
+      "color": "#91bdb6",
+      "glow": {
+        "color": "#9ed6cb",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "signal-battery-rig",
+      "name": "Signal battery rig",
+      "kind": "pack",
+      "slot": "pack",
+      "tags": [
+        "pack",
+        "neon"
+      ],
+      "power": 2,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "haste",
+      "visual": "battery-pack",
+      "color": "#c6aa72",
+      "glow": {
+        "color": "#b5b8ed",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "neon"
+      ]
+    },
+    {
+      "id": "orchard-hamper",
+      "name": "Orchard hamper",
+      "kind": "pack",
+      "slot": "pack",
+      "tags": [
+        "pack",
+        "neon"
+      ],
+      "power": 3,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "scavenger",
+      "visual": "basket",
+      "color": "#a9a0bf",
+      "glow": {
+        "color": "#eac988",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "neon"
+      ]
+    },
+    {
+      "id": "hollow-bell",
+      "name": "Hollow bell",
+      "kind": "charm",
+      "slot": "trinket",
+      "tags": [
+        "charm",
+        "woodland"
+      ],
+      "power": 2,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "damage",
+      "visual": "bell",
+      "color": "#a6b8a0",
+      "glow": {
+        "color": "#9ed6cb",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "fox-tooth",
+      "name": "Fox tooth",
+      "kind": "charm",
+      "slot": "trinket",
+      "tags": [
+        "charm",
+        "woodland"
+      ],
+      "power": 3,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "healing",
+      "visual": "tooth",
+      "color": "#91bdb6",
+      "glow": {
+        "color": "#b5b8ed",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "watchtower-seal",
+      "name": "Watchtower seal",
+      "kind": "charm",
+      "slot": "trinket",
+      "tags": [
+        "charm",
+        "woodland"
+      ],
+      "power": 4,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "guard",
+      "visual": "charm",
+      "color": "#c6aa72",
+      "glow": {
+        "color": "#eac988",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "amber-beetle",
+      "name": "Amber beetle",
+      "kind": "charm",
+      "slot": "trinket",
+      "tags": [
+        "charm",
+        "woodland"
+      ],
+      "power": 5,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "lifesteal",
+      "visual": "beetle",
+      "color": "#a9a0bf",
+      "glow": {
+        "color": "#9ed6cb",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "silver-thimble",
+      "name": "Silver thimble",
+      "kind": "charm",
+      "slot": "trinket",
+      "tags": [
+        "charm",
+        "woodland"
+      ],
+      "power": 6,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "poison",
+      "visual": "thimble",
+      "color": "#a6b8a0",
+      "glow": {
+        "color": "#b5b8ed",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "rain-compass",
+      "name": "Rain compass",
+      "kind": "charm",
+      "slot": "trinket",
+      "tags": [
+        "charm",
+        "woodland"
+      ],
+      "power": 2,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "chain",
+      "visual": "compass",
+      "color": "#91bdb6",
+      "glow": {
+        "color": "#eac988",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "pocket-sundial",
+      "name": "Pocket sundial",
+      "kind": "charm",
+      "slot": "trinket",
+      "tags": [
+        "charm",
+        "woodland"
+      ],
+      "power": 3,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "recovery",
+      "visual": "compass",
+      "color": "#c6aa72",
+      "glow": {
+        "color": "#9ed6cb",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "moss-locket",
+      "name": "Moss locket",
+      "kind": "charm",
+      "slot": "trinket",
+      "tags": [
+        "charm",
+        "woodland"
+      ],
+      "power": 4,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "conversion",
+      "visual": "charm",
+      "color": "#a9a0bf",
+      "glow": {
+        "color": "#b5b8ed",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "tiny-kettle",
+      "name": "Tiny kettle",
+      "kind": "rune",
+      "slot": "rune",
+      "tags": [
+        "charm",
+        "neon"
+      ],
+      "power": 5,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "yield",
+      "visual": "kettle",
+      "color": "#a6b8a0",
+      "glow": {
+        "color": "#eac988",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "neon"
+      ]
+    },
+    {
+      "id": "moon-token",
+      "name": "Moon token",
+      "kind": "rune",
+      "slot": "rune",
+      "tags": [
+        "charm",
+        "woodland"
+      ],
+      "power": 6,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "thorns",
+      "visual": "token",
+      "color": "#91bdb6",
+      "glow": {
+        "color": "#9ed6cb",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "glass-acorn",
+      "name": "Glass acorn",
+      "kind": "rune",
+      "slot": "rune",
+      "tags": [
+        "charm",
+        "neon"
+      ],
+      "power": 2,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "haste",
+      "visual": "acorn",
+      "color": "#c6aa72",
+      "glow": {
+        "color": "#b5b8ed",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "neon"
+      ]
+    },
+    {
+      "id": "red-spool",
+      "name": "Red spool",
+      "kind": "rune",
+      "slot": "rune",
+      "tags": [
+        "charm",
+        "neon"
+      ],
+      "power": 3,
+      "rarityFloor": 0,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "scavenger",
+      "visual": "spool",
+      "color": "#a9a0bf",
+      "glow": {
+        "color": "#eac988",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "neon"
+      ]
+    },
+    {
+      "id": "artifact-1",
+      "name": "Star of the Last Road",
+      "kind": "blade",
+      "slot": "weapon",
+      "tags": [
+        "artifact"
+      ],
+      "power": 10,
+      "rarityFloor": 3,
+      "weight": 0.15,
+      "allowedAffixes": [
+        "keen",
+        "restful"
+      ],
+      "effect": "damage",
+      "visual": "long-blade",
+      "color": "#d4c696",
+      "glow": {
+        "color": "#b9e3d5",
+        "radius": 30,
+        "intensity": 0.65
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "artifact-2",
+      "name": "Pilgrim\u2019s Echo",
+      "kind": "staff",
+      "slot": "weapon",
+      "tags": [
+        "artifact"
+      ],
+      "power": 11,
+      "rarityFloor": 3,
+      "weight": 0.15,
+      "allowedAffixes": [
+        "keen",
+        "restful"
+      ],
+      "effect": "healing",
+      "visual": "orb-staff",
+      "color": "#d4c696",
+      "glow": {
+        "color": "#b9e3d5",
+        "radius": 30,
+        "intensity": 0.65
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "artifact-3",
+      "name": "Downstream Lantern",
+      "kind": "charm",
+      "slot": "trinket",
+      "tags": [
+        "artifact"
+      ],
+      "power": 12,
+      "rarityFloor": 3,
+      "weight": 0.15,
+      "allowedAffixes": [
+        "keen",
+        "restful"
+      ],
+      "effect": "guard",
+      "visual": "lantern",
+      "color": "#d4c696",
+      "glow": {
+        "color": "#b9e3d5",
+        "radius": 30,
+        "intensity": 0.65
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "artifact-4",
+      "name": "Golden Leaf Sigil",
+      "kind": "rune",
+      "slot": "rune",
+      "tags": [
+        "artifact"
+      ],
+      "power": 13,
+      "rarityFloor": 3,
+      "weight": 0.15,
+      "allowedAffixes": [
+        "keen",
+        "restful"
+      ],
+      "effect": "lifesteal",
+      "visual": "rune",
+      "color": "#d4c696",
+      "glow": {
+        "color": "#b9e3d5",
+        "radius": 30,
+        "intensity": 0.65
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "artifact-5",
+      "name": "Emberheart crownblade",
+      "kind": "blade",
+      "slot": "weapon",
+      "tags": [
+        "artifact"
+      ],
+      "power": 10,
+      "rarityFloor": 3,
+      "weight": 0.15,
+      "allowedAffixes": [
+        "keen",
+        "restful"
+      ],
+      "effect": "poison",
+      "visual": "crown-blade",
+      "color": "#d4c696",
+      "glow": {
+        "color": "#b9e3d5",
+        "radius": 30,
+        "intensity": 0.65
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "artifact-6",
+      "name": "Surveyor\u2019s Compass",
+      "kind": "staff",
+      "slot": "weapon",
+      "tags": [
+        "artifact"
+      ],
+      "power": 11,
+      "rarityFloor": 3,
+      "weight": 0.15,
+      "allowedAffixes": [
+        "keen",
+        "restful"
+      ],
+      "effect": "chain",
+      "visual": "compass",
+      "color": "#d4c696",
+      "glow": {
+        "color": "#b9e3d5",
+        "radius": 30,
+        "intensity": 0.65
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "artifact-7",
+      "name": "Night Sorter\u2019s Bell",
+      "kind": "charm",
+      "slot": "trinket",
+      "tags": [
+        "artifact"
+      ],
+      "power": 12,
+      "rarityFloor": 3,
+      "weight": 0.15,
+      "allowedAffixes": [
+        "keen",
+        "restful"
+      ],
+      "effect": "recovery",
+      "visual": "bell",
+      "color": "#d4c696",
+      "glow": {
+        "color": "#b9e3d5",
+        "radius": 30,
+        "intensity": 0.65
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "artifact-8",
+      "name": "Pale Orchard Seed",
+      "kind": "rune",
+      "slot": "rune",
+      "tags": [
+        "artifact"
+      ],
+      "power": 13,
+      "rarityFloor": 3,
+      "weight": 0.15,
+      "allowedAffixes": [
+        "keen",
+        "restful"
+      ],
+      "effect": "conversion",
+      "visual": "acorn",
+      "color": "#d4c696",
+      "glow": {
+        "color": "#b9e3d5",
+        "radius": 30,
+        "intensity": 0.65
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "artifact-9",
+      "name": "Rain City Bracers",
+      "kind": "blade",
+      "slot": "weapon",
+      "tags": [
+        "artifact"
+      ],
+      "power": 10,
+      "rarityFloor": 3,
+      "weight": 0.15,
+      "allowedAffixes": [
+        "keen",
+        "restful"
+      ],
+      "effect": "yield",
+      "visual": "bracers",
+      "color": "#d4c696",
+      "glow": {
+        "color": "#b9e3d5",
+        "radius": 30,
+        "intensity": 0.65
+      },
+      "pools": [
+        "neon"
+      ]
+    },
+    {
+      "id": "artifact-10",
+      "name": "Tideland Coil",
+      "kind": "staff",
+      "slot": "weapon",
+      "tags": [
+        "artifact"
+      ],
+      "power": 11,
+      "rarityFloor": 3,
+      "weight": 0.15,
+      "allowedAffixes": [
+        "keen",
+        "restful"
+      ],
+      "effect": "thorns",
+      "visual": "coil",
+      "color": "#d4c696",
+      "glow": {
+        "color": "#b9e3d5",
+        "radius": 30,
+        "intensity": 0.65
+      },
+      "pools": [
+        "neon"
+      ]
+    },
+    {
+      "id": "artifact-11",
+      "name": "Prism Dream Rune",
+      "kind": "charm",
+      "slot": "trinket",
+      "tags": [
+        "artifact"
+      ],
+      "power": 12,
+      "rarityFloor": 3,
+      "weight": 0.15,
+      "allowedAffixes": [
+        "keen",
+        "restful"
+      ],
+      "effect": "haste",
+      "visual": "rune",
+      "color": "#d4c696",
+      "glow": {
+        "color": "#b9e3d5",
+        "radius": 30,
+        "intensity": 0.65
+      },
+      "pools": [
+        "neon"
+      ]
+    },
+    {
+      "id": "artifact-12",
+      "name": "Horizon Hearthstone",
+      "kind": "rune",
+      "slot": "rune",
+      "tags": [
+        "artifact"
+      ],
+      "power": 13,
+      "rarityFloor": 3,
+      "weight": 0.15,
+      "allowedAffixes": [
+        "keen",
+        "restful"
+      ],
+      "effect": "scavenger",
+      "visual": "hearthstone",
+      "color": "#d4c696",
+      "glow": {
+        "color": "#b9e3d5",
+        "radius": 30,
+        "intensity": 0.65
+      },
+      "pools": [
+        "neon"
+      ]
+    },
+    {
+      "id": "camp-flint",
+      "name": "Firekeeper flint",
+      "kind": "charm",
+      "slot": "trinket",
+      "tags": [
+        "artifact"
+      ],
+      "power": 1,
+      "rarityFloor": 0,
+      "weight": 0.15,
+      "allowedAffixes": [
+        "keen",
+        "restful"
+      ],
+      "effect": "guard",
+      "visual": "rune",
+      "color": "#d4c696",
+      "glow": {
+        "color": "#b9e3d5",
+        "radius": 30,
+        "intensity": 0.65
+      },
+      "pools": [
+        "woodland"
+      ]
+    },
+    {
+      "id": "fishing-kit",
+      "name": "River fishing kit",
+      "kind": "charm",
+      "slot": "trinket",
+      "tags": [
+        "artifact"
+      ],
+      "power": 1,
+      "rarityFloor": 0,
+      "weight": 0.15,
+      "allowedAffixes": [
+        "keen",
+        "restful"
+      ],
+      "effect": "guard",
+      "visual": "fishing-rod",
+      "color": "#d4c696",
+      "glow": {
+        "color": "#b9e3d5",
+        "radius": 30,
+        "intensity": 0.65
+      },
+      "pools": [
+        "woodland"
+      ]
+    }
+  ],
+  "affixes": {
+    "keen": {
+      "stat": "damage",
+      "value": 2
+    },
+    "stout": {
+      "stat": "ward",
+      "value": 1
+    },
+    "lucky": {
+      "stat": "gather",
+      "value": 1
+    },
+    "restful": {
+      "stat": "recovery",
+      "value": 1
+    }
+  }
+}

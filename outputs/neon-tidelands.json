@@ -1,0 +1,501 @@
+{
+  "version": 2,
+  "id": "neon-tidelands",
+  "title": "Neon Tidelands",
+  "seed": "rain-on-glass",
+  "stages": [
+    {
+      "name": "Rain market",
+      "biome": "neon",
+      "steps": 24,
+      "palette": [
+        "#244047",
+        "#34495c"
+      ],
+      "encounters": [
+        {
+          "kind": "battle",
+          "name": "Salvage drone",
+          "weight": 4,
+          "family": "golem"
+        },
+        {
+          "kind": "gather",
+          "name": "Rooftop herb garden",
+          "weight": 2
+        },
+        {
+          "kind": "discovery",
+          "name": "An abandoned repair shrine",
+          "weight": 3
+        },
+        {
+          "kind": "pursuit",
+          "name": "Shadows along the ridge",
+          "weight": 1,
+          "lootTags": [
+            "weapon",
+            "head"
+          ],
+          "family": "wraith"
+        },
+        {
+          "kind": "sanctuary",
+          "name": "Sheltered spring",
+          "weight": 1
+        },
+        {
+          "kind": "gather",
+          "name": "A shift at the rain-market noodle stall",
+          "weight": 2,
+          "job": "noodle-shift"
+        }
+      ],
+      "pool": "neon-0",
+      "templates": [
+        "lake-edge",
+        "ridge",
+        "grove"
+      ],
+      "landmark": {
+        "kind": "landmark",
+        "name": "Rain market \u00b7 trail marker",
+        "weight": 1
+      },
+      "campSites": [
+        {
+          "name": "Sheltered roadside clearing",
+          "kind": "clearing",
+          "water": false
+        }
+      ]
+    },
+    {
+      "name": "Flooded station",
+      "biome": "river",
+      "steps": 24,
+      "palette": [
+        "#284d60",
+        "#44627b"
+      ],
+      "encounters": [
+        {
+          "kind": "battle",
+          "name": "Salvage drone",
+          "weight": 4,
+          "family": "golem"
+        },
+        {
+          "kind": "gather",
+          "name": "Rooftop herb garden",
+          "weight": 2
+        },
+        {
+          "kind": "discovery",
+          "name": "An abandoned repair shrine",
+          "weight": 3
+        },
+        {
+          "kind": "pursuit",
+          "name": "Shadows along the ridge",
+          "weight": 1,
+          "lootTags": [
+            "weapon",
+            "head"
+          ],
+          "family": "wraith"
+        },
+        {
+          "kind": "sanctuary",
+          "name": "Sheltered spring",
+          "weight": 1
+        }
+      ],
+      "pool": "neon-1",
+      "templates": [
+        "lake-edge",
+        "ridge",
+        "grove"
+      ],
+      "landmark": {
+        "kind": "landmark",
+        "name": "Flooded station \u00b7 trail marker",
+        "weight": 1
+      },
+      "campSites": [
+        {
+          "name": "Waterside rest",
+          "kind": "clearing",
+          "water": true
+        }
+      ]
+    },
+    {
+      "name": "Glass cathedral",
+      "biome": "city",
+      "steps": 24,
+      "palette": [
+        "#3c4059",
+        "#777192"
+      ],
+      "encounters": [
+        {
+          "kind": "battle",
+          "name": "Salvage drone",
+          "weight": 4,
+          "family": "golem"
+        },
+        {
+          "kind": "gather",
+          "name": "Rooftop herb garden",
+          "weight": 2
+        },
+        {
+          "kind": "discovery",
+          "name": "An abandoned repair shrine",
+          "weight": 3
+        },
+        {
+          "kind": "pursuit",
+          "name": "Shadows along the ridge",
+          "weight": 1,
+          "lootTags": [
+            "weapon",
+            "head"
+          ],
+          "family": "wraith"
+        },
+        {
+          "kind": "sanctuary",
+          "name": "Sheltered spring",
+          "weight": 1
+        }
+      ],
+      "pool": "neon-2",
+      "templates": [
+        "lake-edge",
+        "ridge",
+        "grove"
+      ],
+      "landmark": {
+        "kind": "landmark",
+        "name": "Glass cathedral \u00b7 trail marker",
+        "weight": 1
+      },
+      "campSites": [
+        {
+          "name": "Sheltered roadside clearing",
+          "kind": "clearing",
+          "water": false
+        }
+      ]
+    }
+  ],
+  "loot": [
+    {
+      "key": "folded-blade-bracers",
+      "name": "Folded blade bracers",
+      "kind": "bracers",
+      "rarity": 3,
+      "power": 15,
+      "glow": "#e792ce",
+      "perk": "damage"
+    },
+    {
+      "key": "storm-lens-rune",
+      "name": "Storm lens rune",
+      "kind": "rune",
+      "rarity": 2,
+      "power": 6,
+      "glow": "#82dbed",
+      "perk": "ward"
+    },
+    {
+      "key": "pocket-reheater",
+      "name": "Pocket reheater",
+      "kind": "charm",
+      "rarity": 1,
+      "power": 5,
+      "glow": "#e6bb79",
+      "perk": "food"
+    }
+  ],
+  "catalogVersion": 2,
+  "pools": {
+    "neon-0": [
+      {
+        "id": "lantern-cutlass",
+        "weight": 3
+      },
+      {
+        "id": "rain-dagger",
+        "weight": 0.5
+      },
+      {
+        "id": "prism-katana",
+        "weight": 0.5
+      },
+      {
+        "id": "moth-spindle",
+        "weight": 3
+      },
+      {
+        "id": "bellwood-pole",
+        "weight": 0.5
+      },
+      {
+        "id": "aurora-branch",
+        "weight": 0.5
+      },
+      {
+        "id": "glass-circlet",
+        "weight": 3
+      },
+      {
+        "id": "rain-helmet",
+        "weight": 0.5
+      },
+      {
+        "id": "signal-goggles",
+        "weight": 0.5
+      },
+      {
+        "id": "signal-jacket",
+        "weight": 3
+      },
+      {
+        "id": "miner-overalls",
+        "weight": 0.5
+      },
+      {
+        "id": "cloud-shawl",
+        "weight": 0.5
+      },
+      {
+        "id": "lantern-rucksack",
+        "weight": 3
+      },
+      {
+        "id": "signal-battery-rig",
+        "weight": 0.5
+      },
+      {
+        "id": "orchard-hamper",
+        "weight": 0.5
+      },
+      {
+        "id": "tiny-kettle",
+        "weight": 3
+      },
+      {
+        "id": "glass-acorn",
+        "weight": 0.5
+      },
+      {
+        "id": "red-spool",
+        "weight": 0.5
+      },
+      {
+        "id": "artifact-9",
+        "weight": 0.44999999999999996
+      },
+      {
+        "id": "artifact-10",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-11",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-12",
+        "weight": 0.44999999999999996
+      }
+    ],
+    "neon-1": [
+      {
+        "id": "lantern-cutlass",
+        "weight": 0.5
+      },
+      {
+        "id": "rain-dagger",
+        "weight": 3
+      },
+      {
+        "id": "prism-katana",
+        "weight": 0.5
+      },
+      {
+        "id": "moth-spindle",
+        "weight": 0.5
+      },
+      {
+        "id": "bellwood-pole",
+        "weight": 3
+      },
+      {
+        "id": "aurora-branch",
+        "weight": 0.5
+      },
+      {
+        "id": "glass-circlet",
+        "weight": 0.5
+      },
+      {
+        "id": "rain-helmet",
+        "weight": 3
+      },
+      {
+        "id": "signal-goggles",
+        "weight": 0.5
+      },
+      {
+        "id": "signal-jacket",
+        "weight": 0.5
+      },
+      {
+        "id": "miner-overalls",
+        "weight": 3
+      },
+      {
+        "id": "cloud-shawl",
+        "weight": 0.5
+      },
+      {
+        "id": "lantern-rucksack",
+        "weight": 0.5
+      },
+      {
+        "id": "signal-battery-rig",
+        "weight": 3
+      },
+      {
+        "id": "orchard-hamper",
+        "weight": 0.5
+      },
+      {
+        "id": "tiny-kettle",
+        "weight": 0.5
+      },
+      {
+        "id": "glass-acorn",
+        "weight": 3
+      },
+      {
+        "id": "red-spool",
+        "weight": 0.5
+      },
+      {
+        "id": "artifact-9",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-10",
+        "weight": 0.44999999999999996
+      },
+      {
+        "id": "artifact-11",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-12",
+        "weight": 0.075
+      }
+    ],
+    "neon-2": [
+      {
+        "id": "lantern-cutlass",
+        "weight": 0.5
+      },
+      {
+        "id": "rain-dagger",
+        "weight": 0.5
+      },
+      {
+        "id": "prism-katana",
+        "weight": 3
+      },
+      {
+        "id": "moth-spindle",
+        "weight": 0.5
+      },
+      {
+        "id": "bellwood-pole",
+        "weight": 0.5
+      },
+      {
+        "id": "aurora-branch",
+        "weight": 3
+      },
+      {
+        "id": "glass-circlet",
+        "weight": 0.5
+      },
+      {
+        "id": "rain-helmet",
+        "weight": 0.5
+      },
+      {
+        "id": "signal-goggles",
+        "weight": 3
+      },
+      {
+        "id": "signal-jacket",
+        "weight": 0.5
+      },
+      {
+        "id": "miner-overalls",
+        "weight": 0.5
+      },
+      {
+        "id": "cloud-shawl",
+        "weight": 3
+      },
+      {
+        "id": "lantern-rucksack",
+        "weight": 0.5
+      },
+      {
+        "id": "signal-battery-rig",
+        "weight": 0.5
+      },
+      {
+        "id": "orchard-hamper",
+        "weight": 3
+      },
+      {
+        "id": "tiny-kettle",
+        "weight": 0.5
+      },
+      {
+        "id": "glass-acorn",
+        "weight": 0.5
+      },
+      {
+        "id": "red-spool",
+        "weight": 3
+      },
+      {
+        "id": "artifact-9",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-10",
+        "weight": 0.075
+      },
+      {
+        "id": "artifact-11",
+        "weight": 0.44999999999999996
+      },
+      {
+        "id": "artifact-12",
+        "weight": 0.075
+      }
+    ]
+  },
+  "worldPack": {
+    "version": 1,
+    "provenance": "Original authored prototype. Genre references inform mood; no screenplay text, franchise names or extracted assets.",
+    "summary": "Ordered landmarks, seeded encounters, compatible camp sites and carried possessions."
+  }
+}

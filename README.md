@@ -30,10 +30,11 @@ Read [recovery](docs/RECOVERY.md) and [implementation workflow](docs/WORKFLOW.md
 
 The private GitHub repository backs up source, not Chrome saves or the projector installation. Never expose it publicly without Jeff's authorization. Do not run broad cleanup, reset or force-push commands over another session's work.
 
-## Current visual pass — owner review before further life systems
+## Current visual pass — P0.5 reference-art refinement and close inspection
 
-See [living-diorama release evidence](docs/LIVING-DIORAMA-RELEASE-2026-10-10.md) and the [controlling assignment](docs/NEXT-CODEX-ASSIGNMENT-LIVING-DIORAMA.md). P0 changes the existing primary game into a floating sculpted landform with a grounded resident; the ◉ icon cycles watch, inspect and glance. Native-size before/after, continuous actual gameplay and preservation checks accompany the release. Owner visual acceptance comes before [P1–P6](docs/PRODUCT-MANIFEST-AND-ROADMAP.md). Earlier roadside release/contract documents remain historical evidence, not proof that the owner accepted their art.
+The [living-diorama P0 release](docs/LIVING-DIORAMA-RELEASE-2026-10-10.md) produced a floating landmass with a grounded traveler and camp, three ◉ views and real native-size evidence; the user assesses the result as **~20% toward intended art quality**, not approved visual completion. The owner's detailed key art shows rich rock/root strata, foliage/water, eccentric lived-in A-frame/greenhouse architecture, believable equipment and contact, warm lanterns and cool magical accents, with actual **Glance / Watch / Close** compositions.
 
+**NEXT: [P0.5 Art-First Diorama + Camera / Desktop Inspection Assignment](docs/NEXT-CODEX-ASSIGNMENT-DESKTOP-DIORAMA-INSPECT-2026-10-11.md)**. One original, detailed working biome/camp and truly close traveler zoom outrank adding optional second view/transparent compositor integration. Mouse-wheel/drag and visibly distinct 3 cameras, actual game-state continuity, preservation and tiny-size evidence are required. Native compositor transparency and read-only same-sim local inspection are desired but must be proved on Deck/Wayland and never justify a new duplicate simulator. The earlier [P0 assignment](docs/NEXT-CODEX-ASSIGNMENT-LIVING-DIORAMA.md) is implemented history, not today's new task. Next life/loot/replay/homestead phases remain in the [Product Manifest](docs/PRODUCT-MANIFEST-AND-ROADMAP.md).
 
 ## Journey DNA demo (October 10)
 

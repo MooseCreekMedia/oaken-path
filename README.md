@@ -20,7 +20,7 @@ Plain JS/Canvas at 30 fps, fixed-step simulation at 10 Hz. State/simulation, inv
 
 Use [current state](outputs/CURRENT-STATE.md), [specification](outputs/V1-SPEC.md) and [Cohesion 0.1 results](outputs/COHESION-0.1-RELEASE-CHECKS.md) for behavior, verification and limitations. [Journey authoring](outputs/JOURNEY-AUTHORING.md) describes original content packs. [Changelog](CHANGELOG.md) records completed changes. The historical visual report applies to its own build.
 
-The Oaken Path Design Bible is the intended design reference, but no local file by that name was found. The Design Studio folder contains handoff/idea notes; no automatic Bible synchronization is claimed.
+The living design reference is [Oaken Path Design Bible v0.2](docs/OAKEN-PATH-DESIGN-BIBLE.md), committed to this private repository. This is design intent, not evidence that the corresponding mechanics have been implemented or that the separate Steam Deck Design Studio folder was synchronized.
 
 ## Preservation and collaboration
 

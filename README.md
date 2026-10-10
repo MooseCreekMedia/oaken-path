@@ -1,6 +1,8 @@
 # Oaken Path
 
-A miniature 3D expedition with pixel-art characters and optional desktop companion. The player tends equipment and progression; the traveler handles encounters and camp work. This is not yet a finished Steam game.
+**Approved product vision:** a **tiny floating living diorama** inhabited by an autonomous but influenceable traveler; long-form expeditions/loot, gradually emerging personality and homestead, and lifelong cross-world history. It should feel like a small living Tamagotchi world-object on the desktop, not just a sideways road rendered in 3D.
+
+**Current software reality:** an existing technically functioning Three.js/pixel-sprite expedition, not yet visually accepted as that world-object; no production lifelong-life simulator yet. The player tends equipment/progression while the traveler auto-explores/battles/camps. This is not yet a finished Steam game.
 
 ## Run and test
 
@@ -20,7 +22,7 @@ Plain JavaScript simulation at 10 Hz with a locally bundled Three.js r180 WebGL2
 
 Use [current state](outputs/CURRENT-STATE.md), [specification](outputs/V1-SPEC.md) and [Cohesion 0.1 results](outputs/COHESION-0.1-RELEASE-CHECKS.md) for behavior, verification and limitations. [Journey authoring](outputs/JOURNEY-AUTHORING.md) describes original content packs. [Changelog](CHANGELOG.md) records completed changes. The historical visual report applies to its own build.
 
-The living design reference is [Oaken Path Design Bible v0.2](docs/OAKEN-PATH-DESIGN-BIBLE.md), committed to this private repository. This is design intent, not evidence that the corresponding mechanics have been implemented or that the separate Steam Deck Design Studio folder was synchronized.
+**Start here:** [Controlling Product Manifest & Roadmap](docs/PRODUCT-MANIFEST-AND-ROADMAP.md) → [Design Bible v0.3](docs/OAKEN-PATH-DESIGN-BIBLE.md) → [Next owner-approved visual coding assignment](docs/NEXT-CODEX-ASSIGNMENT-LIVING-DIORAMA.md). These capture the completed travel/life/home/combat interviews and owner's rejection of the previous visually flat road-like presentation. Design intent is not deployed runtime evidence.
 
 ## Preservation and collaboration
 
@@ -28,9 +30,9 @@ Read [recovery](docs/RECOVERY.md) and [implementation workflow](docs/WORKFLOW.md
 
 The private GitHub repository backs up source, not Chrome saves or the projector installation. Never expose it publicly without Jeff's authorization. Do not run broad cleanup, reset or force-push commands over another session's work.
 
-## Next-pass preparation
+## Immediate next pass — accepted miniature visual identity
 
-[Contract proposal](docs/NEXT-PASS-CONTRACTS.md) reconciles the Bible with inspected source and orders one contextual recovery slice before larger systems. [Workspace maintenance](docs/WORKSPACE-PREPARATION-2026-10-10.md) records app updates, preservation and launcher limitations. These documents are plans/maintenance evidence, not new gameplay implementation.
+**First:** [One bounded living-diorama implementation](docs/NEXT-CODEX-ASSIGNMENT-LIVING-DIORAMA.md). Preserve existing Three.js/WebGL, gameplay state, saves, and services; restructure the visual composition into a **bounded floating sculpted landform with a grounded readable resident**; deliver native-size BEFORE/AFTER and continuous real-game video. The P0 acceptance gate is visual, not just test suites. **Then:** [P1–P6 roadmap](docs/PRODUCT-MANIFEST-AND-ROADMAP.md) develops an autonomous day, meaningful item builds, world revisits, organic A-frame/greenhouse homestead and aging history, before private alpha and Steam. Earlier [contract proposal](docs/NEXT-PASS-CONTRACTS.md) and [workspace notes](docs/WORKSPACE-PREPARATION-2026-10-10.md) are historical, not current controlling priorities.
 
 
 ## Journey DNA demo (October 10)

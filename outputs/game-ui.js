@@ -1,12 +1,16 @@
 let campPreview = null;
 const worldView = globalThis.AcreWorldView?.create(c);
 if(!worldView&&globalThis.AcreWorldView){const replacement=document.createElement('canvas');replacement.id='view';replacement.width=460;replacement.height=180;replacement.setAttribute('aria-label','Preserved Canvas view · WebGL2 unavailable');c.replaceWith(replacement);c=replacement;}
-const render = worldView ? v=>worldView.render(v) : AcreRenderer.create(c);
+const publishInspection=globalThis.AcreInspectionFeed?.owner()||(()=>{});
+const render = worldView ? v=>{worldView.render(v);publishInspection(v);} : AcreRenderer.create(c);
 if(worldView){
   window.acreWorld=worldView;
   document.querySelector('#gameScene>nav').append($('camera'));
-  $('camera').title='View: watch · click for inspect, glance, watch';
+  $('camera').title='View: watch · click for close, glance, watch';
   $('camera').setAttribute('aria-label','Change diorama zoom');
+  const inspect=document.createElement('button');inspect.textContent='◉ Inspect on this screen';inspect.title='Read-only view of this game, independent zoom';inspect.onclick=()=>window.open('/inspect.html','oaken-read-only-inspector','width=920,height=540');$('settings').append(inspect);
+  const follow=document.createElement('button');follow.textContent='⌖ Follow traveler';follow.onclick=()=>{worldView.recenter();closePanels();};$('settings').append(follow);
+  const quiet=document.createElement('button');quiet.textContent='◌ Quiet view';quiet.onclick=()=>{document.querySelector('#gameScene').classList.toggle('quietView');closePanels();};$('settings').append(quiet);
 }
 function draw() {
   render({
@@ -503,7 +507,7 @@ $("cook").onclick = () => {
   }
 };
 $("camera").onclick = () => {
-  if(worldView){closePanels();const view=worldView.toggleClose();$('camera').title='View: '+view+' · click to change zoom';$('camera').setAttribute('aria-label','Diorama view: '+view+' · change zoom');return;}
+  if(worldView){closePanels();const mode=worldView.toggleClose(),view=mode==='inspect'?'close':mode;$('camera').title='View: '+view+' · click to change zoom';$('camera').setAttribute('aria-label','Diorama view: '+view+' · change zoom');return;}
   camera = camera === "shoulder" ? "first" : "shoulder";
   $("camera").title = "View: " + camera + " · click to switch";
   save();

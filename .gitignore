@@ -77,3 +77,10 @@
 !/outputs/workshop.html
 !/outputs/workshop.js
 !/outputs/vendor/
+
+# Original P0.5 art and view-only camera kit.
+!/outputs/diorama-art.js
+!/outputs/diorama-camera.js
+!/outputs/inspection-feed.js
+!/outputs/inspection-view.js
+!/outputs/inspect.html

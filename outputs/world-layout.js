@@ -25,7 +25,7 @@
   camp(point,seed){return this.point((point[0]-234)*.019,(point[1]-156)*.045,seed);},
   placedPack(seed){return this.camp([126,166],seed);},
   contains(x,z,seed){const a=Math.atan2(z/4.3,x/7);return Math.hypot(x/7,z/4.3)<=this.radius(a,seed);},
-  views:{glance:11.4,watch:10.4,inspect:6.4}
+  views:{glance:13.4,watch:5.2,inspect:2.05}
  };
  root.AcreWorldLayout={LEG,CHUNK,hash,ground,path,progress,advance,campPoint,diorama};
  if(typeof module!=='undefined')module.exports=root.AcreWorldLayout;

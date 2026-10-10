@@ -40,3 +40,6 @@ Synchronized canonical Design Bible v0.2 via fast-forward, reconciled it with in
 - Added pure continuous region projection, surface-grounded actor/encounter/camp anchors, movement/encounter facing and observed damage text; no simulation or inventory rewrite.
 - Exposed three smoothly changing framings on a persistent zoom icon, including 360-wide layout.
 - Added projection/grounding tests and native-size release evidence; see docs/LIVING-DIORAMA-RELEASE-2026-10-10.md for measured gates, preservation and remaining art limitations. Owner visual acceptance remains pending.
+
+
+Art-first P0.5: see [release and recovery notes](docs/ART-P05-RELEASE-2026-10-11.md). Original layered camp/world art, close camera controls and optional same-owner read-only inspection; transparent live desktop mode remains deferred.

@@ -1,0 +1,7 @@
+# Curated prop shelf v1
+Three individually extracted Kenney Mini Dungeon 2.0 CC0 props: pot, chair and barrel. Exact source/pack URLs, hashes, license snapshot, dimensions, triangles, pivots and adaptations are in catalog.json. Source GLBs and their small atlas are retained for reproducible Blender import. No paid bundle, Quaternius or Poly Haven assets included. CC0 is verified on the pack page and supplied License.txt, accessed 2026-10-11.
+
+Run Blender --background --python outputs/authoring/adapt-curated-assets.py -- outputs/assets/curated. View /asset-shelf.html; no game state or save imports. Only the adapted pot enters the living scene, only when the existing pot tool is owned. Chair/barrel remain shelf candidates, not acquired items. No rig/animation retarget claim.
+
+## Style and proportion contract
+Metres, Y-up GLB, bottom-centre floor pivot; held tools use named hand socket with blade/tool +Y. Traveler ~1.2m; chair .82m, pot .32m. Keep silhouettes distinct at 460×240, matte earth/teal/brass palette, at most two materials per tiny prop, preferably <1,000 triangles and no live textures above 256px. Mesh/material versions belong in filenames and metadata. Existing hero art is original and not replaced. Animated imports need bone mapping, foot/hand contacts and actual idle/walk/work tests before admission; no auto-retarget promise. Changes in scale/pivot require native-size and physical station recheck.

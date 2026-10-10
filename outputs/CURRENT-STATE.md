@@ -46,3 +46,6 @@ The primary renderer now presents one bounded sculpted floating landmass with ex
 
 ## P0.6 — 11 October 2026
 Functional original Blender GLB shelter and equipped sword, shared sphere/drape/flat projection, source-distance journey window; one existing sim/save. See ../docs/ART-P06-RELEASE-2026-10-11.md for native verification and explicit experimental/art limitations. No permanent housing economy, new rig, alpha overlay or new worlds.
+
+## P0.7 bounded pass
+See ../docs/ART-P07-RELEASE-2026-10-11.md. Quiet default controls and orbit retain the single native simulation; optional Qt alpha prototype is not enabled as a replacement.

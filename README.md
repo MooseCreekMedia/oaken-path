@@ -53,3 +53,5 @@ Art-first P0.5: see [release and recovery notes](docs/ART-P05-RELEASE-2026-10-11
 
 
 P0.6: original Blender-authored functional A-frame/sword, shared experimental curved-world projection and distance-driven journey scenery. See [verified release, evidence, limits and recovery](docs/ART-P06-RELEASE-2026-10-11.md). Owner visual review remains required before further development.
+
+P0.7 implementation: [orbit, instruments, activity and honest transparency gate](docs/ART-P07-RELEASE-2026-10-11.md). Native Chrome remains sole owner; transparent Qt replacement is not enabled.

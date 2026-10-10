@@ -93,3 +93,10 @@
 !/outputs/world-projection.js
 !/outputs/hero-assets.js
 !/outputs/assets/hero/geometry-contract.json
+
+# P0.7 optional read-only native host, never runtime relay tokens.
+!/outputs/desktop-orb.qml
+!/outputs/desktop-orb-bridge.py
+/outputs/overlay-session.json
+!/outputs/assets/curated/
+!/outputs/asset-shelf.html

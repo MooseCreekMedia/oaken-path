@@ -90,6 +90,8 @@ function draw() {
 let inventorySignature = "",
   logSignature = "";
 function ui() {
+  document.body.classList.toggle("calmer",!!s.reducedMotion);
+  if($("dangerCue")){const danger=$("dangerCue");danger.hidden=s.hp>25&&!s.paused&&!loaded.invalid;danger.textContent=loaded.invalid?"Save recovery required":s.paused?"Paused · open instruments":"Low health · "+Math.round(s.hp)+" HP";}
   if($("travelerHUD")){
     const level=s.progression?.level||1,rank=["Trailhand","Wayfinder","Hearthkeeper","Farwalker","Starfarer"][Math.min(4,Math.floor((level-1)/10))];
     $("hudName").textContent=s.travelerName||"Wayfarer";$("hudRank").textContent=rank;$("hudLevel").textContent="Lv "+level;
@@ -636,3 +638,10 @@ $("activity").onclick=()=>$("travelerHUD").onclick();
 $("travelerHUD").onclick=()=>{closePanels();const k=AcreCamp.init(s);$("statsBody").textContent=(s.travelerName||"Wayfarer")+" · Level "+s.progression.level+" · "+$("hudRank").textContent+". HP "+Math.round(s.hp)+"/100. Energy "+Math.round(s.energy)+"/100. Coins "+s.coins+". XP "+s.progression.xp+". Fishing "+k.skills.fishing+", cooking "+k.skills.cooking+", gardening "+k.skills.gardening+" XP. Field quilt: "+(k.quilt?"crafted":"learn after 20 cooking XP; bedroll, 3 wood, 2 scrap")+". Preparation: "+s.preparation.charges+" encounters. "+$("status").textContent;openLivePanel("statsDetails");};
 $("closeStats").onclick=()=>$("statsDetails").close();
 $("reducedMotion").checked=!!s.reducedMotion;$("reducedMotion").onchange=e=>{s.reducedMotion=e.target.checked;save();};
+
+// View-only instruments never pause or alter the simulation.
+const instruments=$('instrumentToggle');
+function showInstruments(open){document.body.classList.toggle('instruments-open',open);instruments.setAttribute('aria-expanded',String(open));instruments.setAttribute('aria-label',open?'Fold instruments':'Unfold instruments');}
+instruments.onclick=()=>showInstruments(!document.body.classList.contains('instruments-open'));
+$('dangerCue').onclick=()=>$('travelerHUD').click();
+addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='Escape'){closePanels();showInstruments(false);}else if(e.key.toLowerCase()==='i'){showInstruments(!document.body.classList.contains('instruments-open'));}else if(e.key.toLowerCase()==='b'){$('gear').click();}else if(e.key.toLowerCase()==='j'){$('portals').click();}else if(e.key.toLowerCase()==='h'){$('travelerHUD').click();}});

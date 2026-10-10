@@ -11,3 +11,7 @@ The immediately preceding working source was recovered from the six-file pre-coh
 ## Version control and preservation — 2026-10-10
 
 Established a curated Git repository, private remote, reproducible state-test entry points and separate source/save/deployment recovery documentation. No game behavior was changed during this preservation pass.
+
+## 2026-10-10 — Workspace preparation
+
+Synchronized canonical Design Bible v0.2 via fast-forward, reconciled it with inspected runtime in docs/NEXT-PASS-CONTRACTS.md, and recorded maintenance/update/launcher verification and limitations. No gameplay or save-format change. Local private workspace launcher is intentionally outside source control.

@@ -27,3 +27,7 @@ The living design reference is [Oaken Path Design Bible v0.2](docs/OAKEN-PATH-DE
 Read [recovery](docs/RECOVERY.md) and [implementation workflow](docs/WORKFLOW.md) before deployment. Git tracks curated game/companion source, assets, tests and authoritative implementation notes. It deliberately excludes runtime saves, credentials, local machine configuration, caches, desktop captures and generated playback/test results. Existing local operational notes and media remain on disk.
 
 The private GitHub repository backs up source, not Chrome saves or the projector installation. Never expose it publicly without Jeff's authorization. Do not run broad cleanup, reset or force-push commands over another session's work.
+
+## Next-pass preparation
+
+[Contract proposal](docs/NEXT-PASS-CONTRACTS.md) reconciles the Bible with inspected source and orders one contextual recovery slice before larger systems. [Workspace maintenance](docs/WORKSPACE-PREPARATION-2026-10-10.md) records app updates, preservation and launcher limitations. These documents are plans/maintenance evidence, not new gameplay implementation.

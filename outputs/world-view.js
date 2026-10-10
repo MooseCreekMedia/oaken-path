@@ -1,9 +1,11 @@
+import {loadHeroes} from './hero-assets.js';
 /* A single GPU view of the existing simulation. Locally bundled Three.js r180. */
 (function(root){
  'use strict';
- const T=root.AcreThree,L=root.AcreWorldLayout,D=L.diorama;
+ const T=root.AcreThree,L=root.AcreWorldLayout;
  const palettes={meadow:['#b4cbc5','#8db477','#b7aa7f','#37664d'],goldwood:['#d0c8ab','#89905c','#c8ba80','#606a40'],river:['#b0cbc8','#6c8f79','#c4b590','#355e57'],alpine:['#b6cbd2','#78919a','#b3b3a0','#344f60'],snow:['#c1d3de','#a6b8bd','#d9d5bd','#50667b'],cavern:['#1b293d','#364d50','#7f8271','#20343d'],neon:['#202d47','#3f6267','#667078','#26334d'],city:['#a5bcc1','#71857d','#afa98b','#3b5964'],ruins:['#a7b9b6','#7d8b73','#b9ac83','#405a55']};
  function create(canvas){
+  const D={...L.diorama}; // Per-view projection state: inspector cannot redirect owner terrain.
   let renderer;
   try{renderer=new T.WebGLRenderer({canvas,antialias:false,alpha:false,powerPreference:'low-power',preserveDrawingBuffer:false});}catch(e){console.warn('Miniature renderer unavailable; preserved Canvas view',e);return null;}
   renderer.setPixelRatio(1);renderer.outputColorSpace=T.SRGBColorSpace;
@@ -11,6 +13,12 @@
   scene.fog=new T.Fog('#253b48',38,70);
   const ambient=new T.HemisphereLight('#e3e6ce','#758392',2.1),sunlight=new T.DirectionalLight('#ffe4b2',2.1);sunlight.position.set(-8,16,9);scene.add(ambient,sunlight);
   const resources=new Set(),chunks=new Map(),mats={};const cameraFocus=new T.Vector3(0,0,0);let foot=null,packFoot=null,viewMode='watch',viewSpan=D.views.watch;const controls=root.AcreDioramaCamera.create();let disposed=false,lost=false,lastSeed=null,lastBiome=null,lastDistance=null,cameraX=null,campBlend=0,lastTime=0,lastVisualStamp=0,lastRenderStamp=0,farBand=null;
+  let terrainOrigin=0,curve=0,campWater=false,previousDistance=null;const curveUniform={value:0},projection=root.AcreWorldProjection,heroes=loadHeroes(T);let heroesAttached=false,swordCharms=[],swordItem=null,swordHeld=false,swordSocket=null,lastSwordTint='';
+  D.height=(x,z,seed)=>L.diorama.field(x,z,seed,terrainOrigin,campWater);
+  D.camp=(point,seed)=>{let x=(point[0]-234)*.019,z=(point[1]-156)*.045;
+   if(point[0]<=92){const t=Math.max(0,Math.min(1,(point[0]-60)/32));x=-3.1;z=-1.15+t*1.75+(point[1]-153)*.1;}
+   return{x,y:D.height(x,z,seed)+(point[0]<80&&z<.25?.5:0),z};};
+  D.placedPack=seed=>{const x=-1.4,z=-.6;return{x,y:D.height(x,z,seed),z};};
   const intervals=[],costs=[];let frameCount=0,lastEnemyHP=null,hitNumber=0,hitAt=-10;
   function keep(a){resources.add(a);return a;}
   function mat(key,color,extra={}){return mats[key]??=keep(new T.MeshLambertMaterial({color,...extra}));}
@@ -73,48 +81,50 @@
   for(let i=0;i<3;i++)box(tentGroup,[-.5+i*.5,.94,.75],[.025,.025,.54],woodMat);
   const lantern=mesh(sphereGeo,keep(new T.MeshBasicMaterial({color:'#f4c77d'})),tentGroup);lantern.position.set(.63,.58,.94);lantern.scale.set(.065,.095,.065);
   const cottage=art.shelter(tentGroup);tent.visible=false;
+  const legacyShelter=[...tentGroup.children];
   const stool=new T.Group();camp.add(stool);box(stool,[0,.22,0],[.32,.08,.28],woodMat);for(const x of [-.11,.11])box(stool,[x,.1,0],[.05,.2,.2],woodMat);
   function campPosition(m,point,anchor,seed){const p=D.camp(point,seed);m.position.set(p.x,p.y,p.z);return p;}
   function terrainChunk(index,seed){
-   // One sculpted island. Geometry, props, terrain contact and route use the same
-   // seed/surface; no scrolling strip, clipping mask or second simulation.
-   const group=new T.Group();scene.add(group);const geos=[];
-   function surface(vertices,material,colors){const geo=new T.BufferGeometry();geos.push(geo);geo.setAttribute('position',new T.Float32BufferAttribute(vertices,3));geo.setAttribute('uv',new T.Float32BufferAttribute(vertices.flatMap((n,i)=>i%3===0?[n*.6,vertices[i+2]*.6]:[]),2));if(colors)geo.setAttribute('color',new T.Float32BufferAttribute(colors,3));geo.computeVertexNormals();return mesh(geo,material,group);}
-   const pos=[],colors=[],N=80,R=20,col=new T.Color();
-   function top(r,i){const a=i/N*Math.PI*2,p=D.rim(a,seed,r/R);return[p.x,D.height(p.x,p.z,seed),p.z];}
-   function tri(a,b,c){for(const v of [a,b,c]){pos.push(...v);const n=L.hash(seed+':top:'+v[0].toFixed(2)+':'+v[2].toFixed(2));col.set('#ffffff').multiplyScalar(.82+n*.24);colors.push(col.r,col.g,col.b);}}
-   for(let r=0;r<R;r++)for(let i=0;i<N;i++){tri(top(r,i),top(r+1,i+1),top(r+1,i));if(r)tri(top(r,i),top(r,i+1),top(r+1,i+1));}
-   surface(pos,mat('ground','#86a866',{vertexColors:true,map:groundTexture}),colors);
+   const group=new T.Group();scene.add(group);const geos=[],groundVertices=[],roadVertices=[],N=80,R=20;
+   function surface(vertices,material,kind){const geo=new T.BufferGeometry();geos.push(geo);const attr=new T.Float32BufferAttribute(vertices,3);attr.setUsage(T.DynamicDrawUsage);geo.setAttribute('position',attr);geo.setAttribute('color',new T.Float32BufferAttribute(Array(vertices.length).fill(1),3));geo.setAttribute('uv',new T.Float32BufferAttribute(vertices.flatMap((n,i)=>i%3===0?[n*.6,vertices[i+2]*.6]:[]),2));geo.computeVertexNormals();const m=mesh(geo,material,group);m.frustumCulled=false;if(kind==='ground'){groundVertices.push(geo);m.name='source-terrain';}if(kind==='road')roadVertices.push(geo);return m;}
+   const pos=[];function top(r,i){const a=i/N*Math.PI*2,p=D.rim(a,seed,r/R);return[p.x,D.height(p.x,p.z,seed),p.z];}
+   for(let r=0;r<R;r++)for(let i=0;i<N;i++){pos.push(...top(r,i),...top(r+1,i+1),...top(r+1,i));if(r)pos.push(...top(r,i),...top(r,i+1),...top(r+1,i+1));}
+   surface(pos,mat('ground','#86a866',{map:groundTexture,vertexColors:true}),'ground');
    const strata=[['sod','#4f754e',1,0],['soilside','#a17a53',.98,-.48],['rockside','#656c76',.88,-1.4],['deepstone','#53627d',.66,-3.1],['rootstone','#344964',.28,-4.3],['tipstone','#425574',0,-5.0]];
-   for(let k=0;k<strata.length-1;k++){const v=[],co=[],a=strata[k],b=strata[k+1];function at(layer,i){const angle=i/N*Math.PI*2,p=D.rim(angle,seed,layer[2]),rim=D.rim(angle,seed);return[p.x,layer[3]+(k===0&&layer===a?D.height(rim.x,rim.z,seed):.2*Math.sin(angle*7+L.hash(seed)*5)),p.z];}
-    for(let i=0;i<N;i++){const aa=at(a,i),ab=at(a,i+1),ba=at(b,i),bb=at(b,i+1);for(const t of [aa,ab,ba,ab,bb,ba]){v.push(...t);col.set('#ffffff').multiplyScalar(.78+L.hash(seed+k+':'+i)*.4);co.push(col.r,col.g,col.b);}}
-    surface(v,mat(a[0],a[1],{vertexColors:true}),co);
+   const rimTop=[];
+   for(let k=0;k<strata.length-1;k++){const v=[],a=strata[k],b=strata[k+1];function at(layer,i){const p=D.rim(i/N*Math.PI*2,seed,layer[2]);return[p.x,k===0&&layer===a?D.height(p.x,p.z,seed):layer[3],p.z];}
+    for(let i=0;i<N;i++)v.push(...at(a,i),...at(a,i+1),...at(b,i),...at(a,i+1),...at(b,i+1),...at(b,i));
+    const m=surface(v,mat(a[0],a[1]));if(k===0)rimTop.push(m.geometry);
    }
-   // A continuous scenic trail winds across the very same surface.
-   const road=[];function rv(a,side){const x=4.5*Math.sin(a),z=1.8*Math.cos(a)+.3,dx=4.5*Math.cos(a),dz=-1.8*Math.sin(a),len=Math.hypot(dx,dz);const px=x+dz/len*side*.28,pz=z-dx/len*side*.28;return[px,D.height(px,pz,seed)+.022,pz];}
-   for(let i=0;i<160;i++){const a=i/160*Math.PI*2,b=(i+1)/160*Math.PI*2;road.push(...rv(a,-1),...rv(b,1),...rv(b,-1),...rv(a,-1),...rv(a,1),...rv(b,1));}
-   for(let i=0;i<road.length;i+=9){const a=road.slice(i+3,i+6);road.splice(i+3,3,...road.slice(i+6,i+9));road.splice(i+6,3,...a);}
-   surface(road,mat('road','#c3ae7f',{map:roadTexture}));
-   const trunk=new T.InstancedMesh(cylinderGeo,woodMat,12),leaves=new T.InstancedMesh(sphereGeo,mat('leaves','#3b704e'),36),stones=new T.InstancedMesh(sphereGeo,mat('ruins','#8799a3'),30),grass=new T.InstancedMesh(coneGeo,mat('grass','#c3c87b'),150),flowers=new T.InstancedMesh(boxGeo,mat('flowers','#e4ba85'),32);group.add(trunk,leaves,stones,grass,flowers);
-   // Two distinct groves: taller woodland on the hill and smaller shoreline trees.
-   for(let i=0;i<12;i++){const right=i>=7,x=right?3.8+(i-7)*.43:-5.0+i*.6,z=-2.8+(i%3)*.48,y=D.height(x,z,seed),h=(right?1.05:1.55)+L.hash(seed+'th'+i)*.6;
-    dummy.position.set(x,y+h*.36,z);dummy.scale.set(.1,h*.72,.1);dummy.rotation.set(0,0,0);dummy.updateMatrix();trunk.setMatrixAt(i,dummy.matrix);
-    for(let k=0;k<3;k++){dummy.position.set(x+(k-1)*.22,y+h*(.65+k*.16),z+(k%2)*.13);dummy.scale.set(.5,.6,.48);dummy.rotation.y=i;dummy.updateMatrix();leaves.setMatrixAt(i*3+k,dummy.matrix);}
+   const road=[];for(let i=0;i<120;i++)road.push(...Array(18).fill(0));surface(road,mat('road','#c3ae7f',{map:roadTexture}),'road');
+   let detail=art.landscape(group,seed);let detailGroup=group.children.at(-1),lastOrigin=Infinity,detailOrigin=terrainOrigin,lastWater=campWater;
+   function update(time,calm,camping){
+    if(Math.abs(lastOrigin-terrainOrigin)>.04||lastWater!==campWater){lastWater=campWater;lastOrigin=terrainOrigin;
+     for(const geo of groundVertices){const a=geo.attributes.position,uv=geo.attributes.uv;for(let i=0;i<a.count;i++)uv.setX(i,(a.getX(i)+terrainOrigin)*.6);uv.needsUpdate=true;for(let i=0;i<a.count;i++)a.setY(i,D.height(a.getX(i),a.getZ(i),seed));a.needsUpdate=true;geo.computeVertexNormals();}
+     for(const geo of rimTop){const a=geo.attributes.position;for(let i=0;i<a.count;i++)if(i%6===0||i%6===1||i%6===3)a.setY(i,D.height(a.getX(i),a.getZ(i),seed));a.needsUpdate=true;geo.computeVertexNormals();}
+     const a=roadVertices[0].attributes.position;let n=0;function edge(x,side){const z=L.path(x+terrainOrigin,seed).z+side*.29;return[x,D.height(x,z,seed)+.025,z];}
+     for(let i=0;i<120;i++){const x=-6+i*.1,b=x+.1;for(const p of [edge(x,-1),edge(b,1),edge(b,-1),edge(x,-1),edge(x,1),edge(b,1)])a.setXYZ(n++,...p);}a.needsUpdate=true;roadVertices[0].computeVertexNormals();
+    }
+    if(camping&&Math.abs(detailOrigin-terrainOrigin)>.1){detail.dispose();group.remove(detailGroup);detail=art.landscape(group,seed);detailGroup=group.children.at(-1);detailOrigin=terrainOrigin;}
+    detailGroup.visible=camping;detail.update(time,calm);
    }
-   for(let i=0;i<30;i++){const a=i/30*Math.PI*2,p=D.rim(a,seed,.86),y=D.height(p.x,p.z,seed);dummy.position.set(p.x,y+.12,p.z);dummy.rotation.set(.2,i,.1);dummy.scale.set(.2+L.hash(seed+'rock'+i)*.25,.13+L.hash(seed+i)*.3,.23);dummy.updateMatrix();stones.setMatrixAt(i,dummy.matrix);}
-   for(let i=0;i<150;i++){const a=L.hash(seed+'ga'+i)*Math.PI*2,p=D.rim(a,seed,.65+L.hash(seed+'gr'+i)*.3);dummy.position.set(p.x,D.height(p.x,p.z,seed)+.06,p.z);dummy.scale.set(.025,.12+L.hash(seed+'gh'+i)*.1,.025);dummy.rotation.set(0,i,0);dummy.updateMatrix();grass.setMatrixAt(i,dummy.matrix);if(i<32){dummy.position.y+=.12;dummy.scale.set(.06,.04,.045);dummy.updateMatrix();flowers.setMatrixAt(i,dummy.matrix);}}
-   for(const m of [trunk,leaves,stones,grass,flowers])m.instanceMatrix.needsUpdate=true;
-   const shore=new T.InstancedMesh(sphereGeo,rimMat,18);group.add(shore);for(let i=0;i<18;i++){const a=i/18*Math.PI*2,x=1.8+Math.cos(a)*1.28,z=-2.8+Math.sin(a)*.76;dummy.position.set(x,D.height(x,z,seed)+.08,z);dummy.scale.set(.12,.09,.1);dummy.rotation.set(0,i,0);dummy.updateMatrix();shore.setMatrixAt(i,dummy.matrix);}shore.instanceMatrix.needsUpdate=true;
-   const treeShadows=new T.InstancedMesh(planeGeo,shadowMat,12);group.add(treeShadows);for(let i=0;i<12;i++){const right=i>=7,x=right?3.8+(i-7)*.43:-5+i*.6,z=-2.8+(i%3)*.48;dummy.position.set(x+.15,D.height(x,z,seed)+.02,z+.14);dummy.scale.set(.8,.65,1);dummy.rotation.set(-Math.PI/2,0,0);dummy.updateMatrix();treeShadows.setMatrixAt(i,dummy.matrix);}treeShadows.instanceMatrix.needsUpdate=true;
-   // Small weathered marker belongs to the hill, not the HUD.
-   const marker=new T.Group();group.add(marker);marker.position.set(-1.1,D.height(-1.1,-2.8,seed),-2.8);box(marker,[0,.33,0],[.2,.66,.2],rimMat);box(marker,[0,.67,0],[.7,.14,.3],rimMat);box(marker,[0,.82,0],[.16,.22,.16],mat('markerGlow','#b4d4bf'));
-   // Exposed roots and crystal seams make the underside a sculpted object.
-   const roots=new T.InstancedMesh(cylinderGeo,woodMat,11),crystals=new T.InstancedMesh(coneGeo,mat('crystal','#74b7bb',{emissive:'#365d68',emissiveIntensity:.6}),9);group.add(roots,crystals);
-   for(let i=0;i<11;i++){const a=i/11*Math.PI*2,p=D.rim(a,seed,.94);dummy.position.set(p.x,-.5,p.z);dummy.rotation.set(.2,i,.25*Math.sin(i));dummy.scale.set(.025,.85+L.hash(seed+i)*.8,.025);dummy.updateMatrix();roots.setMatrixAt(i,dummy.matrix);}
-   for(let i=0;i<9;i++){const a=i/9*Math.PI*2,p=D.rim(a,seed,.83);dummy.position.set(p.x,-1.25,p.z);dummy.rotation.set(Math.PI,0,.2);dummy.scale.set(.14,.65,.15);dummy.updateMatrix();crystals.setMatrixAt(i,dummy.matrix);}
-   roots.instanceMatrix.needsUpdate=crystals.instanceMatrix.needsUpdate=true;
-   trunk.visible=leaves.visible=false;const detail=art.landscape(group,seed);
-   return{group,update:detail.update,dispose(){detail.dispose();scene.remove(group);for(const g of geos)g.dispose();for(const m of [trunk,leaves,stones,grass,flowers,roots,crystals,shore,treeShadows])m.dispose();}};
+   return{group,update,dispose(){detail.dispose();scene.remove(group);for(const g of geos)g.dispose();}};
+  }
+  // Three bounded source-coordinate chunks enter and leave the local terrain window.
+  // Stable world-x and seed identify props; existing reward simulation owns progress.
+  const stream=new Map();
+  function streamScenery(seed,camping){
+   const center=Math.floor(terrainOrigin/8),wanted=new Set([center-1,center,center+1]);
+   for(const [i,ch]of stream)if(!wanted.has(i)){scene.remove(ch.group);for(const m of ch.meshes)m.dispose();stream.delete(i);}
+   for(const i of wanted)if(!stream.has(i)){const group=new T.Group(),rows=[],meshes=[];scene.add(group);
+    for(let k=0;k<9;k++){const key=seed+':segment:'+i+':'+k;rows.push({x:i*8+L.hash(key+'x')*8,z:(L.hash(key+'z')-.5)*7,scale:.6+L.hash(key+'s')*.7,kind:L.hash(key+'kind')});}
+    const trunks=new T.InstancedMesh(cylinderGeo,woodMat,9),canopy=new T.InstancedMesh(sphereGeo,mat('streamCanopy','#718c4a'),36),rocks=new T.InstancedMesh(sphereGeo,rimMat,9);group.add(trunks,canopy,rocks);meshes.push(trunks,canopy,rocks);stream.set(i,{group,rows,meshes,trunks,canopy,rocks});
+   }
+   for(const [i,ch]of stream){ch.group.visible=!camping;ch.rows.forEach((p,k)=>{const x=p.x-terrainOrigin,z=p.z,visible=D.contains(x,z,seed)&&Math.abs(z-L.path(p.x,seed).z)>.65,h=D.height(x,z,seed),scale=visible?p.scale:0;
+    dummy.position.set(x,h+.6*scale,z);dummy.scale.set(.075*scale,1.2*scale,.075*scale);dummy.rotation.set(0,0,0);dummy.updateMatrix();ch.trunks.setMatrixAt(k,dummy.matrix);
+    for(let j=0;j<4;j++){dummy.position.set(x+Math.sin(j*2)*.25*scale,h+(1.2+j*.16)*scale,z+Math.cos(j*2)*.22*scale);dummy.scale.set(.46*scale,.48*scale,.43*scale);dummy.updateMatrix();ch.canopy.setMatrixAt(k*4+j,dummy.matrix);}
+    dummy.position.set(x+.3,h+.08,z+.2);dummy.scale.set(.2*scale,.13*scale,.17*scale);dummy.updateMatrix();ch.rocks.setMatrixAt(k,dummy.matrix);
+   });for(const m of ch.meshes){m.instanceMatrix.needsUpdate=true;m.frustumCulled=false;}}
   }
   let paletteSignature='',gearSignature='',actionClock=0,nightMix=0,walkDistance=0,previousFoot=null;
   function palette(v,d){const hour=((v.worldTime||0)/3600)%24,night=hour<6||hour>19,biome=v.stage?.biome||'meadow',p=palettes[biome]||palettes.meadow;nightMix=night?1:0;
@@ -126,49 +136,64 @@
   }
   function render(v){if(disposed||lost)return;const start=performance.now(),stamp=start;if(lastRenderStamp){intervals.push(stamp-lastRenderStamp);if(intervals.length>1800)intervals.shift();}lastRenderStamp=stamp;frameCount++;
    const r=v.run||{cursor:v.s.routeStep||0,state:v.mode==='camp'?'camp':'travel',timer:v.s.timer||0,seed:v.seed||'preview'},p=L.progress(r),seed=v.seed||r.seed||'road',s=v.s,time=v.time||0;
-   if(seed!==lastSeed){for(const ch of chunks.values())ch.dispose();chunks.clear();lastSeed=seed;lastDistance=p.distance;cameraX=p.distance;previousFoot=null;walkDistance=0;}
+   if(seed!==lastSeed){for(const ch of stream.values()){scene.remove(ch.group);for(const m of ch.meshes)m.dispose();}stream.clear();for(const ch of chunks.values())ch.dispose();chunks.clear();lastSeed=seed;lastDistance=p.distance;cameraX=p.distance;previousFoot=null;previousDistance=null;walkDistance=0;}
    const dt=Math.max(.001,Math.min(.1,(start-(lastVisualStamp||start-33))/1000));lastVisualStamp=start;lastTime=time;
    const distance=p.distance;lastDistance=lastDistance==null?distance:lastDistance+(distance-lastDistance)*Math.min(1,dt*18||1);
-   const at=D.route(lastDistance,seed),camping=v.mode==='camp'||v.mode==='home'||r.state==='packing',goal=camping?1:0;
+   terrainOrigin=lastDistance;const at=L.diorama.expedition(lastDistance,seed,terrainOrigin),camping=v.mode==='camp'||v.mode==='home'||r.state==='packing',goal=camping?1:0;
+   campWater=camping&&!!s.campSite?.water;
    campBlend+=(goal-campBlend)*Math.min(1,dt*2.8||1);
    if(!chunks.has(0))chunks.set(0,terrainChunk(0,seed));
    // Camera changes only framing of the same island, objects and actor IDs.
-   viewMode=controls.mode;const aspect=(canvas.width||460)/(canvas.height||180);viewSpan+=(controls.span(aspect)-viewSpan)*(s.reducedMotion?1:Math.min(1,dt*6));const span=viewSpan;
-   const desiredFocus=foot&&viewMode!=='glance'?new T.Vector3(foot.x,foot.y+(viewMode==='inspect'?.6:.15),foot.z):new T.Vector3(0,-.35,0);const pan=controls.pan;desiredFocus.x+=pan.x;desiredFocus.z+=pan.z;cameraFocus.lerp(desiredFocus,s.reducedMotion?1:Math.min(1,dt*6));const focus=cameraFocus;
+   viewMode=controls.mode;const aspect=(canvas.width||460)/(canvas.height||180);viewSpan+=((controls.span(aspect)*(camping&&controls.mode==='inspect'?1.65:1))-viewSpan)*(s.reducedMotion?1:Math.min(1,dt*6));const span=viewSpan;
+   curve=projection.curvature(viewSpan);curveUniform.value=curve;const projected=foot?projection.project(foot,curve):null;const desiredFocus=projected&&viewMode!=='glance'?(camping&&viewMode==='inspect'&&Math.hypot(foot.x+3.1,foot.z+1.15)<2.6?new T.Vector3(-3.1,D.height(-3.1,-1.15,seed)+1.15,-.5):new T.Vector3(projected.x,projected.y+(viewMode==='inspect'?.65:.45),projected.z)):new T.Vector3(0,-4.2*curve,0);const pan=controls.pan;desiredFocus.x+=pan.x;desiredFocus.z+=pan.z;cameraFocus.lerp(desiredFocus,s.reducedMotion?1:Math.min(1,dt*6));const focus=cameraFocus;
    camera.left=-span*aspect/2;camera.right=span*aspect/2;camera.top=span/2;camera.bottom=-span/2;camera.position.set(focus.x+5.5,focus.y+10,focus.z+18);camera.lookAt(focus);camera.updateProjectionMatrix();
-   palette(v,distance);chunks.get(0)?.update(time,s.reducedMotion);
+   palette(v,distance);chunks.get(0)?.update(time,s.reducedMotion,camping);streamScenery(seed,camping);waterLines.visible=false;water.visible=campWater&&!['cavern','city','neon'].includes(v.stage?.biome);water.position.set(2.1,D.height(2.1,-2.4,seed)+.07,-2.4);water.scale.set(1.1,.7,1);
    const task=s.campTask,objects=root.AcreCampLayout.objects;
    let action=camping?(s.campAction||'rest'):r.pending?(['battle','pursuit'].includes(r.pending.kind)?(s.blockUntil>time?'block':time-(s.attackAt||-10)<.28?'attack':(s.timer||0)>.85?'ready':'guard'):r.pending.kind==='gather'?'tend':'rest'):r.state==='travel'&&p.legProgress<.999?'walk':'rest';
    const targetFoot=camping?D.camp(task?[task.x,task.y]:[92,156],seed):at;
    const bridging=previousFoot&&Math.hypot(targetFoot.x-previousFoot.x,targetFoot.z-previousFoot.z)>.18;
    const actorPos=(camping||campBlend>.01)&&previousFoot?{x:previousFoot.x+(targetFoot.x-previousFoot.x)*Math.min(1,dt*4),y:previousFoot.y+(targetFoot.y-previousFoot.y)*Math.min(1,dt*4),z:previousFoot.z+(targetFoot.z-previousFoot.z)*Math.min(1,dt*4)}:targetFoot;
    if(bridging&&(campBlend>.01||camping))action='walk';
-   actorPos.y=D.height(actorPos.x,actorPos.z,seed);foot={...actorPos};
-   const walk=action.startsWith('walk'),opponent=D.route(distance+1.35,seed),screenDelta=(a,b)=>(a.x-b.x)*.956-(a.z-b.z)*.292,facingLeft=r.pending&&s.phase==='battle'?screenDelta(opponent,actorPos)<0:walk&&previousFoot&&screenDelta(actorPos,previousFoot)<-.0001,pose=action==='walkLeft'?'walk':action==='guard'?'rest':action;
-   if(previousFoot&&walk)walkDistance+=Math.hypot(actorPos.x-previousFoot.x,actorPos.z-previousFoot.z);previousFoot={...actorPos};
+   actorPos.y=D.height(actorPos.x,actorPos.z,seed)+(camping?L.diorama.shelterFloor(actorPos.x,actorPos.z,action==='sleep'):0);foot={...actorPos};
+   const walk=action.startsWith('walk'),opponent=L.diorama.expedition(distance+1.35,seed,terrainOrigin),screenDelta=(a,b)=>(a.x-b.x)*.956-(a.z-b.z)*.292,facingLeft=r.pending&&s.phase==='battle'?screenDelta(opponent,actorPos)<0:walk&&previousFoot&&screenDelta(actorPos,previousFoot)<-.0001,pose=action==='walkLeft'?'walk':action==='guard'?'rest':action;
+   if(previousFoot&&walk)walkDistance+=Math.hypot(!camping&&campBlend<.01&&previousDistance!=null?lastDistance-previousDistance:actorPos.x-previousFoot.x,actorPos.z-previousFoot.z);previousFoot={...actorPos};previousDistance=lastDistance;
    actionClock=walk?walkDistance*2.4:camping?root.AcreCamp.animationTime(task,time):pose==='attack'?time-(s.attackAt||0):time;
-   const worn=!camping||task?.phase==='arrive'&&task.elapsed<1.4||r.state==='packing'&&task?.phase==='work'&&(s.timer||0)>2.6;
-   gearSignature=JSON.stringify([s.appearance,v.gear,v.item]);const poseIndex=root.AcreActor.frame(pose,actionClock),key=gearSignature+pose+poseIndex+worn+facingLeft;
-   refresh(actor,key,g=>{g.save();if(facingLeft){g.translate(96,0);g.scale(-1,1);}root.AcreActor.draw(g,48,80,s.appearance||{},v.item||{},pose,actionClock,v.gear||{},{groundShadow:false,packMode:worn?'worn':'placed',hideStowed:true,quilt:s.campKit?.quilt});g.restore();});
+   const swordType=/^(long-blade|short-blade)$/.test(v.item?.visual||'')||(!v.item?.visual&&v.item?.kind==='blade');const worn=!camping||task?.phase==='arrive'&&task.elapsed<1.4||r.state==='packing'&&task?.phase==='work'&&(s.timer||0)>2.6;
+   gearSignature=JSON.stringify([s.appearance,v.gear,v.item]);const poseIndex=root.AcreActor.frame(pose,actionClock),key=gearSignature+pose+poseIndex+worn+facingLeft+heroes.ready;
+   refresh(actor,key,g=>{g.save();if(facingLeft){g.translate(96,0);g.scale(-1,1);}root.AcreActor.draw(g,48,80,s.appearance||{},v.item||{},pose,actionClock,v.gear||{},{hideWeapon:heroes.ready&&swordType,groundShadow:false,packMode:worn?'worn':'placed',hideStowed:true,quilt:s.campKit?.quilt});g.restore();});
    setBillboard(actor,actorPos);voxelize();actor.m.visible=false;actorVoxels.position.copy(actor.m.position);actorVoxels.quaternion.copy(actor.m.quaternion).multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),-.16));putShadow(actorShadow,actorPos);
    enemy.m.visible=enemyShadow.visible=!!r.pending&&s.phase==='battle';if(enemy.m.visible){const epos=opponent;if(lastEnemyHP!=null&&s.enemy<lastEnemyHP){hitNumber=Math.round(lastEnemyHP-s.enemy);hitAt=time;}lastEnemyHP=s.enemy;const ek=JSON.stringify([r.pending.name,Math.floor(time*6),Math.round(s.enemy||0),v.flash>0]);refresh(enemy,ek,g=>{g.save();if(facingLeft){g.translate(96,0);g.scale(-1,1);}root.AcreRenderer.enemy(g,48,80,root.AcreRenderer.family(r.pending),time,v.flash>0,(s.timer||0)>.85?'windup':time-(s.attackAt||0)<.2?'strike':'idle');g.restore();if(time-hitAt<.7&&hitNumber>0){g.fillStyle='#ffe3a4';g.font='bold 10px monospace';g.fillText('−'+hitNumber,34,18-Math.floor((time-hitAt)*8));}g.fillStyle='#1c3039';g.fillRect(27,24,42,4);g.fillStyle='#d0a07c';g.fillRect(28,25,40*Math.max(0,(s.enemy||0)/(s.enemyMax||1)),2);});setBillboard(enemy,epos);putShadow(enemyShadow,epos,1.2);}else lastEnemyHP=null;
    camp.visible=camping;pack.m.visible=packShadow.visible=camping&&!worn;companion.m.visible=true;
    if(camping){
-    campPosition(tentGroup,objects.shelter.center,distance,seed);campPosition(fireGroup,objects.hearth.center,distance,seed);campPosition(bench,objects.bench,distance,seed);campPosition(stool,[186,157],distance,seed);campPosition(garden,objects.garden,distance,seed);campPosition(dock,root.AcreCampLayout.point('fish'),distance,seed);
-    const progress=task?.phase==='arrive'?Math.min(1,task.elapsed/3.2):r.state==='packing'&&task?.phase==='work'?Math.max(.03,1-(s.timer||0)/4):1;tentGroup.scale.set(1,Math.max(.04,progress),1);
+    tentGroup.position.set(-3.1,D.height(-3.1,-1.15,seed),-1.15);campPosition(fireGroup,objects.hearth.center,distance,seed);campPosition(bench,objects.bench,distance,seed);campPosition(stool,[186,157],distance,seed);campPosition(garden,objects.garden,distance,seed);campPosition(dock,root.AcreCampLayout.point('fish'),distance,seed);
+    const progress=task?.phase==='arrive'?Math.min(1,task.elapsed/3.2):r.state==='packing'&&task?.phase==='work'?Math.max(.03,1-(s.timer||0)/4):1;tentGroup.scale.set(1,heroes.ready?1:Math.max(.04,progress),1);
     // The established camp provides shelter; bedding remains dependent on owned kit.
-    bed.visible=!!s.campKit?.tools.includes('bedroll');tent.material.opacity=1;tent.material.transparent=false;
+    bed.visible=!heroes.ready&&!!s.campKit?.tools.includes('bedroll');tent.material.opacity=1;tent.material.transparent=false;
     if(pose==='sleep'){tent.material.opacity=.38;tent.material.transparent=true;tent.material.depthWrite=false;}else tent.material.depthWrite=true;
     cottage.update(pose,nightMix);
     fireGroup.visible=!!s.campKit?.tools.includes('flint');pot.visible=!!s.campKit?.tools.includes('pot');garden.visible=s.campSite?.kind!=='shelter'&&(s.plots?.length||0)>0;dock.visible=!!s.campSite?.water;
     flame.scale.y=.43+(s.reducedMotion?0:Math.sin(time*10)*.05);coal.scale.y=.3+(s.reducedMotion?0:Math.sin(time*7)*.03);fireLight.intensity=nightMix?1.7:1;
     const pp=D.placedPack(seed);packFoot=pp;refresh(pack,gearSignature,g=>root.AcreRenderer.pack(g,32,30,v.gear||{}));setBillboard(pack,pp,50,64);putShadow(packShadow,pp,.8);
    }
-   const petAt=camping?D.camp([170,160],seed):D.route(lastDistance-.75,seed);petAt.z+=.3;petAt.y=D.height(petAt.x,petAt.z,seed);
+   const petAt=camping?D.camp([170,160],seed):L.diorama.expedition(lastDistance-.75,seed,terrainOrigin);petAt.z+=.3;petAt.y=D.height(petAt.x,petAt.z,seed);
    refresh(companion,JSON.stringify([v.pet,Math.floor(time*4)]),g=>root.AcreRenderer.pet(g,32,50,v.pet||{},time));setBillboard(companion,petAt,50,64);
    if(s.phase==='battle'&&v.flash>0)actorVoxels.material.color.set('#fff4c8');else actorVoxels.material.color.set('#ffffff');
    weaponLight.visible=!!v.item?.light&&!camping;weaponLight.position.set(actorPos.x+.4,actorPos.y+1.1,actorPos.z+.2);weaponLight.color.set(v.item?.light?.color||'#aeddd4');
    reward.m.visible=!!v.reward;if(v.reward){refresh(reward,JSON.stringify(v.reward),g=>{if(v.reward.item)root.AcreRenderer.icon(g,v.reward.item);g.fillStyle=v.reward.color||'#e6d3a1';g.font='8px monospace';g.fillText('+'+(v.reward.item?'GEAR':'XP'),12,56);});const rp={x:actorPos.x+.8,y:actorPos.y+.8,z:actorPos.z};setBillboard(reward,rp,50,64);}
+   if(heroes.ready&&!heroesAttached){heroesAttached=true;for(const m of legacyShelter)m.visible=false;tentGroup.add(heroes.house);scene.add(heroes.sword);for(let i=0;i<4;i++){const tag=box(heroes.sword,[-.09-i*.055,-.03-i*.012,.025],[.04,.085,.028],mat('swordCharm'+i,'#b8c97b'));tag.visible=false;swordCharms.push(tag);}}
+   if(heroesAttached){
+    const inside=camping&&(pose==='sleep'||viewMode==='inspect');heroes.house.traverse(o=>{if(o.isMesh){if(o.name.startsWith('Roof_')){o.material.transparent=inside;o.material.opacity=inside?.13:1;o.material.depthWrite=!inside;}if(o.name.startsWith('Bed_'))o.visible=!!s.campKit?.tools.includes('bedroll');}});
+    heroes.sword.visible=swordType;swordCharms.forEach((tag,i)=>{tag.visible=!!v.item?.attachments?.[i];if(tag.visible)tag.material.color.set({ember:'#ef9e61',frost:'#8ed1e5',larder:'#b8c97b'}[v.item.attachments[i]]||'#d6b879');});
+    if(swordType&&lastSwordTint!==v.item.color){lastSwordTint=v.item.color;heroes.sword.traverse(o=>{if(o.isMesh&&o.material.name==='Blade_steel')o.material.color.set(v.item.color||'#a9c1c5');});}
+    swordItem=swordType?(s.gear?.weapon||s.equipped||v.item?.id):null;
+    swordHeld=swordType&&(s.phase==='battle'||!['cook','fire','roast','tend','weave','unpack','packing','pet','fish','sleep','sit','rest'].includes(pose));
+    const grip=root.AcreActor.socket(v.item||{},pose,actionClock);const sign=facingLeft?-1:1;
+    const local=swordHeld?new T.Vector3(sign*grip.x*.025,(-32-grip.y)*.025,.085):new T.Vector3(-sign*.22,.25,-.12);
+    local.applyQuaternion(actorVoxels.quaternion).add(actorVoxels.position);heroes.sword.position.copy(local);heroes.sword.quaternion.copy(actorVoxels.quaternion).multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),swordHeld?-grip.angle*sign:2.7));
+    heroes.sword.scale.setScalar(v.item.visual==='short-blade'?.7:1);swordSocket=local.toArray();
+   }
+   scene.updateMatrixWorld(true);fireLight.position.set(0,.5,0);const fireWorld=fireGroup.localToWorld(new T.Vector3(0,.5,0));const fp=projection.project({x:fireWorld.x,y:fireWorld.y,z:fireWorld.z},curve);fireLight.position.copy(fireGroup.worldToLocal(new T.Vector3(fp.x,fp.y,fp.z)));const wp=projection.project({x:weaponLight.position.x,y:weaponLight.position.y,z:weaponLight.position.z},curve);weaponLight.position.set(wp.x,wp.y,wp.z);
+   scene.traverse(o=>{if(o.material&&![stars,moon,clouds,mountains].includes(o)){for(const m of [].concat(o.material))projection.install(m,curveUniform);o.frustumCulled=false;}});
    renderer.render(scene,camera);costs.push(performance.now()-start);if(costs.length>1800)costs.shift();
   }
   const notice=document.createElement('div');notice.textContent='Graphics recovering · progress safe';notice.style.cssText='position:absolute;top:28px;left:8px;padding:5px;background:#192f39;color:#edddb9;font:11px system-ui;pointer-events:none;z-index:3';notice.hidden=true;canvas.parentElement?.append(notice);
@@ -186,7 +211,7 @@
   const listeners=[['wheel',wheel,{passive:false}],['pointerdown',down],['pointermove',move],['pointerup',up],['pointercancel',up],['dblclick',recenter],['keydown',keyInput]];for(const args of listeners)canvas.addEventListener(...args);
   canvas.addEventListener('webglcontextlost',onLost);canvas.addEventListener('webglcontextrestored',onRestored);
   const percentile=(a,p)=>a.length?a.slice().sort((a,b)=>a-b)[Math.floor((a.length-1)*p)]:0;
-  return {render,resize,metrics:()=>({backend:'Three.js r180 WebGL2',frames:frameCount,intervalP50:percentile(intervals,.5),intervalP95:percentile(intervals,.95),missedFrameShare:intervals.length?intervals.filter(n=>n>50).length/intervals.length:0,cpuP95:percentile(costs,.95),chunks:chunks.size,view:viewMode,drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,textures:renderer.info.memory.textures,geometries:renderer.info.memory.geometries,lost}),inspect:()=>({distance:lastDistance,view:viewMode,span:viewSpan,pan:controls.pan,zoom:controls.zoom,foot,packFoot,surface:foot?D.height(foot.x,foot.z,lastSeed):null,worldObject:'local-diorama:'+lastSeed,camera:camera.position.toArray(),camp:camp.visible,actor:actor.m.position.toArray(),pack:pack.m.position.toArray(),fire:fireGroup.position.toArray(),tent:tentGroup.position.toArray(),seed:lastSeed}),context:()=>renderer.getContext(),recenter(){controls.recenter();},toggleClose(){viewMode=controls.cycle();return viewMode;},dispose(){disposed=true;for(const args of listeners)canvas.removeEventListener(...args);notice.remove();observer?.disconnect();canvas.removeEventListener('webglcontextlost',onLost);canvas.removeEventListener('webglcontextrestored',onRestored);for(const ch of chunks.values())ch.dispose();for(const resource of resources)resource.dispose();actorVoxels.dispose();renderer.dispose();}};
+  return {render,resize,metrics:()=>({backend:'Three.js r180 WebGL2',frames:frameCount,intervalP50:percentile(intervals,.5),intervalP95:percentile(intervals,.95),missedFrameShare:intervals.length?intervals.filter(n=>n>50).length/intervals.length:0,cpuP95:percentile(costs,.95),chunks:chunks.size,view:viewMode,drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,textures:renderer.info.memory.textures,geometries:renderer.info.memory.geometries,lost}),inspect:()=>({distance:lastDistance,view:viewMode,span:viewSpan,gaitDistance:walkDistance,campWater,curvature:curve,projectedFoot:foot?projection.project(foot,curve):null,origin:terrainOrigin,streamSegments:[...stream.keys()],heroAssets:{ready:heroes.ready,error:heroes.error,swordItem,swordHeld,swordSocket},pan:controls.pan,zoom:controls.zoom,foot,packFoot,surface:foot?D.height(foot.x,foot.z,lastSeed):null,worldObject:'local-diorama:'+lastSeed,camera:camera.position.toArray(),camp:camp.visible,actor:actor.m.position.toArray(),pack:pack.m.position.toArray(),fire:fireGroup.position.toArray(),tent:tentGroup.position.toArray(),seed:lastSeed}),context:()=>renderer.getContext(),recenter(){controls.recenter();},toggleClose(){viewMode=controls.cycle();return viewMode;},dispose(){disposed=true;for(const args of listeners)canvas.removeEventListener(...args);notice.remove();observer?.disconnect();canvas.removeEventListener('webglcontextlost',onLost);canvas.removeEventListener('webglcontextrestored',onRestored);for(const ch of chunks.values())ch.dispose();for(const resource of resources)resource.dispose();actorVoxels.dispose();heroes.dispose();for(const ch of stream.values()){scene.remove(ch.group);for(const m of ch.meshes)m.dispose();}renderer.dispose();}};
  }
  root.AcreWorldView={create};
 })(globalThis);

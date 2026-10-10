@@ -42,3 +42,7 @@ The separate `/workshop.html` previews all existing item definitions, supported 
 ## Latest implementation — living diorama P0, 2026-10-10
 
 The primary renderer now presents one bounded sculpted floating landmass with exposed terrain sides/underside, local winding path, grounded traveler and campsite. A pure region projection consumes existing saved journey distance; it does not make the narrative world finite or introduce another simulation. The persistent ◉ icon cycles watch/inspect/glance on identical entities. Existing save v2, item IDs, compiler/workshop, camp transactions and projector services are preserved. See docs/LIVING-DIORAMA-RELEASE-2026-10-10.md for actual gates/evidence and limitations. Owner visual acceptance is pending; no P1 life planner or construction system was added.
+
+
+## P0.6 — 11 October 2026
+Functional original Blender GLB shelter and equipped sword, shared sphere/drape/flat projection, source-distance journey window; one existing sim/save. See ../docs/ART-P06-RELEASE-2026-10-11.md for native verification and explicit experimental/art limitations. No permanent housing economy, new rig, alpha overlay or new worlds.

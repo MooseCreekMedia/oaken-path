@@ -44,11 +44,12 @@
   }else{
    g.save();g.translate(p[15],p[16]+3);
    const angle=angleFor(item,action,i);
-   g.rotate(angle);if(action==='fish'||item.visual||item.kind)root.AcreRenderer.weapon(g,0,0,action==='fish'?{visual:'fishing-rod',color:'#b59464'}:item,i);g.restore();
+   g.rotate(angle);if(!options.hideWeapon&&(action==='fish'||item.visual||item.kind))root.AcreRenderer.weapon(g,0,0,action==='fish'?{visual:'fishing-rod',color:'#b59464'}:item,i);g.restore();
    if(action==='maintain'){g.fillStyle='#e0d8b5';g.fillRect(p[15]+2,p[16]-2,5,2);}
   }
   g.restore();return {frame:i,head:[p[3],p[4]],hand:[p[15],p[16]],facing:face};
  }
- root.AcreActor={draw,paint,frame,emitter,atlasReady:()=>!!atlas,cacheSize:()=>cache.size};
+ function socket(item,action,t){const rows=src.poses[action]||src.poses.rest,i=['sit','rise'].includes(action)?Math.min(2,Math.floor(t/.22)):frame(action,t),p=rows[i];return {x:p[15],y:p[16]+3,angle:angleFor(item,action,i),frame:i};}
+ root.AcreActor={draw,paint,frame,emitter,socket,atlasReady:()=>!!atlas,cacheSize:()=>cache.size};
  if(typeof module!=='undefined')module.exports=root.AcreActor;
 })(globalThis);

@@ -84,3 +84,12 @@
 !/outputs/inspection-feed.js
 !/outputs/inspection-view.js
 !/outputs/inspect.html
+
+# P0.6 original Blender hero exports and shared mathematical projection.
+!/outputs/assets/hero/
+/outputs/assets/hero/*
+!/outputs/assets/hero/*.glb
+!/outputs/assets/hero/README.md
+!/outputs/world-projection.js
+!/outputs/hero-assets.js
+!/outputs/assets/hero/geometry-contract.json

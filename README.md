@@ -50,3 +50,6 @@ The earlier road rendering is documented in [miniature release checks](docs/MINI
 
 
 Art-first P0.5: see [release and recovery notes](docs/ART-P05-RELEASE-2026-10-11.md). Original layered camp/world art, close camera controls and optional same-owner read-only inspection; transparent live desktop mode remains deferred.
+
+
+P0.6: original Blender-authored functional A-frame/sword, shared experimental curved-world projection and distance-driven journey scenery. See [verified release, evidence, limits and recovery](docs/ART-P06-RELEASE-2026-10-11.md). Owner visual review remains required before further development.

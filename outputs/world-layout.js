@@ -23,6 +23,10 @@
   point(x,z,seed){return{x,y:this.height(x,z,seed),z};},
   route(distance,seed){const a=distance/4.6+hash(seed)*Math.PI*2;return this.point(4.5*Math.sin(a),1.8*Math.cos(a)+.3,seed);},
   camp(point,seed){return this.point((point[0]-234)*.019,(point[1]-156)*.045,seed);},
+  field(x,z,seed,origin=0,water=false){const base=(u,v)=>.4+.3*Math.sin((u+origin)*.19+hash(seed)*6)+.13*Math.cos(v*.6+(u+origin)*.07);const h=base(x,z),t=Math.max(0,Math.min(1,Math.max(Math.abs(x+3.1)/1.5,Math.abs(z+1.15)/1.8)-.8));let out=base(-3.1,-1.15)*(1-t)+h*t;if(water){const pond=Math.hypot((x-2.1)/1.1,(z+2.4)/.7),blend=Math.max(0,Math.min(1,(1.15-pond)/.3));out=out*(1-blend)+(base(2.1,-2.4)-.18)*blend;}return out;},
+  expedition(distance,seed,origin=distance){const x=distance-origin,z=path(distance,seed).z;return{x,y:this.field(x,z,seed,origin),z};},
+  shelterFloor(x,z,sleep=false){if(x< -4.3||x> -1.9||z< -2.55||z>1.1)return 0;if(z<.25)return sleep?.5:.24;if(Math.abs(x+3.1)<.67)return .15*Math.max(0,Math.min(1,(1.1-z)/.18));return 0;},
+  streamKey(distance,seed){return seed+':segment:'+Math.floor(distance/8);},
   placedPack(seed){return this.camp([126,166],seed);},
   contains(x,z,seed){const a=Math.atan2(z/4.3,x/7);return Math.hypot(x/7,z/4.3)<=this.radius(a,seed);},
   views:{glance:13.4,watch:5.2,inspect:2.05}

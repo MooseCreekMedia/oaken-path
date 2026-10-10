@@ -27,7 +27,7 @@
  // Hill ruin, timber fence and pond footbridge have grounded supports.
  for(let i=0;i<7;i++){const x=-1.7+i*.3,z=-3.6,y=D.height(x,z,seed);box(extra,[x,y+.16,z],[.28,.3+(i%3)*.16,.23],stone);if(i<6)box(extra,[x,y+.39,z],[.3,.06,.27],moss);}
  for(let i=0;i<7;i++){const x=3.7+i*.35,z=1.8,y=D.height(x,z,seed);beam(extra,[x,y,z],[x,y+.48,z],.025);if(i<6){beam(extra,[x,y+.35,z],[x+.35,D.height(x+.35,z,seed)+.35,z],.018);}}
- for(let i=0;i<9;i++)box(extra,[.7+i*.17,.52,-2.75],[.15,.07,.48],wood);
+ for(let i=0;i<9;i++)box(extra,[.7+i*.17,Math.max(D.height(.7+i*.17,-2.75,seed)+.06,D.height(2.1,-2.4,seed)+.13),-2.75],[.15,.07,.48],wood);
  // Narrow falling ribbon, with transparent strands and cheap moving foam.
  const cascade=new T.Group();extra.add(cascade);const rim=D.rim(.45,seed);cascade.position.set(rim.x,D.height(rim.x,rim.z,seed)-.08,rim.z);for(let i=0;i<4;i++){const m=box(cascade,[(i-1.5)*.055,-1.25,0],[.045,2.5,.025],mat('cascade'+i,i%2?'#a8ded8':'#5ea8ac',{transparent:true,opacity:.62,emissive:'#30676d',emissiveIntensity:.25}));m.rotation.z=(i-1.5)*.02;}
  const spring=mesh(springGeo,mat('spring','#80c3c4'),cascade);spring.rotation.x=-Math.PI/2;spring.position.set(0,.04,-.12);

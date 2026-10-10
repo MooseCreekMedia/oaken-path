@@ -1,0 +1,497 @@
+{
+  "version": 2,
+  "id": "oz-book-road",
+  "title": "The Silver Road · Oz book study",
+  "seed": "b0b430562073de8fc7b5d12d",
+  "catalogVersion": 1,
+  "worldPack": {
+    "version": 1,
+    "provenance": "authorized: L. Frank Baum (1900) · The Silver Road · Oz book study · https://www.gutenberg.org/ebooks/55 · public-domain-USA; author review required; text SHA256 b0b430562073de8fc7b5d12d50b734b314534c87076e8143f4af8a5ba900e2f7",
+    "summary": "A source-reviewed expedition compiled from Journey DNA."
+  },
+  "stages": [
+    {
+      "name": "The Cyclone",
+      "biome": "meadow",
+      "steps": 10,
+      "palette": [
+        "#304b4c",
+        "#d3b677"
+      ],
+      "pool": "chapter-0",
+      "landmark": {
+        "kind": "landmark",
+        "name": "The Cyclone",
+        "weight": 1
+      },
+      "story": "An encounter with roadside stranger; storm changes the road.",
+      "campSites": [
+        {
+          "kind": "clearing",
+          "name": "Waytent · The Cyclone",
+          "water": false
+        }
+      ],
+      "encounters": [
+        {
+          "kind": "battle",
+          "family": "wraith",
+          "name": "storm sentinel",
+          "weight": 4
+        },
+        {
+          "kind": "gather",
+          "name": "Road provisions",
+          "weight": 2
+        },
+        {
+          "kind": "discovery",
+          "name": "roadside stranger’s keepsake",
+          "weight": 3
+        },
+        {
+          "kind": "sanctuary",
+          "name": "The folded home",
+          "weight": 1
+        }
+      ],
+      "templates": [
+        "lake-edge",
+        "ridge",
+        "grove"
+      ]
+    },
+    {
+      "name": "How Dorothy Saved the Scarecrow",
+      "biome": "goldwood",
+      "steps": 10,
+      "palette": [
+        "#293c38",
+        "#b0a167"
+      ],
+      "pool": "chapter-1",
+      "landmark": {
+        "kind": "landmark",
+        "name": "How Dorothy Saved the Scarecrow",
+        "weight": 1
+      },
+      "story": "An encounter with scarecrow; briar changes the road.",
+      "campSites": [
+        {
+          "kind": "clearing",
+          "name": "Waytent · How Dorothy Saved the Scarecrow",
+          "water": false
+        }
+      ],
+      "encounters": [
+        {
+          "kind": "battle",
+          "family": "wraith",
+          "name": "briar sentinel",
+          "weight": 4
+        },
+        {
+          "kind": "gather",
+          "name": "Road provisions",
+          "weight": 2
+        },
+        {
+          "kind": "discovery",
+          "name": "scarecrow’s keepsake",
+          "weight": 3
+        },
+        {
+          "kind": "sanctuary",
+          "name": "The folded home",
+          "weight": 1
+        }
+      ],
+      "templates": [
+        "lake-edge",
+        "ridge",
+        "grove"
+      ]
+    },
+    {
+      "name": "The Deadly Poppy Field",
+      "biome": "goldwood",
+      "steps": 10,
+      "palette": [
+        "#293c38",
+        "#b0a167"
+      ],
+      "pool": "chapter-2",
+      "landmark": {
+        "kind": "landmark",
+        "name": "The Deadly Poppy Field",
+        "weight": 1
+      },
+      "story": "An encounter with roadside stranger; poppy changes the road.",
+      "campSites": [
+        {
+          "kind": "clearing",
+          "name": "Waytent · The Deadly Poppy Field",
+          "water": false
+        }
+      ],
+      "encounters": [
+        {
+          "kind": "battle",
+          "family": "wraith",
+          "name": "poppy sentinel",
+          "weight": 4
+        },
+        {
+          "kind": "gather",
+          "name": "Road provisions",
+          "weight": 2
+        },
+        {
+          "kind": "discovery",
+          "name": "roadside stranger’s keepsake",
+          "weight": 3
+        },
+        {
+          "kind": "sanctuary",
+          "name": "The folded home",
+          "weight": 1
+        }
+      ],
+      "templates": [
+        "lake-edge",
+        "ridge",
+        "grove"
+      ]
+    },
+    {
+      "name": "The Wonderful City of Oz",
+      "biome": "city",
+      "steps": 10,
+      "palette": [
+        "#153d35",
+        "#6cbd8e"
+      ],
+      "pool": "chapter-3",
+      "landmark": {
+        "kind": "landmark",
+        "name": "The Wonderful City of Oz",
+        "weight": 1
+      },
+      "story": "An encounter with roadside stranger; sleep changes the road.",
+      "campSites": [
+        {
+          "kind": "clearing",
+          "name": "Waytent · The Wonderful City of Oz",
+          "water": false
+        }
+      ],
+      "encounters": [
+        {
+          "kind": "battle",
+          "family": "wraith",
+          "name": "sleep sentinel",
+          "weight": 4
+        },
+        {
+          "kind": "gather",
+          "name": "Road provisions",
+          "weight": 2
+        },
+        {
+          "kind": "discovery",
+          "name": "roadside stranger’s keepsake",
+          "weight": 3
+        },
+        {
+          "kind": "sanctuary",
+          "name": "The folded home",
+          "weight": 1
+        }
+      ],
+      "templates": [
+        "lake-edge",
+        "ridge",
+        "grove"
+      ]
+    },
+    {
+      "name": "The Magic Art of the Great Humbug",
+      "biome": "ruins",
+      "steps": 10,
+      "palette": [
+        "#39434a",
+        "#b2a579"
+      ],
+      "pool": "chapter-4",
+      "landmark": {
+        "kind": "landmark",
+        "name": "The Magic Art of the Great Humbug",
+        "weight": 1
+      },
+      "story": "An encounter with roadside stranger; briar changes the road.",
+      "campSites": [
+        {
+          "kind": "clearing",
+          "name": "Waytent · The Magic Art of the Great Humbug",
+          "water": false
+        }
+      ],
+      "encounters": [
+        {
+          "kind": "battle",
+          "family": "wraith",
+          "name": "briar sentinel",
+          "weight": 4
+        },
+        {
+          "kind": "gather",
+          "name": "Road provisions",
+          "weight": 2
+        },
+        {
+          "kind": "discovery",
+          "name": "roadside stranger’s keepsake",
+          "weight": 3
+        },
+        {
+          "kind": "sanctuary",
+          "name": "The folded home",
+          "weight": 1
+        }
+      ],
+      "templates": [
+        "lake-edge",
+        "ridge",
+        "grove"
+      ]
+    },
+    {
+      "name": "Home Again",
+      "biome": "village",
+      "steps": 10,
+      "palette": [
+        "#493b42",
+        "#d6b68b"
+      ],
+      "pool": "chapter-5",
+      "landmark": {
+        "kind": "landmark",
+        "name": "Home Again",
+        "weight": 1
+      },
+      "story": "An encounter with roadside stranger; briar changes the road.",
+      "campSites": [
+        {
+          "kind": "clearing",
+          "name": "Waytent · Home Again",
+          "water": false
+        }
+      ],
+      "encounters": [
+        {
+          "kind": "battle",
+          "family": "wraith",
+          "name": "briar sentinel",
+          "weight": 4
+        },
+        {
+          "kind": "gather",
+          "name": "Road provisions",
+          "weight": 2
+        },
+        {
+          "kind": "discovery",
+          "name": "roadside stranger’s keepsake",
+          "weight": 3
+        },
+        {
+          "kind": "sanctuary",
+          "name": "The folded home",
+          "weight": 1
+        }
+      ],
+      "templates": [
+        "lake-edge",
+        "ridge",
+        "grove"
+      ]
+    }
+  ],
+  "loot": [
+    {
+      "key": "road-keepsake",
+      "name": "Road keepsake",
+      "kind": "charm",
+      "rarity": 1,
+      "power": 2,
+      "glow": "#b3d7bd",
+      "perk": "ward"
+    }
+  ],
+  "pools": {
+    "chapter-0": [
+      {
+        "id": "hedge-knife",
+        "weight": 1
+      },
+      {
+        "id": "bedroll-harness",
+        "weight": 1
+      },
+      {
+        "id": "camp-flint",
+        "weight": 1
+      },
+      {
+        "id": "fishing-kit",
+        "weight": 1
+      },
+      {
+        "id": "cookpot-carrier",
+        "weight": 1
+      },
+      {
+        "id": "starglass-staff",
+        "weight": 1
+      }
+    ],
+    "chapter-1": [
+      {
+        "id": "hedge-knife",
+        "weight": 1
+      },
+      {
+        "id": "bedroll-harness",
+        "weight": 1
+      },
+      {
+        "id": "camp-flint",
+        "weight": 1
+      },
+      {
+        "id": "fishing-kit",
+        "weight": 1
+      },
+      {
+        "id": "cookpot-carrier",
+        "weight": 1
+      },
+      {
+        "id": "silver-road-staff",
+        "weight": 3
+      },
+      {
+        "id": "orchard-crown",
+        "weight": 1
+      }
+    ],
+    "chapter-2": [
+      {
+        "id": "hedge-knife",
+        "weight": 1
+      },
+      {
+        "id": "bedroll-harness",
+        "weight": 1
+      },
+      {
+        "id": "camp-flint",
+        "weight": 1
+      },
+      {
+        "id": "fishing-kit",
+        "weight": 1
+      },
+      {
+        "id": "cookpot-carrier",
+        "weight": 1
+      },
+      {
+        "id": "starglass-staff",
+        "weight": 1
+      }
+    ],
+    "chapter-3": [
+      {
+        "id": "hedge-knife",
+        "weight": 1
+      },
+      {
+        "id": "bedroll-harness",
+        "weight": 1
+      },
+      {
+        "id": "camp-flint",
+        "weight": 1
+      },
+      {
+        "id": "fishing-kit",
+        "weight": 1
+      },
+      {
+        "id": "cookpot-carrier",
+        "weight": 1
+      },
+      {
+        "id": "silver-road-staff",
+        "weight": 3
+      },
+      {
+        "id": "orchard-crown",
+        "weight": 1
+      }
+    ],
+    "chapter-4": [
+      {
+        "id": "hedge-knife",
+        "weight": 1
+      },
+      {
+        "id": "bedroll-harness",
+        "weight": 1
+      },
+      {
+        "id": "camp-flint",
+        "weight": 1
+      },
+      {
+        "id": "fishing-kit",
+        "weight": 1
+      },
+      {
+        "id": "cookpot-carrier",
+        "weight": 1
+      },
+      {
+        "id": "starglass-staff",
+        "weight": 1
+      }
+    ],
+    "chapter-5": [
+      {
+        "id": "hedge-knife",
+        "weight": 1
+      },
+      {
+        "id": "bedroll-harness",
+        "weight": 1
+      },
+      {
+        "id": "camp-flint",
+        "weight": 1
+      },
+      {
+        "id": "fishing-kit",
+        "weight": 1
+      },
+      {
+        "id": "cookpot-carrier",
+        "weight": 1
+      },
+      {
+        "id": "starglass-staff",
+        "weight": 1
+      }
+    ]
+  }
+}

@@ -194,6 +194,7 @@
       for (const n of Object.values(s.checkpoints))
         requireValue(nonnegative(n), "checkpoint");
     }
+    if(s.cinematic!==undefined){const a=s.cinematic;requireValue(object(a)&&a.version===1&&typeof a.enabled==='boolean'&&typeof a.checked==='string'&&a.checked.length<300&&nonnegative(a.cooldown)&&Array.isArray(a.journal)&&a.journal.length<=128,'cinematic state');for(const e of a.journal)requireValue(object(e)&&typeof e.id==='string'&&e.id.length<300&&typeof e.text==='string'&&e.text.length<180&&nonnegative(e.time),'journal');if(a.event!=null)requireValue(object(a.event)&&typeof a.event.id==='string'&&a.event.id.length<300&&typeof a.event.route==='string'&&a.event.route.length<=48&&nonnegative(a.event.until),'context event');}
     if(s.energy!==undefined)requireValue(nonnegative(s.energy)&&s.energy<=100,"energy");
     if(s.reducedMotion!==undefined)requireValue(typeof s.reducedMotion==='boolean',"motion preference");
     if(s.preparation!==undefined)requireValue(object(s.preparation)&&id(s.preparation.item)&&id(s.preparation.charges)&&s.preparation.charges<=3,"preparation");

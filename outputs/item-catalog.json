@@ -2538,6 +2538,68 @@
       "pools": [
         "woodland"
       ]
+    },
+    {
+      "id": "silver-road-staff",
+      "name": "Silver road staff",
+      "kind": "staff",
+      "slot": "weapon",
+      "tags": [
+        "artifact",
+        "oz-book",
+        "original-asset"
+      ],
+      "power": 4,
+      "rarityFloor": 1,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "guard",
+      "visual": "silver-road-staff",
+      "color": "#c7e5dd",
+      "glow": {
+        "color": "#9ed6cb",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "oz-road"
+      ]
+    },
+    {
+      "id": "orchard-crown",
+      "name": "Orchard clockwork crown",
+      "kind": "head",
+      "slot": "head",
+      "tags": [
+        "artifact",
+        "oz-book",
+        "original-asset"
+      ],
+      "power": 4,
+      "rarityFloor": 1,
+      "weight": 1,
+      "allowedAffixes": [
+        "keen",
+        "stout",
+        "lucky",
+        "restful"
+      ],
+      "effect": "recovery",
+      "visual": "orchard-crown",
+      "color": "#ddbb6c",
+      "glow": {
+        "color": "#9ed6cb",
+        "radius": 24,
+        "intensity": 0.4
+      },
+      "pools": [
+        "oz-road"
+      ]
     }
   ],
   "affixes": {

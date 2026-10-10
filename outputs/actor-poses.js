@@ -20,7 +20,8 @@
  sleep:[[-3,-13,-6,-27,-9,-2,-1,9,0,4,-1,16,0,-15,-5,-7,-5,1]],
  };
  poses.walkLeft=poses.walk.map(p=>p.map((n,i)=>[1,3,5,7,9,11,13,15].includes(i)?-n:i===17?-1:n));poses.rise=poses.sit.slice().reverse();
- poses.fire=poses.rest;poses.roast=poses.rest;poses.pet=poses.rest;poses.weave=poses.maintain;poses.packing=poses.unpack;poses.gather=poses.tend;
+ poses.cook.push(poses.cook[2].map((n,i)=>i===15?n-3:n));poses.maintain.push(poses.maintain[1].map((n,i)=>i===15?n+3:n));poses.sleep.push(poses.sleep[0].map((n,i)=>i===4?n+1:n));poses.fire=poses.rest;poses.roast=poses.rest;poses.pet=poses.rest;poses.weave=poses.maintain;poses.packing=poses.unpack;poses.gather=poses.tend;
+ poses.attack[0][1]-=2;poses.attack[1][15]-=4;poses.attack[2][15]+=3;poses.attack[3][16]+=2;
  root.AcrePoseSource={version:1,width:64,height:64,origin:[32,55],poses,timings:{attack:[160,180,90,160,230],block:[180,150,240],hit:[100,160,220],sit:[180,220,280],unpack:[240,400,400,240]}};
  if(typeof module!=='undefined')module.exports=root.AcrePoseSource;
 })(globalThis);

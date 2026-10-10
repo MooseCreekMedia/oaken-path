@@ -1,0 +1,184 @@
+{
+  "version": 1,
+  "source": {
+    "id": "tidekeeper-road",
+    "title": "The Tidekeeper's Observatory",
+    "author": "Oaken Path original authoring fixture",
+    "sourceURL": "project:authoring/tidekeeper.md",
+    "rightsBasis": "original",
+    "note": "Original synopsis written for this compiler test; no adapted film or game assets.",
+    "sha256": "ee64ebd200822573d9ee0f01645d81d7d13efa5b78f5041cf4f8caa27f75cdb5",
+    "downloadSHA256": "ee64ebd200822573d9ee0f01645d81d7d13efa5b78f5041cf4f8caa27f75cdb5",
+    "form": "UTF-8 text",
+    "characters": 3717
+  },
+  "chapterCoverage": [
+    {
+      "chapter": "The Tidekeeper's Observatory",
+      "sourceRange": [
+        0,
+        1072
+      ],
+      "generatedBiome": "meadow",
+      "generatedPalette": [
+        "#304b4c",
+        "#d3b677"
+      ],
+      "supported": [
+        "walk",
+        "battle",
+        "gather",
+        "discovery",
+        "rest"
+      ],
+      "unsupported": [
+        "fly"
+      ],
+      "assetRecipes": [],
+      "assetRequests": [
+        {
+          "term": "lantern",
+          "status": "curated catalog match or unsupported; manual art review",
+          "sourceOffset": 34
+        },
+        {
+          "term": "bell",
+          "status": "curated catalog match or unsupported; manual art review",
+          "sourceOffset": 304
+        },
+        {
+          "term": "compass",
+          "status": "curated catalog match or unsupported; manual art review",
+          "sourceOffset": 358
+        },
+        {
+          "term": "compass",
+          "status": "curated catalog match or unsupported; manual art review",
+          "sourceOffset": 640
+        }
+      ]
+    },
+    {
+      "chapter": "River of Brass",
+      "sourceRange": [
+        1072,
+        2142
+      ],
+      "generatedBiome": "river",
+      "generatedPalette": [
+        "#263d54",
+        "#83aab0"
+      ],
+      "supported": [
+        "walk",
+        "battle",
+        "gather",
+        "discovery",
+        "rest"
+      ],
+      "unsupported": [
+        "boat"
+      ],
+      "assetRecipes": [],
+      "assetRequests": [
+        {
+          "term": "lantern",
+          "status": "curated catalog match or unsupported; manual art review",
+          "sourceOffset": 1670
+        },
+        {
+          "term": "knife",
+          "status": "curated catalog match or unsupported; manual art review",
+          "sourceOffset": 1886
+        }
+      ]
+    },
+    {
+      "chapter": "The Machine City",
+      "sourceRange": [
+        2142,
+        3162
+      ],
+      "generatedBiome": "neon",
+      "generatedPalette": [
+        "#24354c",
+        "#79c4b7"
+      ],
+      "supported": [
+        "walk",
+        "battle",
+        "gather",
+        "discovery",
+        "rest"
+      ],
+      "unsupported": [],
+      "assetRecipes": [],
+      "assetRequests": [
+        {
+          "term": "bell",
+          "status": "curated catalog match or unsupported; manual art review",
+          "sourceOffset": 2335
+        },
+        {
+          "term": "compass",
+          "status": "curated catalog match or unsupported; manual art review",
+          "sourceOffset": 2397
+        },
+        {
+          "term": "lantern",
+          "status": "curated catalog match or unsupported; manual art review",
+          "sourceOffset": 2584
+        },
+        {
+          "term": "lantern",
+          "status": "curated catalog match or unsupported; manual art review",
+          "sourceOffset": 2898
+        }
+      ]
+    },
+    {
+      "chapter": "The Returning Light",
+      "sourceRange": [
+        3162,
+        3717
+      ],
+      "generatedBiome": "meadow",
+      "generatedPalette": [
+        "#304b4c",
+        "#d3b677"
+      ],
+      "supported": [
+        "walk",
+        "battle",
+        "gather",
+        "discovery",
+        "rest"
+      ],
+      "unsupported": [],
+      "assetRecipes": [],
+      "assetRequests": [
+        {
+          "term": "bell",
+          "status": "curated catalog match or unsupported; manual art review",
+          "sourceOffset": 3255
+        },
+        {
+          "term": "compass",
+          "status": "curated catalog match or unsupported; manual art review",
+          "sourceOffset": 3372
+        },
+        {
+          "term": "bell",
+          "status": "curated catalog match or unsupported; manual art review",
+          "sourceOffset": 3477
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Lexicon extraction is approximate; manual chapter/rights review required",
+    "No film/PDF/EPUB adapter",
+    "Transport nouns are recorded, not implemented",
+    "Two curated original asset families; no arbitrary art synthesis"
+  ]
+}

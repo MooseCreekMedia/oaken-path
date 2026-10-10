@@ -1,0 +1,16 @@
+{
+  "id": "oz-book-road",
+  "title": "The Silver Road \u00b7 Oz book study",
+  "author": "L. Frank Baum (1900)",
+  "sourceURL": "https://www.gutenberg.org/ebooks/55",
+  "rightsBasis": "public-domain-USA",
+  "note": "Project Gutenberg 55 UTF-8, updated 2024-12-29; retrieved 2026-10-10. US public-domain declaration; rights vary outside the USA. 1939 film assets excluded.",
+  "chapterSelection": [
+    0,
+    2,
+    7,
+    10,
+    15,
+    23
+  ]
+}

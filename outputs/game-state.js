@@ -347,7 +347,7 @@ async function loadJourneys() {
       );
     initializeSave(loaded.state, true);
     catalog = await Promise.all(
-      ["/fellowship-echo.json", "/neon-tidelands.json"].map(async (u) =>
+      ["/fellowship-echo.json", "/neon-tidelands.json", "/oz-book-road.json"].map(async (u) =>
         AcreInventory.validateJourney(
           JourneyEngine.validate(await (await fetch(u)).json()),
         ),

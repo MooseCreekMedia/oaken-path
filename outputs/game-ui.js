@@ -412,9 +412,9 @@ $("journeyFile").onchange = async (e) => {
     e.target.value = "";
     if (!f || f.size > 200000) throw Error("Choose a JSON file under 200 KB.");
     const j = AcreInventory.validateJourney(
-      JourneyEngine.validate(JSON.parse(await f.text())),
+      JourneyEngine.validate((data => data.dnaVersion ? AcreJourneyDNA.compile(data) : data)(JSON.parse(await f.text()))),
     );
-    if (catalog.length >= 18)
+    if (catalog.length >= 19)
       throw Error(
         "Import limit: 16 custom journeys. Export before replacing a route.",
       );
@@ -423,7 +423,7 @@ $("journeyFile").onchange = async (e) => {
     const warnings=JourneyEngine.warnings(j);
     if(warnings.length)throw Error("Authoring needs attention: "+warnings.slice(0,5).join("; "));
     catalog.push(j);
-    s.importedJourneys = catalog.slice(2);
+    s.importedJourneys = catalog.filter(j => !["fellowship-echo","neon-tidelands","oz-book-road"].includes(j.id));
     gameStorage.setItem("acre-journeys", JSON.stringify(s.importedJourneys));
     save();
     atlas();
@@ -511,7 +511,7 @@ $("pause").onclick = () => {
   ui();
 };
 $("export").onclick = () => {
-  s.importedJourneys = catalog.slice(2);
+  s.importedJourneys = catalog.filter(j => !["fellowship-echo","neon-tidelands","oz-book-road"].includes(j.id));
   save();
   let a = document.createElement("a"),
     u = URL.createObjectURL(
@@ -546,7 +546,7 @@ function frame(t) {
       sim -= 0.1;
     }
     updateCost += performance.now() - updateStart;
-    if (t - renderAt >= 1000 / 30) {
+    if (t - renderAt >= 1000 / (window.acreDiorama?.focus()?15:30)) {
       const start = performance.now();
       draw();
       metrics.push(performance.now() - start + updateCost);

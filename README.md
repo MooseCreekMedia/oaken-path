@@ -31,3 +31,8 @@ The private GitHub repository backs up source, not Chrome saves or the projector
 ## Next-pass preparation
 
 [Contract proposal](docs/NEXT-PASS-CONTRACTS.md) reconciles the Bible with inspected source and orders one contextual recovery slice before larger systems. [Workspace maintenance](docs/WORKSPACE-PREPARATION-2026-10-10.md) records app updates, preservation and launcher limitations. These documents are plans/maintenance evidence, not new gameplay implementation.
+
+
+## Journey DNA demo (October 10)
+
+The six-stage Oz **1900 book** study is available in Expeditions without resetting existing progress. UTF-8 text/Markdown source authoring now compiles locally to validated playable route JSON; the original Tidekeeper synopsis is the second fixture. See [implementation, source rights, commands and release checks](docs/JOURNEY-DNA-IMPLEMENTATION-2026-10-10.md). This is a bounded lexical compiler with manual review, not an arbitrary film importer.

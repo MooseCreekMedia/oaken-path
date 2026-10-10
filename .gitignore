@@ -59,3 +59,14 @@
 **/node_modules/
 **/Local Storage/
 **/*.log
+
+# Reviewed Journey DNA compiler and original demo assets.
+!/outputs/source-compiler.cjs
+!/outputs/journey-dna.js
+!/outputs/cinematic.js
+!/outputs/asset-recipes.json
+!/outputs/oz-book-road.json
+!/outputs/oz-book-road.coverage.json
+!/outputs/tidekeeper-road.json
+!/outputs/tidekeeper-road.coverage.json
+!/outputs/authoring/

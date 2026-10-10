@@ -15,3 +15,11 @@ Established a curated Git repository, private remote, reproducible state-test en
 ## 2026-10-10 — Workspace preparation
 
 Synchronized canonical Design Bible v0.2 via fast-forward, reconciled it with inspected runtime in docs/NEXT-PASS-CONTRACTS.md, and recorded maintenance/update/launcher verification and limitations. No gameplay or save-format change. Local private workspace launcher is intentionally outside source control.
+
+
+## 2026-10-10 — Journey DNA playable vertical slice
+- Bounded deterministic UTF-8 source ingestion, chapter/paragraph evidence, curated mappings, strict v2 compilation and explicit unsupported coverage.
+- Generated six-stage Oz book study and four-stage original Tidekeeper fixture; two original compatible gear compositions.
+- Seeded optional shelter episode, bounded journal/cross-world motif, same-page live island projection.
+- Refined attack/camp poses, reduced impact FX, additive validated v2 save fields; existing desktop/projector services retained.
+- Seven regression suites and isolated tiny browser import/progression/loot/cross-world/reload review; see implementation report for actual metrics and limitations.

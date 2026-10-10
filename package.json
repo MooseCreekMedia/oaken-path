@@ -1,1 +1,12 @@
-{"name":"oaken-path","private":true,"version":"0.1.0","description":"Layered pixel-art autonomous expedition prototype","scripts":{"test":"node tests/camp.cjs && node tests/autonomy.cjs && node tests/restore.cjs && node tests/integration.cjs && node tests/appearance.cjs"},"engines":{"node":">=20"}}
+{
+  "name": "oaken-path",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Layered pixel-art autonomous expedition prototype",
+  "scripts": {
+    "test": "node tests/camp.cjs && node tests/autonomy.cjs && node tests/restore.cjs && node tests/integration.cjs && node tests/appearance.cjs && node tests/compiler.cjs && node tests/cinematic.cjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

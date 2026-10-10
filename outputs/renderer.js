@@ -251,7 +251,11 @@
       const c={ember:"#ef9e61",frost:"#8ed1e5",larder:"#b8c97b"}[a];
       rect(g,-5-j*3,-8,3,9,c);rect(g,-6-j*3,-1,5,3,c);
     }
-    if (k === "fishing-rod") {
+    if (k === "silver-road-staff") {
+      rect(g,-1,-32,3,36,"#665c53");rect(g,0,-30,1,32,c);rect(g,-5,-35,11,5,"#637f85");rect(g,-3,-38,7,7,c);rect(g,0,-37,2,3,"#fff3b6");rect(g,-5,-15,9,3,"#bb9565");rect(g,4,-13,2,11,"#81988c");
+    } else if (k === "orchard-crown") {
+      rect(g,-9,-5,18,5,"#77634b");rect(g,-8,-10,3,7,c);rect(g,-2,-14,4,11,c);rect(g,5,-10,3,7,c);rect(g,-2,-10,4,3,"#a8d9b4");rect(g,-5,-3,2,2,"#eee0a7");
+    } else if (k === "fishing-rod") {
       rect(g,0,-34,2,38,"#b89665");rect(g,2,-34,12,1,"#d5c7a0");rect(g,13,-33,1,27,"#c3d7d0");rect(g,11,-7,3,2,"#d1e1cf");
     } else if (k.includes("blade")) {
       const len = k === "long-blade" ? 26 : k === "short-blade" ? 12 : 19;
@@ -621,6 +625,7 @@
     rect(g, x + 5, y + 4, 1, 2, INK);
     rect(g, x + 5, y + 8, 2, 1, "#e5cbb0");
     const c = hat.color || "#879b7a";
+    if (hat.visual === "orchard-crown") weapon(g,x,y-2,{visual:"orchard-crown",color:c});
     if (hat.visual === "hood") {
       rect(g, x - 8, y - 3, 4, 15, c);
       rect(g, x - 6, y - 5, 12, 4, c);
@@ -1189,6 +1194,11 @@
         if (camera === "first") weapon(wg, 263, 173, item);
         else traveler(wg, ...at, s.appearance, item, action, actorTime, gear);
         pet(wg, 141, 159, p, time);
+        const impactAge=time-(s.attackAt||-10);
+        if(s.phase==='battle'&&impactAge>=0&&impactAge<.24&&!s.reducedMotion){
+          wg.save();wg.globalAlpha=(1-impactAge/.24)*.7;wg.strokeStyle=item?.glow||'#d5e9d3';wg.lineWidth=2;wg.beginPath();wg.arc(201,117,13+impactAge*24,-1.2,1.2);wg.stroke();
+          for(let n=0;n<4;n++)rect(wg,204+n*3+impactAge*20,111+n*6,2,2,'#e7dcc4');wg.restore();
+        }
       }
       // Night tint first; light is emitted from the actor/station, then reflected.
       wg.fillStyle = "rgba(9,17,40," + night * 0.52 + ")";
@@ -1226,7 +1236,7 @@
         wg.restore();
       }
       if (!isCamp) wg.drawImage(bg.front, 0, 0);
-      if (biome === "neon" && !s.reducedMotion) {
+      if ((biome === "neon" || s.cinematic?.event) && !s.reducedMotion) {
         for (let i = 0; i < 22; i++) {
           const x = (i * 43 + time * 9) % 320,
             y = (i * 29 + time * 45) % 170;

@@ -1,0 +1,9 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),C=require('../outputs/source-compiler.cjs');
+const meta=JSON.parse(fs.readFileSync('outputs/authoring/tidekeeper-provenance.json'));const src=fs.readFileSync('outputs/authoring/tidekeeper.md');
+const d=C.ingest(src,meta),a=C.compile(d),b=C.compile(C.ingest(src,meta));assert.deepEqual(a,b);assert.equal(a.route.stages.length,4);assert.ok(new Set(a.route.stages.map(s=>s.biome)).size>=3);assert.ok(a.coverage.chapterCoverage.some(s=>s.unsupported.includes('boat')));
+assert.throws(()=>C.ingest(Buffer.alloc(1000001),meta));assert.throws(()=>C.ingest(Buffer.from([0xff]),meta));assert.throws(()=>C.ingest(src,{}));assert.throws(()=>C.compile({...d,sourceText:d.sourceText+'changed'}));
+const altered=C.compile(C.ingest(Buffer.from(src.toString().replaceAll('snow','forest')),meta));assert.notDeepEqual(altered.route,a.route);
+const oz=JSON.parse(fs.readFileSync('outputs/oz-book-road.json'));assert.equal(oz.stages.length,6);assert.ok(new Set(oz.stages.map(s=>s.biome)).size>=3);assert.notDeepEqual(oz.stages,a.route.stages);assert.ok(oz.worldPack.provenance.includes('L. Frank Baum'));
+const I=require('../outputs/inventory.js');for(const route of [oz,a.route])I.validateJourney(route);
+const item=I.roll(oz,{pool:'proof'},2,77,()=>.1);assert.ok(item.origin===oz.id);const silver=I.roll({...oz,pools:{only:[{id:'silver-road-staff',weight:1}]}},{pool:'only'},2,78,()=>.1);assert.equal(silver.archetype,'silver-road-staff');const state={bag:[silver],gear:{weapon:78},overflow:[],materials:{scrap:0},next:79,routeId:'neon-tidelands'};assert.equal(I.view(state.bag[0]).visual,'silver-road-staff');assert.equal(state.bag[0].origin,'oz-book-road');
+console.log('PASS deterministic source extraction/compile, four-vs-six ordered regions, provenance, malformed/large/invalid UTF8, changed input, catalog-safe original artifact/cross-world appearance');

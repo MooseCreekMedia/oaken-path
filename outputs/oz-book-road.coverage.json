@@ -1,0 +1,289 @@
+{
+  "version": 1,
+  "source": {
+    "id": "oz-book-road",
+    "title": "The Silver Road · Oz book study",
+    "author": "L. Frank Baum (1900)",
+    "sourceURL": "https://www.gutenberg.org/ebooks/55",
+    "rightsBasis": "public-domain-USA",
+    "note": "Project Gutenberg 55 UTF-8, updated 2024-12-29; retrieved 2026-10-10. US public-domain declaration; rights vary outside the USA. 1939 film assets excluded.",
+    "chapterSelection": [
+      0,
+      2,
+      7,
+      10,
+      15,
+      23
+    ],
+    "sha256": "b0b430562073de8fc7b5d12d50b734b314534c87076e8143f4af8a5ba900e2f7",
+    "downloadSHA256": "969bffab7740d4d8a0bac332d78bd0152ad4a40a2efc52f06c74a9bb6120be75",
+    "form": "UTF-8 text",
+    "characters": 227109
+  },
+  "chapterCoverage": [
+    {
+      "chapter": "The Cyclone",
+      "sourceRange": [
+        3156,
+        9143
+      ],
+      "generatedBiome": "meadow",
+      "generatedPalette": [
+        "#304b4c",
+        "#d3b677"
+      ],
+      "supported": [
+        "walk",
+        "battle",
+        "gather",
+        "discovery",
+        "rest"
+      ],
+      "unsupported": [
+        "cyclone",
+        "balloon",
+        "build"
+      ],
+      "assetRecipes": [],
+      "assetRequests": []
+    },
+    {
+      "chapter": "How Dorothy Saved the Scarecrow",
+      "sourceRange": [
+        19765,
+        30073
+      ],
+      "generatedBiome": "goldwood",
+      "generatedPalette": [
+        "#293c38",
+        "#b0a167"
+      ],
+      "supported": [
+        "walk",
+        "battle",
+        "gather",
+        "discovery",
+        "rest"
+      ],
+      "unsupported": [
+        "cyclone"
+      ],
+      "assetRecipes": [
+        "silver-road-staff",
+        "orchard-crown"
+      ],
+      "assetRequests": [
+        {
+          "term": "shoes",
+          "status": "curated catalog match or unsupported; manual art review",
+          "sourceOffset": 21038
+        },
+        {
+          "term": "silver",
+          "status": "curated catalog match or unsupported; manual art review",
+          "sourceOffset": 21278
+        },
+        {
+          "term": "shoes",
+          "status": "curated catalog match or unsupported; manual art review",
+          "sourceOffset": 21285
+        },
+        {
+          "term": "shoes",
+          "status": "curated catalog match or unsupported; manual art review",
+          "sourceOffset": 21500
+        },
+        {
+          "term": "silver",
+          "status": "curated catalog match or unsupported; manual art review",
+          "sourceOffset": 21523
+        },
+        {
+          "term": "silver",
+          "status": "curated catalog match or unsupported; manual art review",
+          "sourceOffset": 22094
+        },
+        {
+          "term": "shoes",
+          "status": "curated catalog match or unsupported; manual art review",
+          "sourceOffset": 22101
+        },
+        {
+          "term": "silver",
+          "status": "curated catalog match or unsupported; manual art review",
+          "sourceOffset": 23963
+        },
+        {
+          "term": "shoes",
+          "status": "curated catalog match or unsupported; manual art review",
+          "sourceOffset": 23970
+        },
+        {
+          "term": "silver",
+          "status": "curated catalog match or unsupported; manual art review",
+          "sourceOffset": 24061
+        },
+        {
+          "term": "shoes",
+          "status": "curated catalog match or unsupported; manual art review",
+          "sourceOffset": 24068
+        }
+      ]
+    },
+    {
+      "chapter": "The Deadly Poppy Field",
+      "sourceRange": [
+        65248,
+        75327
+      ],
+      "generatedBiome": "goldwood",
+      "generatedPalette": [
+        "#293c38",
+        "#b0a167"
+      ],
+      "supported": [
+        "walk",
+        "battle",
+        "gather",
+        "discovery",
+        "rest"
+      ],
+      "unsupported": [],
+      "assetRecipes": [],
+      "assetRequests": []
+    },
+    {
+      "chapter": "The Wonderful City of Oz",
+      "sourceRange": [
+        92745,
+        111481
+      ],
+      "generatedBiome": "city",
+      "generatedPalette": [
+        "#153d35",
+        "#6cbd8e"
+      ],
+      "supported": [
+        "walk",
+        "battle",
+        "gather",
+        "discovery",
+        "rest"
+      ],
+      "unsupported": [
+        "row"
+      ],
+      "assetRecipes": [
+        "silver-road-staff",
+        "orchard-crown"
+      ],
+      "assetRequests": [
+        {
+          "term": "shoes",
+          "status": "curated catalog match or unsupported; manual art review",
+          "sourceOffset": 93810
+        },
+        {
+          "term": "bell",
+          "status": "curated catalog match or unsupported; manual art review",
+          "sourceOffset": 96826
+        },
+        {
+          "term": "silver",
+          "status": "curated catalog match or unsupported; manual art review",
+          "sourceOffset": 98994
+        },
+        {
+          "term": "shoes",
+          "status": "curated catalog match or unsupported; manual art review",
+          "sourceOffset": 99001
+        },
+        {
+          "term": "bell",
+          "status": "curated catalog match or unsupported; manual art review",
+          "sourceOffset": 99155
+        },
+        {
+          "term": "silver",
+          "status": "curated catalog match or unsupported; manual art review",
+          "sourceOffset": 100562
+        },
+        {
+          "term": "shoes",
+          "status": "curated catalog match or unsupported; manual art review",
+          "sourceOffset": 100569
+        },
+        {
+          "term": "silver",
+          "status": "curated catalog match or unsupported; manual art review",
+          "sourceOffset": 102246
+        },
+        {
+          "term": "shoes",
+          "status": "curated catalog match or unsupported; manual art review",
+          "sourceOffset": 102253
+        },
+        {
+          "term": "axe",
+          "status": "curated catalog match or unsupported; manual art review",
+          "sourceOffset": 110927
+        },
+        {
+          "term": "bell",
+          "status": "curated catalog match or unsupported; manual art review",
+          "sourceOffset": 111217
+        }
+      ]
+    },
+    {
+      "chapter": "The Magic Art of the Great Humbug",
+      "sourceRange": [
+        161191,
+        166097
+      ],
+      "generatedBiome": "ruins",
+      "generatedPalette": [
+        "#39434a",
+        "#b2a579"
+      ],
+      "supported": [
+        "walk",
+        "battle",
+        "gather",
+        "discovery",
+        "rest"
+      ],
+      "unsupported": [],
+      "assetRecipes": [],
+      "assetRequests": []
+    },
+    {
+      "chapter": "Home Again",
+      "sourceRange": [
+        208241,
+        227109
+      ],
+      "generatedBiome": "village",
+      "generatedPalette": [
+        "#493b42",
+        "#d6b68b"
+      ],
+      "supported": [
+        "walk",
+        "battle",
+        "gather",
+        "discovery",
+        "rest"
+      ],
+      "unsupported": [],
+      "assetRecipes": [],
+      "assetRequests": []
+    }
+  ],
+  "limitations": [
+    "Lexicon extraction is approximate; manual chapter/rights review required",
+    "No film/PDF/EPUB adapter",
+    "Transport nouns are recorded, not implemented",
+    "Two curated original asset families; no arbitrary art synthesis"
+  ]
+}

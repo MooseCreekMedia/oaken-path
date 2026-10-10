@@ -1,0 +1,335 @@
+{
+  "version": 2,
+  "id": "tidekeeper-road",
+  "title": "The Tidekeeper's Observatory",
+  "seed": "ee64ebd200822573d9ee0f01",
+  "catalogVersion": 1,
+  "worldPack": {
+    "version": 1,
+    "provenance": "original: Oaken Path original authoring fixture · The Tidekeeper's Observatory · project:authoring/tidekeeper.md · original; author review required; text SHA256 ee64ebd200822573d9ee0f01645d81d7d13efa5b78f5041cf4f8caa27f75cdb5",
+    "summary": "A source-reviewed expedition compiled from Journey DNA."
+  },
+  "stages": [
+    {
+      "name": "The Tidekeeper's Observatory",
+      "biome": "meadow",
+      "steps": 10,
+      "palette": [
+        "#304b4c",
+        "#d3b677"
+      ],
+      "pool": "chapter-0",
+      "landmark": {
+        "kind": "landmark",
+        "name": "The Tidekeeper's Observatory",
+        "weight": 1
+      },
+      "story": "An encounter with keeper; wolf changes the road.",
+      "campSites": [
+        {
+          "kind": "clearing",
+          "name": "Waytent · The Tidekeeper's Observatory",
+          "water": false
+        }
+      ],
+      "encounters": [
+        {
+          "kind": "battle",
+          "family": "wolf",
+          "name": "wolf sentinel",
+          "weight": 4
+        },
+        {
+          "kind": "gather",
+          "name": "Road provisions",
+          "weight": 2
+        },
+        {
+          "kind": "discovery",
+          "name": "keeper’s keepsake",
+          "weight": 3
+        },
+        {
+          "kind": "sanctuary",
+          "name": "The folded home",
+          "weight": 1
+        }
+      ],
+      "templates": [
+        "lake-edge",
+        "ridge",
+        "grove"
+      ]
+    },
+    {
+      "name": "River of Brass",
+      "biome": "river",
+      "steps": 10,
+      "palette": [
+        "#263d54",
+        "#83aab0"
+      ],
+      "pool": "chapter-1",
+      "landmark": {
+        "kind": "landmark",
+        "name": "River of Brass",
+        "weight": 1
+      },
+      "story": "An encounter with sailor; flood changes the road.",
+      "campSites": [
+        {
+          "kind": "clearing",
+          "name": "Waytent · River of Brass",
+          "water": true
+        }
+      ],
+      "encounters": [
+        {
+          "kind": "battle",
+          "family": "wraith",
+          "name": "flood sentinel",
+          "weight": 4
+        },
+        {
+          "kind": "gather",
+          "name": "Road provisions",
+          "weight": 2
+        },
+        {
+          "kind": "discovery",
+          "name": "sailor’s keepsake",
+          "weight": 3
+        },
+        {
+          "kind": "sanctuary",
+          "name": "The folded home",
+          "weight": 1
+        }
+      ],
+      "templates": [
+        "lake-edge",
+        "ridge",
+        "grove"
+      ]
+    },
+    {
+      "name": "The Machine City",
+      "biome": "neon",
+      "steps": 10,
+      "palette": [
+        "#24354c",
+        "#79c4b7"
+      ],
+      "pool": "chapter-2",
+      "landmark": {
+        "kind": "landmark",
+        "name": "The Machine City",
+        "weight": 1
+      },
+      "story": "An encounter with merchant; rain changes the road.",
+      "campSites": [
+        {
+          "kind": "clearing",
+          "name": "Waytent · The Machine City",
+          "water": false
+        }
+      ],
+      "encounters": [
+        {
+          "kind": "battle",
+          "family": "golem",
+          "name": "rain sentinel",
+          "weight": 4
+        },
+        {
+          "kind": "gather",
+          "name": "Road provisions",
+          "weight": 2
+        },
+        {
+          "kind": "discovery",
+          "name": "merchant’s keepsake",
+          "weight": 3
+        },
+        {
+          "kind": "sanctuary",
+          "name": "The folded home",
+          "weight": 1
+        }
+      ],
+      "templates": [
+        "lake-edge",
+        "ridge",
+        "grove"
+      ]
+    },
+    {
+      "name": "The Returning Light",
+      "biome": "meadow",
+      "steps": 10,
+      "palette": [
+        "#304b4c",
+        "#d3b677"
+      ],
+      "pool": "chapter-3",
+      "landmark": {
+        "kind": "landmark",
+        "name": "The Returning Light",
+        "weight": 1
+      },
+      "story": "An encounter with keeper; briar changes the road.",
+      "campSites": [
+        {
+          "kind": "clearing",
+          "name": "Waytent · The Returning Light",
+          "water": false
+        }
+      ],
+      "encounters": [
+        {
+          "kind": "battle",
+          "family": "wraith",
+          "name": "briar sentinel",
+          "weight": 4
+        },
+        {
+          "kind": "gather",
+          "name": "Road provisions",
+          "weight": 2
+        },
+        {
+          "kind": "discovery",
+          "name": "keeper’s keepsake",
+          "weight": 3
+        },
+        {
+          "kind": "sanctuary",
+          "name": "The folded home",
+          "weight": 1
+        }
+      ],
+      "templates": [
+        "lake-edge",
+        "ridge",
+        "grove"
+      ]
+    }
+  ],
+  "loot": [
+    {
+      "key": "road-keepsake",
+      "name": "Road keepsake",
+      "kind": "charm",
+      "rarity": 1,
+      "power": 2,
+      "glow": "#b3d7bd",
+      "perk": "ward"
+    }
+  ],
+  "pools": {
+    "chapter-0": [
+      {
+        "id": "hedge-knife",
+        "weight": 1
+      },
+      {
+        "id": "bedroll-harness",
+        "weight": 1
+      },
+      {
+        "id": "camp-flint",
+        "weight": 1
+      },
+      {
+        "id": "fishing-kit",
+        "weight": 1
+      },
+      {
+        "id": "cookpot-carrier",
+        "weight": 1
+      },
+      {
+        "id": "starglass-staff",
+        "weight": 1
+      }
+    ],
+    "chapter-1": [
+      {
+        "id": "hedge-knife",
+        "weight": 1
+      },
+      {
+        "id": "bedroll-harness",
+        "weight": 1
+      },
+      {
+        "id": "camp-flint",
+        "weight": 1
+      },
+      {
+        "id": "fishing-kit",
+        "weight": 1
+      },
+      {
+        "id": "cookpot-carrier",
+        "weight": 1
+      },
+      {
+        "id": "starglass-staff",
+        "weight": 1
+      }
+    ],
+    "chapter-2": [
+      {
+        "id": "hedge-knife",
+        "weight": 1
+      },
+      {
+        "id": "bedroll-harness",
+        "weight": 1
+      },
+      {
+        "id": "camp-flint",
+        "weight": 1
+      },
+      {
+        "id": "fishing-kit",
+        "weight": 1
+      },
+      {
+        "id": "cookpot-carrier",
+        "weight": 1
+      },
+      {
+        "id": "starglass-staff",
+        "weight": 1
+      }
+    ],
+    "chapter-3": [
+      {
+        "id": "hedge-knife",
+        "weight": 1
+      },
+      {
+        "id": "bedroll-harness",
+        "weight": 1
+      },
+      {
+        "id": "camp-flint",
+        "weight": 1
+      },
+      {
+        "id": "fishing-kit",
+        "weight": 1
+      },
+      {
+        "id": "cookpot-carrier",
+        "weight": 1
+      },
+      {
+        "id": "starglass-staff",
+        "weight": 1
+      }
+    ]
+  }
+}

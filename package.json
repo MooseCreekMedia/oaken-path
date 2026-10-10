@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "description": "Layered pixel-art autonomous expedition prototype",
   "scripts": {
-    "test": "node tests/camp.cjs && node tests/autonomy.cjs && node tests/restore.cjs && node tests/integration.cjs && node tests/appearance.cjs && node tests/compiler.cjs && node tests/cinematic.cjs"
+    "test": "node tests/camp.cjs && node tests/autonomy.cjs && node tests/restore.cjs && node tests/integration.cjs && node tests/appearance.cjs && node tests/compiler.cjs && node tests/cinematic.cjs && node tests/world.cjs"
   },
   "engines": {
     "node": ">=20"

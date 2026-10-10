@@ -70,3 +70,10 @@
 !/outputs/tidekeeper-road.json
 !/outputs/tidekeeper-road.coverage.json
 !/outputs/authoring/
+
+# Miniature renderer and isolated developer showroom.
+!/outputs/world-layout.js
+!/outputs/world-view.js
+!/outputs/workshop.html
+!/outputs/workshop.js
+!/outputs/vendor/

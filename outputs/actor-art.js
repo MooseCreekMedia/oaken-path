@@ -25,8 +25,8 @@
   item=item||{};
   const rows=src.poses[action]||src.poses.rest,i=['sit','rise'].includes(action)?Math.min(2,Math.floor(t/.22)):frame(action,t),p=rows[i],color=gear.outfit?.color||'#648a86',sleep=action==='sleep';
   g.save();g.translate(Math.round(x),Math.round(y));g.imageSmoothingEnabled=false;g.fillStyle='#263b3b';g.fillRect(-10,1,31,2);
-  const face=p[17],packBack=action.startsWith('walk')||(!face&&!sleep);
-  if(!packBack&&!options.hideStowed){g.save();g.translate(-27,-3);g.scale(.65,.65);root.AcreRenderer.pack(g,0,-17,gear);g.restore();}
+  const face=p[17],packBack=options.packMode ? options.packMode==='worn' : action.startsWith('walk')||(!face&&!sleep);
+  if(!packBack&&!options.hideStowed&&!options.packMode){g.save();g.translate(-27,-3);g.scale(.65,.65);root.AcreRenderer.pack(g,0,-17,gear);g.restore();}
   g.drawImage(body(action,i,color),-src.origin[0],-src.origin[1]);
   if(packBack)root.AcreRenderer.pack(g,p[1]-3,p[2]+5,gear);
   if(sleep){g.save();g.translate(p[3]+5,p[4]);g.rotate(-Math.PI/2);root.AcreRenderer.head(g,0,0,appearance,gear);g.restore();}else if(face===-1){g.save();g.translate(p[3],p[4]);g.scale(-1,1);root.AcreRenderer.head(g,0,0,appearance,gear);g.restore();}else root.AcreRenderer.head(g,p[3],p[4],appearance,gear);

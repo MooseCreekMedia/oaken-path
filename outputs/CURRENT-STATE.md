@@ -30,3 +30,10 @@ The current controlling brief is docs/CONTROLLING-ASSIGNMENT-JOURNEY-DNA-DEMO-20
 The catalog adds two original modular compositions (88 total): silver road staff and orchard clockwork crown. Existing roll/affix/rarity/equipment rules apply. Gear remains persistent across worlds. One optional seeded outdoor shelter event and bounded 128-entry journal are additive v2 save fields. Existing saves initialize them lazily. Pause/hidden/offline policies remain unchanged. Settings opens a same-page live island projection, capped at 2 updates/second while connected. It has no independent simulation or reward writer; the separate existing desktop pet remains cosmetic. Separate synchronized native habitat window is NOT delivered.
 
 Attack anticipation/contact/recovery silhouettes and restrained impact arcs were refined; camp cook/maintain/sleep gain small pose variations. Rendering stays Canvas, 10Hz sim / at most 30FPS; focus effects supports 15FPS. Existing manual Stay, recovery, loot and ending behavior are retained. No new engine, world transport, multiplayer, market, full house construction or lifetime stranding mechanics.
+
+
+## Latest implementation — miniature world, 2026-10-10
+
+The primary view is now locally bundled Three.js r180/WebGL2 with a slightly elevated orthographic camera, continuous deterministic terrain and grounded pixel-sprite actors. Travel and camp use one world; existing gameplay remains authoritative. Additive `runs[id].presentation` fields preserve physical travel without modifying encounter or reward timers. Existing item IDs/appearances, save version 2, source compiler, journeys and native desktop integration remain in place.
+
+The separate `/workshop.html` previews all existing item definitions, supported attachments, actor poses and journey files without game-save access. See `docs/MINIATURE-WORLD-RELEASE-2026-10-10.md` for actual checks, evidence and limitations. This section supersedes earlier descriptions of the flat Canvas/island presentation; those remain historical implementation notes.

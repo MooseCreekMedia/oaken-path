@@ -232,6 +232,7 @@
             choice(r.choice),
           "journey state",
         );
+        if(r.presentation !== undefined){const p=r.presentation;requireValue(object(p)&&p.version===1&&typeof p.seed==='string'&&p.seed.length<=200&&nonnegative(p.distance)&&p.distance<=1e9&&id(p.legCursor)&&nonnegative(p.legProgress)&&p.legProgress<=1.000001,'world presentation');}
         if (r.campRequested !== undefined)
           requireValue(typeof r.campRequested === "boolean", "pending camp request");
         if (r.autoCamp !== undefined)

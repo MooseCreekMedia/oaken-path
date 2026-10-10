@@ -1,10 +1,15 @@
 let campPreview = null;
-const render = AcreRenderer.create(c);
+const worldView = globalThis.AcreWorldView?.create(c);
+if(!worldView&&globalThis.AcreWorldView){const replacement=document.createElement('canvas');replacement.id='view';replacement.width=460;replacement.height=180;replacement.setAttribute('aria-label','Preserved Canvas view · WebGL2 unavailable');c.replaceWith(replacement);c=replacement;}
+const render = worldView ? v=>worldView.render(v) : AcreRenderer.create(c);
+if(worldView) window.acreWorld=worldView;
 function draw() {
   render({
     s: typeof campPreview !== "undefined" && campPreview && performance.now()<campPreview.until ? {...s,campAction:campPreview.action,campTask:null} : s,
     stage: spot()?.stage,
-    seed: journey?.seed,
+    seed: run().seed || journey?.seed,
+    run: run(),
+    route: journey,
     encounter: run().pending,
     mode,
     time: s.t,
@@ -493,6 +498,7 @@ $("cook").onclick = () => {
   }
 };
 $("camera").onclick = () => {
+  if(worldView){worldView.toggleClose();return;}
   camera = camera === "shoulder" ? "first" : "shoulder";
   $("camera").title = "View: " + camera + " · click to switch";
   save();
@@ -546,7 +552,8 @@ function frame(t) {
       sim -= 0.1;
     }
     updateCost += performance.now() - updateStart;
-    if (t - renderAt >= 1000 / (window.acreDiorama?.focus()?15:30)) {
+    const renderInterval=1000 / (window.acreDiorama?.focus()?15:30);
+    if (t - renderAt >= renderInterval-1) {
       const start = performance.now();
       draw();
       metrics.push(performance.now() - start + updateCost);

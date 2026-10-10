@@ -43,7 +43,7 @@
   // A brief held key pose inside each sustained loop; no effect on reward timing.
   const t=elapsed-1.3,cycle=t%6;return t-Math.floor(t/6)*.4-Math.max(0,Math.min(.4,cycle-3));
  }
- function startMove(s,task,seconds){task.action=choose(s,seconds);const to=point(task.action);task.phase='move';task.elapsed=0;task.path=[[task.x,156],[to[0],156],to];}
+ function startMove(s,task,seconds){task.action=choose(s,seconds);const to=point(task.action);task.phase='move';task.elapsed=0;task.path=root.AcreCampLayout?.route([task.x,task.y],to)||[[task.x,156],[to[0],156],to];}
  function step(s,dt,seconds){init(s);let task=s.campTask;
   if(!task){task=s.campTask={phase:'arrive',action:'unpack',elapsed:0,x:92,y:156,path:[]};}
   task.elapsed+=dt;

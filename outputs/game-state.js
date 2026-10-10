@@ -1,8 +1,7 @@
 "use strict";
 const $ = (id) => document.getElementById(id),
-  c = $("view"),
-  g = c.getContext("2d"),
   KEY = "oaken-path-v1";
+let c = $("view");
 const names = [
   "Ember wand",
   "Moss charm",
@@ -556,7 +555,7 @@ function continueJourney() {
     r.state = "packing";
     s.timer = 0;
     const from=s.campTask;
-    s.campTask={phase:from?'finish':'work',action:from?.action||'unpack',elapsed:0,x:from?.x??92,y:from?.y??156,path:from?[[from.x,156],[92,156]]:[]};
+    s.campTask={phase:from?'finish':'work',action:from?.action||'unpack',elapsed:0,x:from?.x??92,y:from?.y??156,path:from?(globalThis.AcreCampLayout?.route([from.x,from.y],[92,156])||[[from.x,156],[92,156]]):[]};
   }
   autoCamp = false;
   r.autoCamp = false;

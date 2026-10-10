@@ -23,3 +23,12 @@ Synchronized canonical Design Bible v0.2 via fast-forward, reconciled it with in
 - Seeded optional shelter episode, bounded journal/cross-world motif, same-page live island projection.
 - Refined attack/camp poses, reduced impact FX, additive validated v2 save fields; existing desktop/projector services retained.
 - Seven regression suites and isolated tiny browser import/progression/loot/cross-world/reload review; see implementation report for actual metrics and limitations.
+
+## 2026-10-10 — Continuous miniature world
+
+- Replaced the primary split Canvas travel/camp scenes with one orthographic Three.js world, bounded terrain chunks, winding/elevated road, original terrain textures, foliage, ruins, sky and restrained lighting.
+- Added validated per-run presentation distance without changing encounter/reward ownership. Partial travel, retreat retries and restoration retain physical progress.
+- Reused actual character/equipment painters on grounded sprite planes; camp pack placement has one owner, shelter sleeping uses a cutaway, and camp/departure share hearth-safe paths.
+- Preserved live menus, existing stories/compiler, equipment progression, desktop companion and save version 2. Habitat/camera controls use the same world view.
+- Added a separate read-only equipment/animation/journey workshop and a world-contract regression suite.
+- Release evidence, measured hardware-browser performance and preservation details are in the miniature release report.

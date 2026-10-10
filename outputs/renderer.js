@@ -1308,6 +1308,7 @@
   }
   root.AcreRenderer = {
     emitter,
+    enemy,
     head,
     pack,
     icon,

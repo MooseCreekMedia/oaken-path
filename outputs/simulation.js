@@ -1,6 +1,8 @@
 function tick(dt) {
   if (s.paused || !routeReady) return;
   const r = run();
+  if(globalThis.AcreWorldLayout) AcreWorldLayout.progress(r);
+  globalThis.AcreCampLayout?.migrate(s,r.state==='packing');
   s.t += dt;
   flash = Math.max(0, flash - dt);
   if (mode === "camp" || mode === "home") {
@@ -66,6 +68,7 @@ function tick(dt) {
   if (!r.pending) {
     r.state = "travel";
     s.phase = "walk";
+    if(globalThis.AcreWorldLayout) AcreWorldLayout.advance(r,dt);
     if (s.timer < 7) return;
     s.timer = 0;
     const where = spot();

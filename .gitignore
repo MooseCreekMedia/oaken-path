@@ -100,3 +100,6 @@
 /outputs/overlay-session.json
 !/outputs/assets/curated/
 !/outputs/asset-shelf.html
+
+# P0.8 bounded optional day director.
+!/outputs/life-day.js

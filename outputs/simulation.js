@@ -4,6 +4,8 @@ function tick(dt) {
   if(globalThis.AcreWorldLayout) AcreWorldLayout.progress(r);
   globalThis.AcreCampLayout?.migrate(s,r.state==='packing');
   s.t += dt;
+  if(globalThis.AcreLifeDay?.step(s,dt,r,mode)){autoCamp=false;return;}
+  if(s.lifeDay?.enabled&&(mode==='camp'||mode==='home'))autoCamp=false;
   flash = Math.max(0, flash - dt);
   if (mode === "camp" || mode === "home") {
     if (r.pending) {

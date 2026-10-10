@@ -10,6 +10,7 @@ if(worldView){
   $('camera').setAttribute('aria-label','Change diorama zoom');
   const inspect=document.createElement('button');inspect.textContent='◉ Inspect on this screen';inspect.title='Read-only view of this game, independent zoom';inspect.onclick=()=>window.open('/inspect.html','oaken-read-only-inspector','width=920,height=540');$('settings').append(inspect);
   const follow=document.createElement('button');follow.textContent='⌖ Follow traveler';follow.onclick=()=>{worldView.recenter();closePanels();};$('settings').append(follow);
+  const dayButton=document.createElement('button');dayButton.id='lifeDayToggle';dayButton.textContent='◷ Home day · optional preview';dayButton.onclick=()=>{const on=!s.lifeDay?.enabled;if(!on&&s.lifeDay?.outing){s.lifeDay.outing.returning=true;dayButton.textContent='Returning home first';return;}AcreLifeDay.toggle(s,on);if(on&&!run().pending)setCamp(false);save();dayButton.textContent=on?'◷ Home day ON · 12 minutes':'◷ Home day · optional preview';};$('settings').append(dayButton);
   const quiet=document.createElement('button');quiet.textContent='◌ Quiet view';quiet.onclick=()=>{document.querySelector('#gameScene').classList.toggle('quietView');closePanels();};$('settings').append(quiet);
 }
 function draw() {
@@ -70,7 +71,7 @@ function draw() {
     Math.round(s.hp) +
     "";
   if ($("activity")) {
-    const activity = (mode === "camp" || s.phase === "packing") ? AcreCamp.presentation(s) : {label:run().state === "reward"?"Collect loot":s.phase === "battle"?"Encounter":s.phase === "walk"?"Travel":s.encounterName||"Explore",reason:"The expedition continues automatically",progress:0};
+    const activity = globalThis.AcreLifeDay?.presentation(s) || (mode === "camp" || s.phase === "packing") ? AcreCamp.presentation(s) : {label:run().state === "reward"?"Collect loot":s.phase === "battle"?"Encounter":s.phase === "walk"?"Travel":s.encounterName||"Explore",reason:"The expedition continues automatically",progress:0};
     const label = s.paused?"Paused":run().state === "complete"?"Route complete":activity.label;
     $("activity").textContent=label;
     $("activity").title=label+" · "+activity.reason+" · opens current activity and statistics";

@@ -311,6 +311,7 @@ function atlas() {
   $("decision").hidden = !spot().complete || !!s.echoChoice;
 }
 function enter(j) {
+  if(journey&&journey.id!==j.id&&s.lifeDay){s.lifeDay.enabled=false;s.lifeDay.outing=null;}
   if (journey) save();
   journey = j;
   s.routeId = j.id;
@@ -517,6 +518,7 @@ function selectCampSite() {
   s.campSite = { key, kind: selected.kind, water: selected.water, biome };
 }
 function setCamp(automatic = false) {
+  if(s.lifeDay?.outing){s.lifeDay.outing.returning=true;log('Returning to the same home.');return false;}
   const r = run();
   if (r.pending) {
     r.campRequested = true;
@@ -537,6 +539,8 @@ function setCamp(automatic = false) {
   return true;
 }
 function continueJourney() {
+  if(s.lifeDay?.outing){s.lifeDay.outing.returning=true;log('Returning home · Continue starts the expedition once home.');return;}
+  if(s.lifeDay)s.lifeDay.enabled=false;
   const r = run();
   if (r.state === "complete") {
     mode = "camp";

@@ -1,5 +1,7 @@
 # Oaken Path
 
+P0.8: continuous traveler zoom, rigid house/gear, purposeful fishing and optional 12-minute home day with a short local hike/return. See [P0.8 release evidence and limitations](docs/ART-P08-RELEASE-2026-10-11.md). Native source remains `outputs/`; ⚙ → ☷ → Home day enables the preview. Native alpha remains deferred.
+
 **Approved product vision:** a **tiny floating living diorama** inhabited by an autonomous but influenceable traveler; long-form expeditions/loot, gradually emerging personality and homestead, and lifelong cross-world history. It should feel like a small living Tamagotchi world-object on the desktop, not just a sideways road rendered in 3D.
 
 **Current software reality:** the living-diorama P0 implementation uses a bounded sculpted floating landform, grounded pixel traveler and three views of one Three.js scene. Owner art acceptance is still pending; no production lifelong-life simulator exists yet. The player tends equipment/progression while the traveler auto-explores/battles/camps. This is not yet a finished Steam game.

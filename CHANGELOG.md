@@ -1,5 +1,8 @@
 # Implementation changelog
 
+## 2026-10-11 — P0.8 one day / zoom
+Rigid tangent anchoring, measured smooth zoom, real fishing contact phases, optional saved tool-gated home day, sustained sleep, source-distance local hike and same-home return. Existing models/licenses indexed for reuse. Eleven suites plus hardware browser/full-day evidence; native deployment proof in docs/ART-P08-RELEASE-2026-10-11.md. No alpha/system changes.
+
 ## Cohesion 0.1 — 2026-10-10
 
 Live inventory/detail panels retain the animated world; current activity exposes intent and timed progress. Camp preparation precedes sustained work; ambient rest lasts longer. Departure rises/turns before returning to the pack, and re-entering camp clears stale packing presentation. Save format/version and content remain unchanged. Focused state/reload tests, responsive UI checks and a three-minute final-build live inventory observation passed; see the release report for scope and artistic limits.

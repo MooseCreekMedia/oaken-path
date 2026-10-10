@@ -49,3 +49,6 @@ Functional original Blender GLB shelter and equipped sword, shared sphere/drape/
 
 ## P0.7 bounded pass
 See ../docs/ART-P07-RELEASE-2026-10-11.md. Quiet default controls and orbit retain the single native simulation; optional Qt alpha prototype is not enabled as a replacement.
+
+## P0.8 — latest bounded delivery
+See docs/ART-P08-RELEASE-2026-10-11.md for current tested zoom/rigid-asset/day/local-hike status, native proof, performance and recovery. Optional preview via Settings → Home day; not full P1 life or permanent inter-world homesteads. Single owner/saves/88 items/Journey DNA remain authoritative. Stop for owner visual review.

@@ -105,3 +105,6 @@ Traveler candidate count/rerolls; precise character art rigs and disabled protag
 
 ## 18. Definition of success
 Run Oaken Path for 30 minutes while working; understand what the character wants; enjoy their cooking/fishing/fighting and contextual surprises; inspect a sword without halting them; meaningfully choose a policy; return to a persistent, personally meaningful camp and Atlas; safely close/restart/recover. A traveler who encounters a problem finds a reasoned path through it. No feature should make the little life feel more random, fragile or demanding.
+
+## Studio notes — October 10, 2026 (ongoing interrogation)
+See [Play-Doh Experiments and Traveler Agency](DESIGN-STUDIO-PLAYDOH-EXPERIMENTS-2026-10-10.md) for the recent decisions on a tiny desktop scale, magical-window traveling diorama (option B), two cooperating simulation/director layers, traveler autonomy, nonviolent progression, rarity/economic taxonomy, player encounters, and four reference-game recombination thought experiments. This companion document is exploratory; its questions and examples are **not automatically decisions or approved implementation work**.

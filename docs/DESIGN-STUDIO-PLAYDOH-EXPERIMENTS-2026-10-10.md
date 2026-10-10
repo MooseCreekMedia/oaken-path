@@ -93,3 +93,23 @@ Small lightweight always-running desktop game built on Steam Deck. Existing fixe
 ## Evidence status
 Existing repository materials report 86 archetypes, 6 slots, 5 rarities, 12 effect families, item affixes, seeded journeys, catalog validation, cooking/fishing/camp, and protected local save/export. These do NOT validate live online trades, globally issued objects, movie ingestion, rich accessible traversal, a true shared simulation for multiple windows, or fully rotatable 3D.
 No gameplay changes requested or authorized by this design note.
+
+
+## Direction correction — Keep the autobattler's hook (October 10)
+User feedback: Play-Doh concepts felt **lackluster** because they softened the high-energy Lootborne-like core into pleasant wandering and passive life events. This section supersedes any interpretation that pastoral atmosphere, peaceful playstyles, or grand world systems should displace the battle/loot/rebuild loop. This is DESIGN SYNTHESIS, not newly shipped code.
+
+**Foreground core loop:** automatic adventurous traversal → frequent readable encounters/auto-battles and small finds → earned loot/progression → deliberate rest/camp/recovery → player checks upgrades, changes equipped gear and priorities → stronger/different performance → new regions, harder encounters and genuinely rare drops. The floating miniature is the visual language for this loop, not a separate idle walking game.
+
+**Division of agency:**
+- Traveler autonomous: movement, encounters, tactical attacks, retreat, consumable choices within budgets, rest, camp life, opportunistic pickups, contextual small decisions, sensible use of currently equipped gear.
+- Player active *when desired*: evaluate loot, equip/replace gear, choose perks/build, set fighting/safety/social policies, assign goals, lock/protect favorites, inspect journal and open expanded inventory. Do not automatically consume/sell/trade ultra-rare, sentimental or unique items.
+- Traveler personality may propose a favorite item/build change, give comments, or make small low-risk gear choices under explicit player preferences; high-impact gear choices belong to the player by default.
+- Optional nonviolent paths are genuine but do not dilute the standard fast autobattle mode, which is central to the target experience.
+
+**Reward philosophy:** frequent readable battles and tiny microdiscoveries, periodic meaningful build decisions and occasional impressive set-pieces/elite encounters, extremely uncommon artifacts with distinctive mechanical effects. Extraordinary finds have origin/roll/history, visible equip/cosmetic changes, and interesting tradeoffs. A chicken helmet may be both funny and strong, but quirky isn't synonymous with arbitrary absurdity. Very rare items must not be flooded into circulation. The current live 86-item catalog already supports rarity/affixes; enrich it incrementally and test balance rather than invent a replacement.
+
+**Reference validation:** The public Lootborne Steam description says it automatically fights/loots while stamina holds, then rests, with the owner returning when ready to level/equip; it lists 424 items, six rarities, elemental synergies, forge, async PvP and marketplace. [Steam Lootborne](https://store.steampowered.com/app/4335620/Lootborne). Those are reference features, not Oaken Path implementation or permission to copy its assets. Ready Player One's OASIS artifacts are inspiration for unusually consequential scarce magical items; design original artifacts with meaningful effects and limits.
+
+**Five-minute observation test (conceptual, not fixed timing):** traveler approaches ruined road → autonomously battles creatures with fully readable item/weapon animation → earns one ordinary drop and progress toward a goal → finds one interesting modifier item or contextual complication → retreats to camp and visibly prepares/rests → player can inspect a highlighted gear comparison or dismiss it while expedition proceeds. Exceptional artifact should be rare and NEVER hardcoded to drop every five minutes.
+
+**Unresolved design interrogation:** What's missing in the *actual current prototype*: visceral battle feedback, spectacular gear outcomes, rarity anticipation, variety/direction, or something else? Ask the owner one question rather than adding systems indiscriminately.

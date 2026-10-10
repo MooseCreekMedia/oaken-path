@@ -29,7 +29,7 @@ Final-source browser checks passed in an isolated host Chromium profile on the D
 - Workshop lists 88 definitions, rejects incompatible attachment previews, validates the Tidekeeper journey, and leaves localStorage byte-for-byte unchanged.
 - No JavaScript page errors in the final browser check.
 
-Elapsed stability result and final native deployment verification are recorded below after their gates finish. Earlier interrupted development captures are not release evidence.
+Elapsed stability and native deployment results are recorded below. Earlier interrupted development captures are not release evidence.
 
 ## Evidence and measurement method
 
@@ -61,4 +61,15 @@ The native save was backed up again immediately before deployment as `work/prese
 
 Application/source diff checks passed excluding unmodified upstream vendor JS, which contains one upstream space-before-tab warning. Three.js original bytes, MIT license and SHA256/version record were retained.
 
-Scoped native refresh, final save comparison and Git remote verification remain pending at this implementation checkpoint. The existing deployment has not yet been marked verified.
+Implementation commit `49e3334` was pushed to the existing private feature branch, then canonical main was fast-forwarded safely. The established scoped helper refreshed only Acre. Native geometry returned to x350/y470, 460×240; the live screenshot confirms the miniature renderer. The save comparison retained all 150 bag items, 30 overflow items, equipment, progression and imported journeys (level 23, save v2). The completed Oz run remains completed; no expedition was reset.
+
+All 185 preservation manifest entries verified without mismatch. The newest logical save is privately retained at `work/miniature-evidence/native-after.json` (0600). Display configuration hashes and service definitions are unchanged. Sunshine, monkey, monkey-surfaces, autoconnect and wall-web services are active with zero restarts. One Acre, battler, clock and always-above monkey remain present; unrelated window geometry was unchanged. The physical Moonlight receiver was not independently observed.
+
+Final private evidence in `work/miniature-evidence/`:
+- `journey.webm`: normal-speed 121.2-second automatic travel/combat/reward/camp/departure run, 460×240.
+- `terrain-boundary.webm`: 22-second controlled chapter-boundary fixture, 460×240.
+- `miniature-before-live.png` and `miniature-after-live.png`: actual native-window before/after.
+- `miniature-sleep-final.png`: controlled sleeping-berth fixture.
+- `miniature-stability-soak-results.json`, `native-save-check.json`, `environment-check.json`: measured checks.
+
+Final documentation is committed separately from the deployed implementation. GitHub commit/private status and clean working trees are checked after pushing; the final return supplies the resulting SHA. Recovery remains the pre-pass tag and private baseline above.

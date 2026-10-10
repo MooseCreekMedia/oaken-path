@@ -37,3 +37,8 @@ Attack anticipation/contact/recovery silhouettes and restrained impact arcs were
 The primary view is now locally bundled Three.js r180/WebGL2 with a slightly elevated orthographic camera, continuous deterministic terrain and grounded pixel-sprite actors. Travel and camp use one world; existing gameplay remains authoritative. Additive `runs[id].presentation` fields preserve physical travel without modifying encounter or reward timers. Existing item IDs/appearances, save version 2, source compiler, journeys and native desktop integration remain in place.
 
 The separate `/workshop.html` previews all existing item definitions, supported attachments, actor poses and journey files without game-save access. See `docs/MINIATURE-WORLD-RELEASE-2026-10-10.md` for actual checks, evidence and limitations. This section supersedes earlier descriptions of the flat Canvas/island presentation; those remain historical implementation notes.
+
+
+## Latest implementation — living diorama P0, 2026-10-10
+
+The primary renderer now presents one bounded sculpted floating landmass with exposed terrain sides/underside, local winding path, grounded traveler and campsite. A pure region projection consumes existing saved journey distance; it does not make the narrative world finite or introduce another simulation. The persistent ◉ icon cycles watch/inspect/glance on identical entities. Existing save v2, item IDs, compiler/workshop, camp transactions and projector services are preserved. See docs/LIVING-DIORAMA-RELEASE-2026-10-10.md for actual gates/evidence and limitations. Owner visual acceptance is pending; no P1 life planner or construction system was added.

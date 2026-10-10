@@ -14,6 +14,19 @@
  }
  function advance(r,dt){const p=progress(r),step=Math.min(1-p.legProgress,dt/7);p.legProgress+=step;p.distance+=step*LEG;return p;}
  function campPoint(anchor,point,seed){const base=path(anchor,seed),x=base.x+(point[0]-92)*.018,z=base.z+(point[1]-156)*.04;return{x,y:ground(x,z,seed),z};}
- root.AcreWorldLayout={LEG,CHUNK,hash,ground,path,progress,advance,campPoint};
+ // A bounded VIEW of a local region, not a finite narrative universe. Saved route
+ // distance stays authoritative; this continuous projection only places its actors.
+ const diorama={
+  radius(a,seed){return 1+.065*Math.sin(a*3+hash(seed)*6)+.045*Math.cos(a*5+hash(seed+'rim')*6);},
+  rim(a,seed,scale=1){const q=this.radius(a,seed)*scale;return{x:Math.cos(a)*7*q,z:Math.sin(a)*4.3*q};},
+  height(x,z,seed){const p=hash(seed)*6;const h=.32+.25*(1-Math.min(1,(x/7)**2+(z/4.3)**2))+.16*Math.sin(x*.65+p)*Math.cos(z*.7)+.95*Math.exp(-((x+3.2)**2/7+(z+2.4)**2/2));const pond=Math.hypot((x-1.8)/1.25,(z+2.8)/.72),blend=Math.max(0,Math.min(1,(1.15-pond)/.35));return h*(1-blend)+.26*blend;},
+  point(x,z,seed){return{x,y:this.height(x,z,seed),z};},
+  route(distance,seed){const a=distance/4.6+hash(seed)*Math.PI*2;return this.point(4.5*Math.sin(a),1.8*Math.cos(a)+.3,seed);},
+  camp(point,seed){return this.point((point[0]-234)*.019,(point[1]-156)*.045,seed);},
+  placedPack(seed){return this.camp([126,166],seed);},
+  contains(x,z,seed){const a=Math.atan2(z/4.3,x/7);return Math.hypot(x/7,z/4.3)<=this.radius(a,seed);},
+  views:{glance:11.4,watch:10.4,inspect:6.4}
+ };
+ root.AcreWorldLayout={LEG,CHUNK,hash,ground,path,progress,advance,campPoint,diorama};
  if(typeof module!=='undefined')module.exports=root.AcreWorldLayout;
 })(globalThis);

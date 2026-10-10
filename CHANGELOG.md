@@ -32,3 +32,11 @@ Synchronized canonical Design Bible v0.2 via fast-forward, reconciled it with in
 - Preserved live menus, existing stories/compiler, equipment progression, desktop companion and save version 2. Habitat/camera controls use the same world view.
 - Added a separate read-only equipment/animation/journey workshop and a world-contract regression suite.
 - Release evidence, measured hardware-browser performance and preservation details are in the miniature release report.
+
+
+## 2026-10-10 — Living floating diorama P0
+
+- Reframed the existing primary Three.js game as one original sculpted floating landmass with visible strata/underside, grounded vegetation, pond basin and campsite.
+- Added pure continuous region projection, surface-grounded actor/encounter/camp anchors, movement/encounter facing and observed damage text; no simulation or inventory rewrite.
+- Exposed three smoothly changing framings on a persistent zoom icon, including 360-wide layout.
+- Added projection/grounding tests and native-size release evidence; see docs/LIVING-DIORAMA-RELEASE-2026-10-10.md for measured gates, preservation and remaining art limitations. Owner visual acceptance remains pending.

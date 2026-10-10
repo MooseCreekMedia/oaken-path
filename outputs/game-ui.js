@@ -2,7 +2,12 @@ let campPreview = null;
 const worldView = globalThis.AcreWorldView?.create(c);
 if(!worldView&&globalThis.AcreWorldView){const replacement=document.createElement('canvas');replacement.id='view';replacement.width=460;replacement.height=180;replacement.setAttribute('aria-label','Preserved Canvas view · WebGL2 unavailable');c.replaceWith(replacement);c=replacement;}
 const render = worldView ? v=>worldView.render(v) : AcreRenderer.create(c);
-if(worldView) window.acreWorld=worldView;
+if(worldView){
+  window.acreWorld=worldView;
+  document.querySelector('#gameScene>nav').append($('camera'));
+  $('camera').title='View: watch · click for inspect, glance, watch';
+  $('camera').setAttribute('aria-label','Change diorama zoom');
+}
 function draw() {
   render({
     s: typeof campPreview !== "undefined" && campPreview && performance.now()<campPreview.until ? {...s,campAction:campPreview.action,campTask:null} : s,
@@ -498,7 +503,7 @@ $("cook").onclick = () => {
   }
 };
 $("camera").onclick = () => {
-  if(worldView){worldView.toggleClose();return;}
+  if(worldView){closePanels();const view=worldView.toggleClose();$('camera').title='View: '+view+' · click to change zoom';$('camera').setAttribute('aria-label','Diorama view: '+view+' · change zoom');return;}
   camera = camera === "shoulder" ? "first" : "shoulder";
   $("camera").title = "View: " + camera + " · click to switch";
   save();

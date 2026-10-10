@@ -2,7 +2,7 @@
 
 **Approved product vision:** a **tiny floating living diorama** inhabited by an autonomous but influenceable traveler; long-form expeditions/loot, gradually emerging personality and homestead, and lifelong cross-world history. It should feel like a small living Tamagotchi world-object on the desktop, not just a sideways road rendered in 3D.
 
-**Current software reality:** an existing technically functioning Three.js/pixel-sprite expedition, not yet visually accepted as that world-object; no production lifelong-life simulator yet. The player tends equipment/progression while the traveler auto-explores/battles/camps. This is not yet a finished Steam game.
+**Current software reality:** the living-diorama P0 implementation uses a bounded sculpted floating landform, grounded pixel traveler and three views of one Three.js scene. Owner art acceptance is still pending; no production lifelong-life simulator exists yet. The player tends equipment/progression while the traveler auto-explores/battles/camps. This is not yet a finished Steam game.
 
 ## Run and test
 
@@ -30,9 +30,9 @@ Read [recovery](docs/RECOVERY.md) and [implementation workflow](docs/WORKFLOW.md
 
 The private GitHub repository backs up source, not Chrome saves or the projector installation. Never expose it publicly without Jeff's authorization. Do not run broad cleanup, reset or force-push commands over another session's work.
 
-## Immediate next pass — accepted miniature visual identity
+## Current visual pass — owner review before further life systems
 
-**First:** [One bounded living-diorama implementation](docs/NEXT-CODEX-ASSIGNMENT-LIVING-DIORAMA.md). Preserve existing Three.js/WebGL, gameplay state, saves, and services; restructure the visual composition into a **bounded floating sculpted landform with a grounded readable resident**; deliver native-size BEFORE/AFTER and continuous real-game video. The P0 acceptance gate is visual, not just test suites. **Then:** [P1–P6 roadmap](docs/PRODUCT-MANIFEST-AND-ROADMAP.md) develops an autonomous day, meaningful item builds, world revisits, organic A-frame/greenhouse homestead and aging history, before private alpha and Steam. Earlier [contract proposal](docs/NEXT-PASS-CONTRACTS.md) and [workspace notes](docs/WORKSPACE-PREPARATION-2026-10-10.md) are historical, not current controlling priorities.
+See [living-diorama release evidence](docs/LIVING-DIORAMA-RELEASE-2026-10-10.md) and the [controlling assignment](docs/NEXT-CODEX-ASSIGNMENT-LIVING-DIORAMA.md). P0 changes the existing primary game into a floating sculpted landform with a grounded resident; the ◉ icon cycles watch, inspect and glance. Native-size before/after, continuous actual gameplay and preservation checks accompany the release. Owner visual acceptance comes before [P1–P6](docs/PRODUCT-MANIFEST-AND-ROADMAP.md). Earlier roadside release/contract documents remain historical evidence, not proof that the owner accepted their art.
 
 
 ## Journey DNA demo (October 10)
@@ -45,4 +45,4 @@ The six-stage Oz **1900 book** study is available in Expeditions without resetti
 
 Open `/workshop.html` on your development server for the isolated item/animation/journey preview. It reads the shipped catalog and explicitly chosen files; it does not read or write game saves. Source compilation remains the existing local developer CLI. Three.js and its MIT license/version hashes are under `outputs/vendor/`; no runtime CDN is needed.
 
-See [miniature release checks](docs/MINIATURE-WORLD-RELEASE-2026-10-10.md) for measured results, evidence, limitations and recovery. Live deployment remains port 6090; test port 6092 has a separate origin and never owns the native Profile 1 save.
+The earlier road rendering is documented in [miniature release checks](docs/MINIATURE-WORLD-RELEASE-2026-10-10.md) for measured results, evidence, limitations and recovery. Live deployment remains port 6090; test port 6092 has a separate origin and never owns the native Profile 1 save.

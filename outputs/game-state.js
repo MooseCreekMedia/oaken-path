@@ -255,7 +255,8 @@ function resolveEncounter(kind) {
     r.autoCamp = autoCamp;
     campTime = 0;
     selectCampSite();
-    s.campActionStamp = -1;
+    s.phase = "walk";
+  s.campActionStamp = -1;
   s.campTask = null;
   }
   save();
@@ -530,6 +531,7 @@ function setCamp(automatic = false) {
   r.autoCamp = autoCamp;
   campTime = 0;
   selectCampSite();
+  s.phase = "walk";
   s.campActionStamp = -1;
   s.campTask = null;
   save();
@@ -541,7 +543,7 @@ function continueJourney() {
     mode = "camp";
     atlas();
     $("atlasNote").textContent = "Expedition complete. Choose another destination or repeat this path with your current gear.";
-    $("dreams").showModal();
+    openLivePanel("dreams");
     return;
   }
   if(mode==="journey"){s.paused=false;r.campRequested=false;save();return;}
@@ -554,7 +556,7 @@ function continueJourney() {
     r.state = "packing";
     s.timer = 0;
     const from=s.campTask;
-    s.campTask={phase:from?'move':'work',action:'unpack',elapsed:0,x:from?.x??92,y:from?.y??156,path:from?[[from.x,156],[92,156]]:[]};
+    s.campTask={phase:from?'finish':'work',action:from?.action||'unpack',elapsed:0,x:from?.x??92,y:from?.y??156,path:from?[[from.x,156],[92,156]]:[]};
   }
   autoCamp = false;
   r.autoCamp = false;

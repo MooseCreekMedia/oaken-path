@@ -30,6 +30,19 @@
   if(action==='weave'&&!k.quilt&&k.tools.includes('bedroll')&&k.skills.cooking>=20&&s.wood>=3&&s.materials.scrap>=2){s.wood-=3;s.materials.scrap-=2;k.quilt=true;return 'Field quilt · better energy recovery';}
   return null;
  }
+ const activities={rest:['Rest','Recover energy'],sleep:['Sleep','Recover energy in bedding'],cook:['Cook','Prepare a meal for the road'],fish:['Fish','Store fish and practice fishing'],roast:['Roast','Use a ration for warmth and recovery'],tend:['Harvest','Gather ripe food and practice gardening'],maintain:['Prepare gear','Spend scrap for three prepared encounters'],weave:['Stitch quilt','Improve bedding with wood and scrap'],fire:['Tend fire','Rest beside the fire'],pet:['Companion time','Rest with the companion'],unpack:['Unpack','Prepare the resting place']};
+ function duration(action){return ['rest','sleep','fire','pet'].includes(action)?24:12;}
+ function presentation(s){const task=s.campTask,action=task?.action||s.campAction||'rest',entry=activities[action]||activities.rest;
+  if(s.phase==='packing')return {label:task?.phase==='finish'?'Getting up':task?.phase==='move'?'Return to pack':'Pack camp',reason:'Put away camp and continue the road',progress:task?.phase==='work'?Math.min(1,(s.timer||0)/4):0};
+  const elapsed=task?.elapsed||0,phase=task?.phase;
+  return {label:phase==='arrive'?'Unpack':phase==='move'?'To '+entry[0].toLowerCase():phase==='finish'?'Finish '+entry[0].toLowerCase():phase==='work'&&elapsed<1.3?'Prepare '+entry[0].toLowerCase():entry[0],reason:entry[1],progress:phase==='work'?Math.min(1,elapsed/duration(action)):0};
+ }
+ function animationTime(task,time){if(!task)return time;const elapsed=task.elapsed;
+  if(task.phase!=='work')return elapsed;
+  if(elapsed<1.3)return task.action==='sleep'&&elapsed>=.65?elapsed-.65:elapsed;
+  // A brief held key pose inside each sustained loop; no effect on reward timing.
+  const t=elapsed-1.3,cycle=t%6;return t-Math.floor(t/6)*.4-Math.max(0,Math.min(.4,cycle-3));
+ }
  function startMove(s,task,seconds){task.action=choose(s,seconds);const to=point(task.action);task.phase='move';task.elapsed=0;task.path=[[task.x,156],[to[0],156],to];}
  function step(s,dt,seconds){init(s);let task=s.campTask;
   if(!task){task=s.campTask={phase:'arrive',action:'unpack',elapsed:0,x:92,y:156,path:[]};}
@@ -38,14 +51,15 @@
   else if(task.phase==='move'){
    const target=task.path[0];s.campAction=target&&target[0]<task.x?'walkLeft':'walk';if(!target){task.phase='work';task.elapsed=0;}else{const dx=target[0]-task.x,dy=target[1]-task.y,d=Math.hypot(dx,dy),step=34*dt;if(d<=step){task.x=target[0];task.y=target[1];task.path.shift();}else{task.x+=dx/d*step;task.y+=dy/d*step;}}
   }else if(task.phase==='work'){
-   s.campAction=task.elapsed<.65&&['rest','fire','roast','pet','sleep'].includes(task.action)?'sit':task.elapsed<1.3&&task.action==='sleep'?'unpack':task.action;
+   const seated=['rest','fire','roast','pet','sleep'].includes(task.action);
+   s.campAction=task.elapsed<1.3?(seated?(task.elapsed<.65?'sit':task.action==='sleep'?'unpack':task.action):'unpack'):task.action;
    const relaxing=['sleep','rest','pet','fire'].includes(task.action);
    s.energy=Math.max(0,Math.min(100,s.energy+dt*(relaxing?(task.action==='sleep'?2.8:2.2)*(s.campKit.quilt?1.15:1):-.12)));
-   if(task.elapsed>=12){const result=act(s,task.action);if(result)s.campFeedback={text:result,until:s.t+4};task.phase='finish';task.elapsed=0;}
+   if(task.elapsed>=duration(task.action)){const result=act(s,task.action);if(result)s.campFeedback={text:result,until:s.t+4};task.phase='finish';task.elapsed=0;}
   }else{ s.campAction=['rest','sleep','fire','pet','roast'].includes(task.action)?'rise':'turn';if(task.elapsed>=.8)startMove(s,task,seconds); }
   return task.phase==='finish';
  }
  function consume(s){const k=init(s);if(k.meals>0&&s.hp<85){k.meals--;s.hp=Math.min(100,s.hp+15+Math.floor(k.skills.cooking/50));}}
  function trade(s,id,salvage){const item=s.bag.find(i=>i.id===id);if(!item||root.AcreInventory.protectedItem(s,item))return false;s.bag=s.bag.filter(i=>i!==item);if(salvage)s.materials.scrap+=1+item.r*2;else s.coins=(s.coins||0)+2+item.r*4+item.star;return true;}
- root.AcreCamp={init,discover,choose,act,step,consume,trade,point};
+ root.AcreCamp={init,discover,choose,act,step,consume,trade,point,duration,presentation,animationTime};
 })(typeof globalThis!=='undefined'?globalThis:this);

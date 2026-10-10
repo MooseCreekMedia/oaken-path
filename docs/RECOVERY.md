@@ -1,0 +1,30 @@
+# Save, source and deployment recovery
+
+GitHub preserves curated source. It does **not** preserve runtime progress, machine configuration, installed dependencies or the projector installation. Never copy credentials or browser data into the repository.
+
+## Existing Deck installation
+
+Canonical project: `/home/deck/Documents/Codex/2026-10-09/so-we-ve-got-this-hy300`. Deployed source is `outputs/`; machine state, dependencies and private backups remain under ignored `work/`. The running path is Deck virtual monitor → Sunshine → Moonlight. No repository command should reset or reconfigure those services.
+
+The native app uses Chrome **Profile 1**, origin `http://127.0.0.1:6090`, localStorage key `oaken-path-v1` (current save version 2). The application also maintains its recovery key `oaken-path-v1-pre-polish`. On this Deck, native storage files are under `~/.var/app/com.google.Chrome/config/google-chrome/Profile 1/Local Storage/leveldb`. The in-app preview has a separate profile; do not mistake its progress for the native save.
+
+Prefer the game's Export/Restore controls for a logical backup. Verify the exported save before replacing anything. Never reset the live save for a test. Tests use memory-only fixtures or a different origin/profile. Existing pre-pass private backups remain in `work/`.
+
+The Git-preservation pass additionally created `work/preservation-<timestamp>/`: hashed deployed outputs, Profile 1 Local Storage, available Sunshine settings, service fragments and KWin settings, protected by a mode-0700 parent. The local-only `outputs/GIT-PRESERVATION-STATUS.json` identifies the exact directory and limitations. Services were copied/read, never restarted. A live LevelDB file copy is best effort, not an atomic export, and this local backup is not off-device disaster recovery. Keep the original `work/` dependency/runtime files; Git does not recreate them.
+
+Do not restore raw browser database files into a running Chrome profile. Prefer a validated JSON restore through the game; any low-level database recovery requires a separate deliberate procedure with Chrome stopped safely and the current profile backed up first. Do not broadly restore service/configuration files when only game source needs rollback.
+
+## Source checkpoints
+
+- `visual-pass-baseline`: reconstructed immediately preceding runtime, using the verified six-file pre-cohesion backup and unchanged remaining runtime/assets. It was committed now; this is not historical Git evidence.
+- `cohesion-0.1`: tested completed cohesion runtime plus documentation/tests.
+
+Inspect a checkpoint without touching deployed files:
+
+```sh
+git worktree add --detach work/inspect-previous visual-pass-baseline
+```
+
+To restore the previous game implementation, first back up current source and save. Compare that worktree, then replace **only** these six deployed files from its `outputs/`: `camp-system.js`, `game-state.js`, `simulation.js`, `game-ui.js`, `oaken-path.html`, `visual-camp.js`. Do not copy private runtime state or change services. Use the existing scoped `outputs/reload-acre-window.py` helper to refresh only Acre after reviewing the replacement; do not restart all of Chrome or Moonlight. Verify Profile 1 progress, settled 460×240 geometry and the projector receiver. Commit the rollback as a new change after its applicable tests, rather than rewriting history.
+
+For a byte-for-byte deployment checkpoint, inspect the private `preservation-*` archive's manifest and `deployed-outputs/` instead. Baseline source tests may differ from the new cohesion-transition tests; choose assertions appropriate to the version being restored. No rollback was executed during the preservation pass.

@@ -55,6 +55,15 @@ function draw() {
     " · HP " +
     Math.round(s.hp) +
     "";
+  if ($("activity")) {
+    const activity = (mode === "camp" || s.phase === "packing") ? AcreCamp.presentation(s) : {label:run().state === "reward"?"Collect loot":s.phase === "battle"?"Encounter":s.phase === "walk"?"Travel":s.encounterName||"Explore",reason:"The expedition continues automatically",progress:0};
+    const label = s.paused?"Paused":run().state === "complete"?"Route complete":activity.label;
+    $("activity").textContent=label;
+    $("activity").title=label+" · "+activity.reason+" · opens current activity and statistics";
+    $("activity").setAttribute("aria-label",$("activity").title);
+    $("activity").style.setProperty("--progress",Math.round(activity.progress*100)+"%");
+    if($("currentActivity"))$("currentActivity").textContent=label+" · "+activity.reason+". Menus stay live; only Pause stops the traveler.";
+  }
   const completed = run().state === "complete";
   $("journey").title = completed ? "Next expedition" : mode === "camp" ? "Pack camp and depart" : "Continue automatically";
   $("journey").setAttribute("aria-label", $("journey").title);
@@ -282,7 +291,7 @@ $("merge").onclick = () => {
   d.onclose = () => d.remove();
   d.append(title, list, preview, confirm, cancel);
   document.body.append(d);
-  d.showModal();
+  openLivePanel(d);
 };
 $("build").onclick = () => {
   if (s.wood >= 8 && s.rooms < 6) {
@@ -300,12 +309,14 @@ $("time").onclick = () => {
   $("time").title = "1 real minute = " + s.clockSpeed + " game minutes";
   save();
 };
+function openLivePanel(id) { closePanels(); document.body.classList.add("panel-open"); const panel=typeof id==="string"?$(id):id; panel.show(); panel.addEventListener?.("close",()=>{if(!document.querySelector("dialog[open]"))document.body.classList.remove("panel-open");},{once:true}); }
 function closePanels() {
   if (document.fullscreenElement) document.exitFullscreen();
   for (const d of document.querySelectorAll("dialog[open]")) d.close();
   document.body.classList.remove("gear-open");
   document.querySelector("aside details").open = false;
   $("gear").setAttribute("aria-expanded", "false");
+  document.body.classList.remove("panel-open");
 }
 $("menu").onclick = () => {
   closePanels();
@@ -331,7 +342,7 @@ $("menu").onclick = () => {
     " sampled frames · 30 fps cap · JS heap " +
     (window.acreMetrics().heapMB ?? "unavailable") +
     " MB";
-  $("settings").showModal();
+  openLivePanel("settings");
 };
 $("closeMenu").onclick = () => $("settings").close();
 $("salvage").onchange = (e) => {
@@ -350,7 +361,7 @@ $("claimOverflow").onclick = () => {
 $("perks").onclick = () => {
   closePanels();
   growthUI();
-  $("growth").showModal();
+  openLivePanel("growth");
 };
 $("closeGrowth").onclick = () => $("growth").close();
 $("respec").onclick = () => {
@@ -362,7 +373,7 @@ $("respec").onclick = () => {
 $("portals").onclick = () => {
   closePanels();
   atlas();
-  $("dreams").showModal();
+  openLivePanel("dreams");
 };
 $("restoreSave").onclick = () => $("restoreFile").click();
 $("restoreFile").onchange = async (e) => {
@@ -605,6 +616,7 @@ $("repeatExpedition").onclick = repeatExpedition;
   $("settings").append(panel);
 }
 
-$("travelerHUD").onclick=()=>{closePanels();const k=AcreCamp.init(s);$("statsBody").textContent=(s.travelerName||"Wayfarer")+" · Level "+s.progression.level+" · "+$("hudRank").textContent+". HP "+Math.round(s.hp)+"/100. Energy "+Math.round(s.energy)+"/100. Coins "+s.coins+". XP "+s.progression.xp+". Fishing "+k.skills.fishing+", cooking "+k.skills.cooking+", gardening "+k.skills.gardening+" XP. Field quilt: "+(k.quilt?"crafted":"learn after 20 cooking XP; bedroll, 3 wood, 2 scrap")+". Preparation: "+s.preparation.charges+" encounters. "+$("status").textContent;$("statsDetails").showModal();};
+$("activity").onclick=()=>$("travelerHUD").onclick();
+$("travelerHUD").onclick=()=>{closePanels();const k=AcreCamp.init(s);$("statsBody").textContent=(s.travelerName||"Wayfarer")+" · Level "+s.progression.level+" · "+$("hudRank").textContent+". HP "+Math.round(s.hp)+"/100. Energy "+Math.round(s.energy)+"/100. Coins "+s.coins+". XP "+s.progression.xp+". Fishing "+k.skills.fishing+", cooking "+k.skills.cooking+", gardening "+k.skills.gardening+" XP. Field quilt: "+(k.quilt?"crafted":"learn after 20 cooking XP; bedroll, 3 wood, 2 scrap")+". Preparation: "+s.preparation.charges+" encounters. "+$("status").textContent;openLivePanel("statsDetails");};
 $("closeStats").onclick=()=>$("statsDetails").close();
 $("reducedMotion").checked=!!s.reducedMotion;$("reducedMotion").onchange=e=>{s.reducedMotion=e.target.checked;save();};

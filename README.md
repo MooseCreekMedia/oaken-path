@@ -1,0 +1,29 @@
+# Oaken Path
+
+A layered pixel-art autonomous expedition prototype and optional desktop companion. The player tends equipment and progression; the traveler handles encounters and camp work. This is not yet a finished Steam game.
+
+## Run and test
+
+The browser game requires no npm dependencies or build step. From the repository root:
+
+```sh
+python3 -m http.server 6094 --bind 127.0.0.1 --directory outputs
+```
+
+Open `http://127.0.0.1:6094/oaken-path.html`. Use a separate browser profile for tests. Saves are origin-specific: this development URL does not use the deployed game's port-6090 save. A simple server does not implement desktop companion/recenter/native-game endpoints; those integrations belong to the existing Deck deployment, not ordinary development.
+
+With Node 20+ available, run `npm test`. Tests use disposable in-memory state and do not load Chrome saves. `node tests/autonomy.cjs` is an accelerated 1,800-simulated-second check, not an elapsed soak. The Deck's existing bundled Node can run these files directly when Node/npm are absent from host PATH.
+
+## Architecture and current state
+
+Plain JS/Canvas at 30 fps, fixed-step simulation at 10 Hz. State/simulation, inventory/progression, persistence, journey engine, authored actor poses and layered rendering are separate modules under `outputs/`. Original PNG/JSON body assets have editable code sources; [asset pipeline](outputs/ASSET-PIPELINE.md) documents the exporter and its optional Canvas dependency.
+
+Use [current state](outputs/CURRENT-STATE.md), [specification](outputs/V1-SPEC.md) and [Cohesion 0.1 results](outputs/COHESION-0.1-RELEASE-CHECKS.md) for behavior, verification and limitations. [Journey authoring](outputs/JOURNEY-AUTHORING.md) describes original content packs. [Changelog](CHANGELOG.md) records completed changes. The historical visual report applies to its own build.
+
+The Oaken Path Design Bible is the intended design reference, but no local file by that name was found. The Design Studio folder contains handoff/idea notes; no automatic Bible synchronization is claimed.
+
+## Preservation and collaboration
+
+Read [recovery](docs/RECOVERY.md) and [implementation workflow](docs/WORKFLOW.md) before deployment. Git tracks curated game/companion source, assets, tests and authoritative implementation notes. It deliberately excludes runtime saves, credentials, local machine configuration, caches, desktop captures and generated playback/test results. Existing local operational notes and media remain on disk.
+
+The private GitHub repository backs up source, not Chrome saves or the projector installation. Never expose it publicly without Jeff's authorization. Do not run broad cleanup, reset or force-push commands over another session's work.

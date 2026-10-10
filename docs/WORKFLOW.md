@@ -1,0 +1,11 @@
+# Implementation and preservation workflow
+
+1. Read current-state/spec/release notes. Inspect Git status, branch, HEAD and remote before editing; check active chats/worktrees. Respect existing changes and avoid overlapping file ownership. Use a feature branch/worktree when other implementation is active; never silently overwrite it.
+2. Confirm the remote is the existing **private** Oaken Path repository. Do not create duplicates or make it public. Keep host/sandbox differences in mind: the canonical Git repository and actual deployment are on the host, at the original project path. Compare file hashes before copying or staging.
+3. Preserve the working source/deployment and live save separately. Exclude credentials, machine configuration, personal data, browser state, captures and caches. `.gitignore` is a curated allowlist; new source/docs must be deliberately allowed and reviewed.
+4. Make a bounded change. Run applicable state and UI tests with disposable fixtures. Review real diffs and staged names; scan source for accidentally embedded secrets. Preserve saves, URLs, appearance/IDs and the working virtual-monitor/Sunshine/Moonlight setup.
+5. Update authoritative documentation rather than creating competing current-state/spec files. Record what was actually tested and what remains partial. Do not claim a local Design Bible is synchronized when it is unavailable.
+6. Commit intended tested changes with a descriptive message. Push the branch to the configured private remote without force; verify remote branch SHA equals local HEAD. Do not merge another active branch without establishing safety. If blocked, retain the local commit and report the exact blocker.
+7. Return repository/path, private remote URL, branch/SHA, push status, tests, save/deployment preservation, uncommitted changes/blockers and previous-version recovery steps. Each implementation pass ends in a tested, documented, committed, and—when access is available—pushed recoverable state.
+
+A clean Git tree concerns tracked project source; ignored local operational files remain deliberately outside Git. Before deleting anything as cleanup, establish its purpose and recovery path. Do not use force-push, `git reset --hard`, broad `git clean`, or mass service/browser restarts as routine completion steps.

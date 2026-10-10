@@ -39,6 +39,12 @@ function tick(dt) {
   if (r.state === "packing") {
     s.phase = "packing";
     const task=s.campTask;
+    if(task?.phase==='finish'){
+      s.timer=0;r.timer=0;task.elapsed+=dt;
+      s.campAction=['rest','sleep','fire','pet','roast'].includes(task.action)?'rise':'turn';
+      if(task.elapsed>=.8){task.phase='move';task.elapsed=0;}
+      return;
+    }
     if(task?.phase==='move'){
       s.timer=0;r.timer=0;task.elapsed+=dt;let budget=34*dt;
       while(task.path.length){const to=task.path[0],dx=to[0]-task.x,dy=to[1]-task.y,d=Math.hypot(dx,dy);s.campAction=dx<0?'walkLeft':'walk';if(d<=budget){task.x=to[0];task.y=to[1];task.path.shift();budget-=d;}else{task.x+=dx/d*budget;task.y+=dy/d*budget;break;}}

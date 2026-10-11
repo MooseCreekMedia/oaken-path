@@ -62,6 +62,12 @@ Local widget server: `outputs/wall-server.py`, port6090. Existing Lootborne cont
 
 To put a new Chrome page on the wall, reuse an existing matching window/tab when possible. Otherwise open ONLY Jeff’s requested URL in native Profile 1, identify that exact new window, then move/resize it onto the existing Virtual-HY300 using KDE/KWin facilities. Enumerate and target by verified internal window ID/caption, never by broad Chrome matching. Save original geometry for reversible changes. Keep it within (0..1280,0..720); ensure no overlap hides essential game controls unless requested. Do not grab focus from ongoing work unnecessarily. Browser media autoplay/DRM policies still apply; report what actually played.
 
+## Photo-guided widget placement, October 11
+
+The owner supplied a room photo showing the physical wall clock/column on the left and TV obscuring the lower-right projection. Updated only existing owned-window layout frames: wall time at (30,280), 300×150 below the physical clock; Lootborne preview at (830,20), 380×240 above the TV obstruction. Existing recenter/back behavior uses these same frames. Future Wayfarer’s Acre keeps its reserved (350,470), 460×240 frame; it was intentionally not launched because another chat owns bringing that game back. These are photo-based estimates, pending owner confirmation on the physical wall.
+
+Clock and Lootborne preview were absent, so only those two Profile 1 app windows were opened; the existing Lootborne launcher started its original runtime. Verification found exactly one of each, the requested frame coordinates, active Lootborne service, unchanged geometry for every preexisting window, Sunshine BUSY and identity-verified Moonlight Game foreground. No game code, saves, display geometry, unrelated windows, or pairing was changed. Original layout source and a private window audit are retained under ignored work/. Receiver brightness remains at the previously requested 171/255; no further brightness change was made.
+
 ## Simple layouts: proposed next convenience step, NOT installed
 
 Jeff wants an eventual small mouse-operated controller with only: **Reconnect**, **Watch**, **Work**, **Wall**. Do not claim those presets already exist. First restore streaming reliably using existing machinery. If Jeff subsequently asks to implement the controller, use one small local widget and existing window controls, no new server/renderer/monitor or parallel automation daemon.

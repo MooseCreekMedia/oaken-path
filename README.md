@@ -32,7 +32,13 @@ Read [recovery](docs/RECOVERY.md) and [implementation workflow](docs/WORKFLOW.md
 
 The private GitHub repository backs up source, not Chrome saves or the projector installation. Never expose it publicly without Jeff's authorization. Do not run broad cleanup, reset or force-push commands over another session's work.
 
-## CURRENT — P0.9 DEPLOYED, AWAITING OWNER'S ART REVIEW
+## NEXT — P0.9.1 ASSET-FIRST BLENDER ART REPLACEMENT
+
+**P0.9 visual review received:** The game is technically delivered at acc5780, but owner says the art still looks like a dated primitive demo. Next solution is **source/compare two existing legally licensed skinned humanoids** (Quaternius universal base+fantasy modular outfits+animation library and/or OpenGameArt CC0 modular Blender RPG characters), choose one visually superior rig, actually adapt and integrate into Three; design pixel-treated faceted/glowing 2.5D appearance and proper gloves/gauntlets, armor, leggings/greaves/boots, weapons/bow/quiver where legitimate game items exist. Three real LOD levels: simplified far globe/hero yet bold silhouette at 0.7–1.0 globe, readable mid activity, detailed close hands/gear/body. Prove one seated/working activity with chair/tool linked through scroll and one artistically improved house interior/outhouse OR lake/waterfall/shore. These are distinct next gates, not an excuse to invent items or thousands of animations immediately.
+
+**Single controlling Alder brief:** [P0.9.1 Blender Lookdev](docs/NEXT-CODEX-ASSIGNMENT-P091-ASSET-FIRST-BLENDER-LOOKDEV-2026-10-11.md), [GitHub issue #4](https://github.com/MooseCreekMedia/oaken-path/issues/4), [Asset-first strategy](docs/OAKEN-PATH-ASSET-FIRST-ART-STRATEGY-2026-10-11.md), [research-only asset intake registry](outputs/assets/curated/research-intake-2026-10-11.json). Preserve license provenance and distinction between CC0 raw republishable and game-embedded-only terms. Free glTF/FBX may be imported into Blender; native .blend source tiers may not be free. Existing P0.9 completed engineering Issue #3 is closed. Preserve single live Deck Chrome owner/saves/projector/related apps; desktop alpha still blocked; no swap cleanup without exact-path approval. Release one tested native 460×240 art-quality slice and STOP for visual review.
+
+## PREVIOUS — P0.9 DEPLOYED, VISUALLY NOT ACCEPTED
 
 **Owner verdict:** P0.8 is technically implemented (optional day, actual fishing, zoom/camera logic, local hike and return), but visual fidelity is still a very weak demo compared to reference photographs/concept art. P0.8.1 storybook-only fix was prepared but UNSENT; its GitHub issue #2 has been closed as superseded. Do not run both jobs.
 

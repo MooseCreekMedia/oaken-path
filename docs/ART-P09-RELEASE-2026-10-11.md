@@ -29,7 +29,11 @@ Local-only `work/p09-evidence/`: `p09-before-after.png` (actual 460×240 game cr
 
 Native save, deployment and environment checkpoint: ignored `work/p09-preservation` (0700), logical `native-before.json` (0600), raw Profile 1 storage, relevant preferences/sessions, deployed outputs, Sunshine/KWin/unit settings and SHA-256 manifest. Raw live LevelDB copy is best effort; logical validated JSON is primary progress recovery. No save schema migration or live test import. No resolution/service/streaming configuration changes.
 
-Deployment and native post-check results are appended after the scoped refresh. Alpha remains BLOCKED and untouched; no fake transparency or Qt host deployment. No swap/Tarkov changes: about 37 GB free was available.
+Candidate `e602594` was fast-forwarded safely onto canonical main after its tests. Scoped helper gracefully refreshed only the existing Acre Profile 1 app. Final exactly-one geometry: 460×240 at (350,470); unrelated window geometry unchanged. Actual native screenshot confirms new rig/woodland/A-frame rendering, not just disposable tests. Before-pass and post-refresh comparisons: level 23, 150 bag, 30 overflow, equipment, progression and route identity unchanged. No live backup import or storage reset. Logical pre-refresh/post-refresh snapshots remain private 0600 files.
+
+All 230 pre-pass backup manifest hashes validate. KWin output/rule configs, Sunshine streaming/apps configs and four relevant unit fragments compare byte-for-byte with baseline; services were not restarted. Sunshine active since 08:02:47 CST, NRestarts=1 (pre-existing count, unchanged during final checks). Display, wall web, autoconnect and monkey-surfaces active. Fresh trusted Android serial check succeeded; `projector-after.png` is a new receiver screencap showing the updated native game, clock and Lootborne. This proves delivery at capture time, not an unattended connection soak. Monkey service is active; this receiver frame does not happen to show the sprite, so visual pet behavior was not retested.
+
+Evidence video validated with ffprobe: VP9, 460×240, 65.000 seconds. Source commit plus this verification documentation are pushed to the existing PRIVATE remote; final SHA is reported in the completion response and Issue #3. Main/feature equality and clean tracked trees are checked after the push. Alpha remains BLOCKED and untouched; no fake transparency or Qt host deployment. No swap/Tarkov changes: about 37 GB free was available.
 
 ## Remaining weaknesses and next bounded pass
 

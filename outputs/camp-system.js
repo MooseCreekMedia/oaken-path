@@ -21,7 +21,7 @@
   if(has('flint')&&!has('pot')&&s.food>2&&s.energy<98)return 'roast';
   return ['pet',has('flint')?'fire':'rest','rest'][Math.floor(seconds/12)%3];
  }
- function act(s,action){const k=init(s);
+ function act(s,action){const k=init(s);if(root.AcreInteractions?.definitions[action]&&!root.AcreInteractions.eligible(s,action))return null;
   if(action==='fish'&&k.tools.includes('rod')&&s.campSite?.water&&k.fish<5){k.fish=Math.min(5,k.fish+1+Math.min(2,Math.floor(k.skills.fishing/100)));k.skills.fishing+=5;return 'Fish +1 · fishing +5 XP';}
   if(action==='cook'&&k.tools.includes('pot')&&k.tools.includes('flint')&&(k.fish>0||s.food>1)&&k.meals<5){if(k.fish>0)k.fish--;else s.food--;k.meals++;k.skills.cooking+=5;s.hp=Math.min(100,s.hp+12+Math.floor(k.skills.cooking/50));return 'Meal +1 · cooking +5 XP';}
   if(action==='roast'&&k.tools.includes('flint')&&s.food>0){s.food--;s.energy=Math.min(100,s.energy+8);s.hp=Math.min(100,s.hp+5);k.skills.cooking+=3;return 'Warm ration · cooking +3 XP';}
@@ -43,7 +43,7 @@
   // A brief held key pose inside each sustained loop; no effect on reward timing.
   const t=elapsed-1.3,cycle=t%6;return t-Math.floor(t/6)*.4-Math.max(0,Math.min(.4,cycle-3));
  }
- function startMove(s,task,seconds){delete task.workDuration;task.action=choose(s,seconds);const to=point(task.action);task.phase='move';task.elapsed=0;task.path=root.AcreCampLayout?.route([task.x,task.y],to)||[[task.x,156],[to[0],156],to];}
+ function startMove(s,task,seconds){delete task.workDuration;task.action=choose(s,seconds);if(root.AcreInteractions?.definitions[task.action]&&!root.AcreInteractions.eligible(s,task.action))task.action='rest';const to=point(task.action);task.phase='move';task.elapsed=0;task.path=root.AcreCampLayout?.route([task.x,task.y],to)||[[task.x,156],[to[0],156],to];}
  function step(s,dt,seconds){init(s);let task=s.campTask;
   if(!task){task=s.campTask={phase:'arrive',action:'unpack',elapsed:0,x:92,y:156,path:[]};}
   task.elapsed+=dt;

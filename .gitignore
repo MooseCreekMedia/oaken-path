@@ -110,3 +110,7 @@
 
 !outputs/skinned-traveler.js
 !outputs/shoreline.js
+
+!/outputs/world-clock.js
+!/outputs/ground-memory.js
+!/outputs/interactions.js

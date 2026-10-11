@@ -110,6 +110,8 @@ function initializeSave(state, migrateLegacy = false) {
   s.worldSeconds ??= 9 * 3600;
   s.clockStamp ??= Date.now();
   s.clockSpeed ??= 60;
+  globalThis.AcreWorldClock?.init(s,Date.now(),true);
+  globalThis.AcreGroundMemory?.init(s);
   s.progression ??= AcreProgression.create(s.kills * 15);
   s.encounterSerial ??= 0;
   s.rewards ??= [];
@@ -428,6 +430,7 @@ fetch("/companion.json")
   })
   .catch(() => {});
 function worldTime() {
+  if(s.worldClock)return s.worldClock.seconds;
   return (
     s.worldSeconds +
     (s.paused
@@ -436,6 +439,7 @@ function worldTime() {
   );
 }
 function syncClock() {
+  if(s.worldClock)s.worldClock.stamp=Date.now();
   s.worldSeconds = worldTime();
   s.clockStamp = Date.now();
 }

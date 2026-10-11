@@ -13,7 +13,9 @@ if(worldView){
   const dayButton=document.createElement('button');dayButton.id='lifeDayToggle';dayButton.textContent='◷ Home day · optional preview';dayButton.onclick=()=>{const on=!s.lifeDay?.enabled;if(!on&&s.lifeDay?.outing){s.lifeDay.outing.returning=true;dayButton.textContent='Returning home first';return;}AcreLifeDay.toggle(s,on);if(on&&!run().pending)setCamp(false);save();dayButton.textContent=on?'◷ Home day ON · 12 minutes':'◷ Home day · optional preview';};$('settings').append(dayButton);
   const quiet=document.createElement('button');quiet.textContent='◌ Quiet view';quiet.onclick=()=>{document.querySelector('#gameScene').classList.toggle('quietView');closePanels();};$('settings').append(quiet);
 }
+if(globalThis.AcreWorldClock){const summary=document.createElement('p');summary.id='calendarSummary';$('settings').append(summary);const holiday=document.createElement('label'),check=document.createElement('input');check.type='checkbox';check.checked=s.worldClock.holidays;check.onchange=()=>{s.worldClock.holidays=check.checked;save();};holiday.append(check,document.createTextNode(' Real-date holiday hooks'));$('settings').append(holiday);const zone=document.createElement('input');zone.value=s.worldClock.timezone;zone.setAttribute('aria-label','Holiday IANA timezone');zone.onchange=()=>{if(AcreWorldClock.validZone(zone.value)){s.worldClock.timezone=zone.value;save();}else zone.value=s.worldClock.timezone;};$('settings').append(zone);$('time').title='Calendar: standard 2h/day, slow 12h/day, preview 12min/day';}
 function draw() {
+  if(globalThis.AcreWorldClock&&s.worldClock){const d=AcreWorldClock.weather(s.worldClock,run().seed);const el=$('calendarSummary');if(el)el.textContent=`Year ${d.year} · day ${d.day}/365 · ${d.hour.toFixed(1)}h · ${d.season} · ${d.type} · ${s.worldClock.speed}. Legacy Home Day has its independent preview clock.`;}
   render({
     s: typeof campPreview !== "undefined" && campPreview && performance.now()<campPreview.until ? {...s,campAction:campPreview.action,campTask:null} : s,
     stage: spot()?.stage,
@@ -321,10 +323,8 @@ $("build").onclick = () => {
   }
 };
 $("time").onclick = () => {
-  syncClock();
-  s.clockSpeed = s.clockSpeed === 60 ? 20 : 60;
-  $("time").title = "1 real minute = " + s.clockSpeed + " game minutes";
-  save();
+  if(globalThis.AcreWorldClock){const speeds=['standard','slow','preview'],i=speeds.indexOf(s.worldClock.speed);AcreWorldClock.setSpeed(s,speeds[(i+1)%3]);$('time').title='Calendar '+s.worldClock.speed;$('time').textContent='◷ '+s.worldClock.speed;save();return;}
+  syncClock();s.clockSpeed=s.clockSpeed===60?20:60;save();
 };
 function openLivePanel(id) { closePanels(); document.body.classList.add("panel-open"); const panel=typeof id==="string"?$(id):id; panel.show(); panel.addEventListener?.("close",()=>{if(!document.querySelector("dialog[open]"))document.body.classList.remove("panel-open");},{once:true}); }
 function closePanels() {

@@ -1,0 +1,16 @@
+/* Fictional ecology clock; never ticks gameplay or settles production. */
+(function(root){'use strict';
+ const DAY=86400,SPEEDS={standard:7200,slow:43200,preview:720},MAX=DAY*365*10000;
+ function bounded(c){try{return JSON.stringify(c).length<=4096;}catch{return false;}}
+ function valid(c){return !!c&&bounded(c)&&c.version===1&&Number.isFinite(c.seconds)&&c.seconds>=0&&c.seconds<=MAX&&Object.hasOwn(SPEEDS,c.speed)&&Number.isFinite(c.stamp)&&c.stamp>=0&&typeof c.timezone==='string'&&c.timezone.length<=80&&typeof c.holidays==='boolean'&&Array.isArray(c.seen)&&c.seen.length<=64&&(c.holidayHighWater===undefined||/^\d{4}-\d{2}-\d{2}$/.test(c.holidayHighWater))&&c.seen.every(k=>typeof k==='string'&&/^\d{4}-\d{2}-\d{2}:(halloween|winter-holiday)$/.test(k))&&validZone(c.timezone);}
+ function validZone(z){try{new Intl.DateTimeFormat('en',{timeZone:z});return true;}catch{return false;}}
+ function init(s,now=Date.now(),offline=false){if(!s.worldClock)s.worldClock={version:1,seconds:Math.max(0,Math.min(MAX,s.worldSeconds||32400)),speed:'standard',stamp:now,timezone:Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC',holidays:false,seen:[]};const c=s.worldClock;if(offline&&!s.paused){const elapsed=Math.max(0,Math.min(7*86400,(now-c.stamp)/1000));c.seconds=Math.min(MAX,c.seconds+elapsed*DAY/SPEEDS[c.speed]);}c.stamp=now;return c;}
+ function advance(s,dt){const c=s.worldClock||init(s);if(!s.paused&&Number.isFinite(dt)&&dt>0)c.seconds=Math.min(MAX,c.seconds+Math.min(.25,dt)*DAY/SPEEDS[c.speed]);return c;}
+ function setSpeed(s,speed){if(!Object.hasOwn(SPEEDS,speed))throw Error('Unknown calendar speed');(s.worldClock||init(s)).speed=speed;}
+ function date(c){const d=Math.floor(c.seconds/DAY);return{absoluteDay:d,year:Math.floor(d/365)+1,day:d%365+1,hour:(c.seconds%DAY)/3600,season:['spring','summer','autumn','winter'][Math.min(3,Math.floor((d%365)*4/365))]};}
+ function hash(s){let h=2166136261;for(const ch of s){h^=ch.charCodeAt(0);h=Math.imul(h,16777619);}return(h>>>0)/4294967296;}
+ function weather(c,region='home'){const d=date(c),slot=Math.floor(c.seconds/21600),n=hash(region+':'+slot),type=n<.55?'clear':n<.75?'cloudy':n<.91?(d.season==='winter'?'snow':'rain'):'windy';return{...d,type,wetness:type==='rain'?1:0,snow:type==='snow'?1:0,wind:.15+hash(region+':wind:'+slot)*.85,daylightHours:12+Math.sin((d.day-20)/365*Math.PI*2)*3};}
+ function localDate(now,zone){const parts=new Intl.DateTimeFormat('en-CA',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(now)),p=Object.fromEntries(parts.map(p=>[p.type,p.value]));return`${p.year}-${p.month}-${p.day}`;}
+ function holiday(c,now=Date.now()){if(!c.holidays)return null;const day=localDate(now,c.timezone),event=day.endsWith('-10-31')?'halloween':day.endsWith('-12-25')?'winter-holiday':null;if(!event)return null;const key=day+':'+event;if(c.seen.includes(key)||(c.holidayHighWater&&day<=c.holidayHighWater))return null;c.holidayHighWater=day;c.seen.push(key);if(c.seen.length>64)c.seen.shift();return{key,event,date:day};}
+ root.AcreWorldClock={DAY,SPEEDS,MAX,valid,validZone,init,advance,setSpeed,date,weather,localDate,holiday};if(typeof module!=='undefined')module.exports=root.AcreWorldClock;
+})(globalThis);

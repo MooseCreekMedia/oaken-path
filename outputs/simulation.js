@@ -1,4 +1,11 @@
 function tick(dt) {
+  if(s.paused||!routeReady)return;
+  globalThis.AcreWorldClock?.advance(s,dt);
+  if(s.worldClock)globalThis.AcreWorldClock?.holiday(s.worldClock);
+  tickGameplay(dt);
+  globalThis.AcreGroundMemory?.step(s,run(),mode);
+}
+function tickGameplay(dt) {
   if (s.paused || !routeReady) return;
   const r = run();
   if(globalThis.AcreWorldLayout) AcreWorldLayout.progress(r);

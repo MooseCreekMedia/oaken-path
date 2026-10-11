@@ -1,5 +1,7 @@
 # Current state — 11 October 2026
 
+P1.0 supersedes the implementation status below: [world rules release](../docs/WORLD-P10-RELEASE-2026-10-11.md). Source-world saved walking wear, fictional calendar and real-date hooks, contact/identity corrections and small truthful interaction registry are implemented. Full seasonal visuals, generalized collision/navigation, visitors and native desktop alpha remain incomplete. Engineering verification is not owner acceptance; stop for review.
+
 P0.9.1 supersedes the implementation status below: [asset-first release](../docs/ART-P091-RELEASE-2026-10-11.md). Actual skinned Blender-derived traveler, same authoritative simulation, saved appearance/owned gear, three geometry LODs and connected fishing shore. Engineering verification does not establish owner art acceptance. No new equipment definitions, save migration or native alpha work. Stop for visual review.
 
 P0.9 supersedes the historical visual status below. Current bounded implementation/evidence: [P0.9 release](../docs/ART-P09-RELEASE-2026-10-11.md). Original articulated traveler, source-grounded equipment, richer woodland, wind/contact responses, unchanged 10 Hz simulation/save schema. Native alpha and lasting seasons/path memory are NOT implemented. Earlier reports below describe their own builds.

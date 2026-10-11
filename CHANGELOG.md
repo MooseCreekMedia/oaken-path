@@ -1,5 +1,8 @@
 # Implementation changelog
 
+## 2026-10-11 — P1.0 world rules and memory
+Correct legacy Moss charm mapping, saved appearance coloring/unowned armor, fixed rest seat with pelvis/leg contact and companion proxy scale. Single-owner source-coordinate stride wear persists as bounded daily grass-to-dirt traffic; pinned home and analytical regrowth. Versioned365-day calendar with2h/12h/12min presets, deterministic weather hooks and independent optional real-date holidays. Existing transactions/saves/journeys remain authoritative. Fourteen suites plus hardware browser/contact/memory/inspector/security checks; actual gameplay evidence and recovery in docs/WORLD-P10-RELEASE-2026-10-11.md. Owner acceptance pending.
+
 ## 2026-10-11 — P0.9.1 asset-first Blender lookdev
 Two actual rig candidates compared; selected Quaternius base/Ranger/UAL2 with conservative game-only license treatment. Adapted weighted rest frames in Blender, exported a 65-bone avatar with three geometry LODs and six clips, bound existing tools/equipment to real hands/spine, and connected the pond shore to an outlet waterfall. Thirteen Node suites, hardware browser regressions and 65-second continuous gameplay recording pass. No simulation, save-schema, service or transparent-host changes. Owner artistic review remains pending. See docs/ART-P091-RELEASE-2026-10-11.md.
 

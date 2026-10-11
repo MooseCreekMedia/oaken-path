@@ -36,8 +36,10 @@
         }
       : {
           ...i,
+          visual:i.visual||(!i.archetype&&Number.isInteger(i.n)?['staff','charm','bell','short-blade','compass','ring'][i.n]:undefined),
+          color:i.color||(!i.archetype?['#b9c4b4','#79c986','#72bafa','#c296ee','#f2c365'][i.r]:undefined),
           name:
-            i.name ||
+            i.name || (!i.archetype?['Ember wand','Moss charm','Moon bell','Glass thorn','Rain compass','Cinder ring'][i.n]:undefined) ||
             (i.archetype
               ? "Keepsake · " + i.archetype.replace(/-/g, " ")
               : undefined),

@@ -1,6 +1,6 @@
 # Oaken Path
 
-P0.9.1: a real 65-bone skinned traveler, adapted Blender wardrobe/animation, three geometry detail levels, hand-bound tools and a connected pond/shore/waterfall. See [release evidence and limitations](docs/ART-P091-RELEASE-2026-10-11.md). One existing simulation/save remains authoritative. Native desktop alpha remains blocked; owner artistic acceptance is pending.
+P1.0 adds source-world planted-step terrain memory, a reversible365-day calendar, independent real-date holiday hooks and a small interaction registry. Corrects the native legacy Moss charm/skin/clothing mapping and rest seat contact. See [P1.0 verification and limitations](docs/WORLD-P10-RELEASE-2026-10-11.md). One simulation/save owner remains; no new assets or alpha-host work. Stop for owner visual review.
 
 **Approved product vision:** a **tiny floating living diorama** inhabited by an autonomous but influenceable traveler; long-form expeditions/loot, gradually emerging personality and homestead, and lifelong cross-world history. It should feel like a small living Tamagotchi world-object on the desktop, not just a sideways road rendered in 3D.
 

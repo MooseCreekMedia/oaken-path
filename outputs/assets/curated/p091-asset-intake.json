@@ -44,7 +44,7 @@
     "file": "assets/hero/quaternius-traveler.glb",
     "SHA256": "0656606ee064121cf666a96a0676e46c1ca1b38c0beca46217c43bbd6cc35610",
     "lane": "GAME-EMBEDDED ONLY",
-    "status": "RUNTIME-STAGED pending final native acceptance",
+    "status": "DEPLOYED AND ENGINEERING-VERIFIED; owner artistic acceptance pending",
     "author": "Quaternius; adaptation Alder/Oaken Path",
     "sourceProject": "private work/p091-intake/oaken-traveler.blend",
     "exporter": "authoring/adapt-quaternius.py",
@@ -64,5 +64,6 @@
     ],
     "fishing": "Original two-bone reach layer on sourced skeleton, NOT a stock fishing clip",
     "ownership": "Saved appearance/outfit tint, owned hood only, owned outfit shoulder piece, existing item ID-driven weapon and backpack; no new item/stat minting. Unsupported headwear/bow/quiver variants remain backlog."
-  }
+  },
+  "licenseTextHandling": "Archive license text normalized to LF/trailing-space removal; QAL snapshot extracts page text with scripts omitted. Original archives retained privately."
 }

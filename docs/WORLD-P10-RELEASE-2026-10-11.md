@@ -51,3 +51,9 @@ Owner must review native-size appearance/contact and trail readability. More com
 ## Final hardware recording
 
 The final 65.118-second normal-speed 460×240 gameplay capture recorded 1,934 renderer frames, approximately 30 FPS. Frame interval p50=33.3ms, p95=33.9ms; missed-frame share 0.44%; final render CPU p95=4.4ms. Final scene:106 draw calls,120,532 triangles,22 textures,130 geometries; no context loss or browser errors. A separate65-second recording demonstrates approach, chair rest, deliberate departure and subsequent activities. Videos and individual frames remain in private work/p10-evidence. These measurements describe the disposable hardware browser under capture, not an unmeasured projector network latency.
+
+## Native deployment verification
+
+Fast-forwarded canonical main to the tested source checkpoint and used the existing scoped one-window refresh helper. Exactly one original Profile1 Acre window remained at(350,470),460×240; the helper confirmed unrelated window geometry unchanged. A fresh trusted Android receiver screencap shows the actual game, clock and Lootborne. Sunshine(hy300-sunshine), wall server, display, reconnect and monkey services remain active; Sunshine NRestarts remains1. All250 original private backup hashes validated and18 configuration/unit hashes matched before refresh.
+
+The read-only LevelDB-log extraction retains matching bag150/overflow30, equipped item, gear, appearance, progression(level23), and route. Its readable log snapshot does not yet expose the new optional clock/memory fields; this reader excludes compacted SST records, so native durable-field verification is limited. Full new-field save/reload was verified in the disposable real-game browser. No save was restored or overwritten. Native and receiver screenshots are private work/p10-evidence/native-after-desktop.png and receiver-after.png.

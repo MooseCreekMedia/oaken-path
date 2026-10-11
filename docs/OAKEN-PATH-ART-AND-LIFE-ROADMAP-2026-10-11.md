@@ -24,21 +24,21 @@ DELIVERY/ACCEPTANCE: native photos/video where the player recognizes his avatar 
 ### P1.0 — WORLD-RULES / TIME + PHYSICAL ACTION + GROUND MEMORY (PROPOSED NEXT; OWNER REVIEW PENDING)
 Prior P1.0 label for a broad life-day sprint is deferred into P1.2 after world-rule contracts. Start with identity/gear and seat physical bug diagnosis, accelerated fictional clock plus independent real-holiday bridge, bounded persistent real footpath traffic map; action affordance/object capability registry for one real chair+existing pond/fire interaction. Implement no second simulation or new inventory reward system. Stop for owner visual review.
 
-### P1.2 — CONVINCING LIFE-DAY: five sensory actions and inhabited home
-One 10–20 minute optional day with visibly real wake/bed/door→breakfast→garden or pond→journey→return→hobby/sleep. Extend original fishing cast→wait→bite→reel→land: one equally crafted cooking interaction with hands/tool/pot/pancake served, a reading/whittling moment with actual tool and ownership, and visible put-away. Character rigs/socket retargeting, companion reacts. One authored unique daily visual difference, no phantom rewards. Physical home/furniture detail and correct internal/door fit. Human owner judges legibility. The old P0.8 optional fictional day is an engineering foundation, not an automatic acceptance.
-
 ### P1.1 — WEATHER AND FOUR SEASONS
 Wind and spring/summer/autumn/winter art sets share one geography: buds, fruits, leaves falling, real rain and roof splashes, snow falling and accumulating with footprints, frost and seasonal resource interactions. Lighting/chimney/pond state/weather-linked sound, visual frame budget and season transition tests. Persist date/season/weather state safely; no destructive migration or overnight grind. Three real weather proof recordings.
 
-### P1.2 — WORLD MEMORY AND DESIRE PATHS
+### P1.2 — CONVINCING LIFE-DAY: five sensory actions and inhabited home
+One 10–20 minute optional day with visibly real wake/bed/door→breakfast→garden or pond→journey→return→hobby/sleep. Extend original fishing cast→wait→bite→reel→land: one equally crafted cooking interaction with hands/tool/pot/pancake served, a reading/whittling moment with actual tool and ownership, and visible put-away. Character rigs/socket retargeting, companion reacts. One authored unique daily visual difference, no phantom rewards. Physical home/furniture detail and correct internal/door fit. Human owner judges legibility. The old P0.8 optional fictional day is an engineering foundation, not an automatic acceptance.
+
+### P1.3 — CONSTRUCTED STONE PATHS AND EXPANDED WORLD MEMORY
 Footfall source-coordinate heat map from real motion; grass flattening, soil path emerging slowly, season/wet response, walking pattern persistence, abandoned path regrowth. Owning wood/stone + time/skill turns one beaten route into stepping stones / permanent stone path. Garden harvest visually changes plants; tree fruit falls/reappears; trim hedges and mow grass with actual source mutations. A before/after progression over several simulated days with one sim and stable saves is REQUIRED.
 
-### P1.3 — CHARACTER LIBRARY & GENERATIVE ACTION GRAMMAR
+### P1.4 — CHARACTER LIBRARY & GENERATIVE ACTION GRAMMAR
 Original/fitted humanoid + pet rig, expandable expressive pose/IK/hand-contact framework, verbs × affordances × owned tools × conditions × materials × results/memory. Source tags allow combinations without 10000 animations: walk, sit, reach, chop, carve, read, cook, fish, eat, drink, tend, sweep, pet, mend, explore, fight, build. Asset bucket matures: license-cleared Blender sources, normalized glTF/GLB, LOD, consistent visual language, audio and FX. Capability matrix automatically lists VERIFIED vs proposed action grammar coverage. No paid model API per frame.
 
-### P1.4 — FULLY FLOATING DESKTOP COMPANION (parallel R&D until safe)
+### P1.5 — FULLY FLOATING DESKTOP COMPANION (parallel R&D until safe)
 Separate host/compositor proof for KDE Wayland with genuine per-pixel alpha/no backdrop, redraw over 2 backgrounds without trails, alpha-aware click-through and focus, original hinged mechanical unfolding widgets, no second sim and no projector interruption. Advance only when tests prove it; fallback current browser owner otherwise. This priority is **high in product experience**, but implementation is blocked by specific native platform failure rather than dismissed. If proof arrives sooner, integrate earlier safely. A soft globe shadow/occlusion to desktop may require compositor visual effects: prototype and measure rather than promising it.
-### P1.5 — SMALL SURPRISES, VISITORS, DELIGHT
+### P1.6 — SMALL SURPRISES, VISITORS, DELIGHT
 Monkey finds odd technology (broken little spaceship), repairs/flys around globe on rare home days, delivery ship/visitor waves/takes photo, birds/bees/moths, rare orbiting star, seasonal surprise. Meaningful arrival/departure/reaction and persistent cause. Events are original creations, contextual and rare, not nonstop particle spam. No copies of distinctive protected film/game visuals.
 ### P2+ — EXPANDING HOMESTEAD, LIFE AND WORLDS
 Room additions, furniture/craft/recipes, more tools/armor, NPC relationships/families, personality memories, career, weather ecology, fully persistent maps/settlements, player-authored authorized journeys and long-form life. Preserve PATH/PACK/HOME, not cookie-cutter 2D clicker grind. Huge implementation scope intentionally not promised within P0.9.

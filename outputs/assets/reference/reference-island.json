@@ -53,20 +53,22 @@
     "windmill",
     "lanterns",
     "machinery",
+    "undercroft",
+    "fragments",
     "anchors"
   ],
   "files": {
     "reference-island.blend": {
-      "bytes": 1046657,
-      "sha256": "04d2381eef945c63e3b842dff6fede00c63a6b0347203b37c261d3a120b374c1"
+      "bytes": 1904065,
+      "sha256": "95f9fe74fe08d3b408ce27c1fc546ebc6e55b3441c7bb3794a2f2ee0fe8794e0"
     },
     "reference-island.glb": {
-      "bytes": 3113908,
-      "sha256": "1524e1afc39533f585ee6c884f4b65d870583b0c14707ee48b640775176ad43e"
+      "bytes": 9034436,
+      "sha256": "0238cfe13894538b909e7fbe62c48c7b86109c7b441bc6b8db3bedfd72090eaa"
     },
     "reference-island-blender.png": {
-      "bytes": 165958,
-      "sha256": "53fbc4ffba30c5b6f960666513ad6952b25e3c75cac7a76fdee50900b2ab7f7a"
+      "bytes": 157189,
+      "sha256": "3b6f93b61202322de67b11426c4537031ce196e87d53eb61b1fb0c454dc44478"
     }
   }
 }

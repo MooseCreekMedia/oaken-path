@@ -70,3 +70,6 @@ Original live pixel-impostor presentation, coordinated haunted greenhouse/woodla
 
 ## P1.3 review branch — not deployed
 Original Blender-authored reference island and legal physical home pond approach; technical verification/evidence in docs/REFERENCE-P13-RELEASE-2026-10-12.md. Visual target not yet met; native P1.2 preserved.
+
+## P1.3 structural visual correction — review only
+Tiered cliff/undercroft architecture, suspended cyan engine, floating fragments, branching conifers, clustered vegetation, broader cottage, corrected entry/waterfall channel, spatial fishing contact and ripples, native-size framing and compact brass/wood instruments. Native deployment stays untouched; see docs/REFERENCE-P13-CORRECTION-2026-10-12.md.

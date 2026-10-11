@@ -79,3 +79,5 @@ P0.7 implementation: [orbit, instruments, activity and honest transparency gate]
 P1.2 haunted greenhouse art reset: see [release, limitations and recovery](docs/ART-P12-RELEASE-2026-10-12.md). Live eight-angle pixel traveler, coordinated original copper/ink art, native instruments; owner artistic review remains required.
 
 P1.3 reconstruction is an undeployed review branch; see [review report](docs/REFERENCE-P13-RELEASE-2026-10-12.md). Native P1.2 remains the working version pending art acceptance.
+
+The owner rejected the first P1.3 visual result. Its structural correction remains an isolated review build: [correction report](docs/REFERENCE-P13-CORRECTION-2026-10-12.md). No native replacement is authorized by passing tests.

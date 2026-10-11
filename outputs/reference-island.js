@@ -12,16 +12,20 @@ export function createReferenceIsland(T,{scene,keep}){
    if(o.name.startsWith('vegetation__'))wind.push({o,base:o.rotation.clone()});if(o.name.startsWith('windmill__'))sails.push(o);
   });
   // Bounded actual illumination: warm porch/tree/tower/undercroft + cyan core.
-  for(const [p,c,i,r]of [[[ -1,2,.7],'#ffb14f',5,6],[[0,2.3,-1.8],'#ffb14f',6,5],[[-5,2,.1],'#ffbb50',5,5],[[6,2,-.4],'#ffb24a',4,4],[[-3,-1.8,4],'#ffa13a',5,4],[[0,-4.8,.8],'#40cfff',7,5]]){const l=new T.PointLight(c,i,r,2);l.position.set(...p);root.add(l);lights.push(l);}ready=true;
+  for(const [p,c,i,r]of [[[ -1,2,.7],'#ffb14f',5,6],[[0,2.3,-1.8],'#ffb14f',6,5],[[-5,2,.1],'#ffbb50',5,5],[[6,2,-.4],'#ffb24a',4,4],[[-3,-1.8,4],'#ffa13a',5,4],[[0,-4.8,1.45],'#40cfff',7,5]]){const l=new T.PointLight(c,i,r,2);l.position.set(...p);root.add(l);lights.push(l);}ready=true;
  }).catch(e=>error=String(e.message||e));
  // Sparse separate sky elements; no reference photograph/painted starfield.
  const sky=new T.Group();sky.name='ReferenceCelestialLayers';scene.add(sky);
- const moon=new T.Mesh(keep(new T.SphereGeometry(1.2,24,16)),keep(new T.MeshLambertMaterial({color:'#b5b4d5'})));moon.position.set(8,4.5,-5);sky.add(moon);
- const starGeo=keep(new T.BufferGeometry()),a=[];for(let i=0;i<140;i++){const q=Math.sin(i*91.31)*43758.54,f=q-Math.floor(q),q2=Math.sin(i*39.13)*7358.54,f2=q2-Math.floor(q2);a.push((f-.5)*50,-2+f2*10,-12-f*12);}starGeo.setAttribute('position',new T.Float32BufferAttribute(a,3));const stars=new T.Points(starGeo,keep(new T.PointsMaterial({color:'#bfd7ff',size:.045,transparent:true,opacity:.8})));sky.add(stars);
+ // Original crater painting on a real moon sphere, never reference-image pixels.
+ const plate=document.createElement('canvas');plate.width=plate.height=128;const pc=plate.getContext('2d');pc.fillStyle='#969bb9';pc.fillRect(0,0,128,128);for(let i=0;i<95;i++){const x=(Math.sin(i*43.7)*43758.54%1+1)%1*128,y=(Math.sin(i*17.9)*7358.51%1+1)%1*128,r=2+(i%7);pc.fillStyle=i%3?'#697493':'#b6b2c0';pc.beginPath();pc.ellipse(x,y,r,r*.7,0,0,6.29);pc.fill();pc.strokeStyle='#c6bfc4';pc.lineWidth=1;pc.stroke();}const moonMap=keep(new T.CanvasTexture(plate));moonMap.colorSpace=T.SRGBColorSpace;
+ const moon=new T.Mesh(keep(new T.SphereGeometry(1.35,32,24)),keep(new T.MeshLambertMaterial({map:moonMap,color:'#c6bbd0',emissive:'#292039',emissiveIntensity:.35})));moon.position.set(8,4.0,-6);moon.rotation.y=.8;sky.add(moon);
+ const starGeo=keep(new T.BufferGeometry()),a=[],colors=[];for(let i=0;i<420;i++){const q=Math.sin(i*91.31)*43758.54,f=q-Math.floor(q),q2=Math.sin(i*39.13)*7358.54,f2=q2-Math.floor(q2);a.push((f-.5)*50,-5+f2*23,-12-f*20);const c=new T.Color(i%11===0?'#ffd39e':i%3===0?'#637fc2':'#a6b9e6');colors.push(c.r,c.g,c.b);}starGeo.setAttribute('position',new T.Float32BufferAttribute(a,3));starGeo.setAttribute('color',new T.Float32BufferAttribute(colors,3));const stars=new T.Points(starGeo,keep(new T.PointsMaterial({vertexColors:true,size:.07,transparent:true,opacity:.9,depthWrite:false})));sky.add(stars);
+ const ripples=new T.InstancedMesh(keep(new T.TorusGeometry(1,.012,4,24)),keep(new T.MeshBasicMaterial({color:'#a4dce2',transparent:true,opacity:.42,depthWrite:false})),3);ripples.frustumCulled=false;root.add(ripples);
  const smokeGeo=keep(new T.IcosahedronGeometry(1,1)),smokeMat=keep(new T.MeshLambertMaterial({color:'#9da2b0',transparent:true,opacity:.20,depthWrite:false})),smoke=new T.InstancedMesh(smokeGeo,smokeMat,12);smoke.frustumCulled=false;root.add(smoke);const dummy=new T.Object3D();let last={};
- function update({time,span,night,enabled,displayScale=1,reduced,weather}){
+ function update({time,span,night,enabled,displayScale=1,pondActivity,reduced,weather}){
   root.visible=ready&&enabled;sky.scale.setScalar(1/displayScale);sky.visible=enabled&&!new URLSearchParams(location.search).has('overlay');moon.visible=stars.visible=!!night;clock=reduced?0:time;
   for(const m of water)m.userData.flow.value=clock;
+  ripples.visible=!!pondActivity&&span<19;for(let i=0;i<3;i++){const t=reduced?.3:((time*.55+i/3)%1);dummy.position.set(pondActivity?.x||3.5,.455,pondActivity?.z||1.65);dummy.rotation.set(-Math.PI/2,0,0);dummy.scale.setScalar(.07+t*.32);dummy.updateMatrix();ripples.setMatrixAt(i,dummy.matrix);}ripples.instanceMatrix.needsUpdate=true;dummy.rotation.set(0,0,0);
   for(const {o,base}of wind){o.rotation.copy(base);if(!reduced)o.rotation.z=Math.sin(time*.8)*.003;}
   // Sails were authored with their world pivot; keep geometry grounded while turning.
   for(const o of sails){if(!o.userData.centered){o.geometry.translate(-6,-3.1,.4);o.position.set(6,3.1,-.4);o.userData.centered=true;}o.rotation.z=reduced?0:time*.17;}
@@ -29,7 +33,7 @@ export function createReferenceIsland(T,{scene,keep}){
   lights.forEach((l,i)=>l.intensity=(i===5?7:5)*(night?1:.18)*displayScale*displayScale*(reduced?1:1+.025*Math.sin(time*3+i)));
   const far=span>19;nodes.forEach(o=>{o.visible=!(far&&/^(vegetation__(flower|whiteflower|purple)|fences__|lanterns__|paths__)/.test(o.name));});
   smoke.visible=!far;for(let i=0;i<12;i++){const t=((clock*.22+i/12)%1);dummy.position.set(-.3+t*(weather?.wind||.35)*2,5.3+t*2.2,-2.9+t*.35);dummy.scale.setScalar(.08+t*.32);dummy.updateMatrix();smoke.setMatrixAt(i,dummy.matrix);}smoke.instanceMatrix.needsUpdate=true;
-  last={ready,error,meshes:nodes.length,lights:lights.length,waterMaterials:water.length,windMeshes:wind.length,far,source:'original Blender reference-island.blend',surfaceVersion:1};
+  last={ready,error,meshes:nodes.length,undercroftMeshes:nodes.filter(o=>o.name.startsWith('undercroft__')).length,fragmentMeshes:nodes.filter(o=>o.name.startsWith('fragments__')).length,lights:lights.length,waterMaterials:water.length,activityRipples:ripples.visible,windMeshes:wind.length,far,source:'original Blender reference-island.blend',surfaceVersion:2};
  }
  return{root,promise,height,update,metrics:()=>last,get ready(){return ready;},dispose(){root.removeFromParent();sky.removeFromParent();smoke.dispose();}};
 }

@@ -37,3 +37,6 @@ Normal-speed100.134-second disposable-native-copy gameplay:2985 captured JPEG fr
 Private evidence under canonical work/p13-evidence: reference/Blender/460×240 comparison, day/night/far/inspect/orbit captures,100-second gameplay WebM, fresh native desktop/receiver images, actual test logs and measured JSON. Matched views are environment look-development comparisons, not an assertion of pixel-exact reference fidelity. Native window continues to show preserved P1.2. Reconstructed scene is available only on the review branch/test server until stopped; it is not falsely advertised as deployed.
 
 Final framing correction: authored-terrain bounds exposed a first inward-scroll size reversal. Replaced the far-only boost with a continuous `(1.3+0.049*span)/displayScale` character curve. Final stills and scale regressions use it; continuous footage precedes this small framing correction. Warm capture CPU p95 peak19.7ms; heap40.9–88.5MB, no endurance conclusion. Original source/export/render hash manifest validated.
+
+## Owner correction supersedes first visual review
+The first P1.3 visual target was rejected. See REFERENCE-P13-CORRECTION-2026-10-12.md for the structural rebuild, new evidence and verification. Earlier captures/results remain historical; neither version is deployed or owner-accepted.

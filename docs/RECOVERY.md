@@ -48,3 +48,7 @@ Baseline tag demo-p11-baseline-20261012 =7649821. Private work/p11-preservation 
 
 ## P1.2 checkpoint —12 October2026
 Source tag art-p12-baseline-20261012 =6888af0. Private work/p12-preservation contains254 initial hashed source/profile/config/logical files under0700/0600. Revert only reviewed art/UI source as a new commit; preserve live storage/Profile1/valid read task and services. See ART-P12-RELEASE-2026-10-12.md. No rollback performed.
+
+## P1.3 visual correction preservation
+
+Review work stays on `codex/reference-p13`; live P1.2 deployment/Profile1 were not replaced. Source recovery tag `reference-p13-correction-baseline-20261012` records first P1.3 at b5c047b. A separate restricted `work/p13-correction-preservation` contains deployed files, validated logical native save, best-effort hot Profile1 storage/session copies and integration settings. The logical save is the primary verified recovery payload; a hot LevelDB copy is not guaranteed transaction-consistent. Do not import any test fixture into live storage. Use a separate detached worktree to inspect a baseline; no live restoration is needed because the working deployment was never changed.

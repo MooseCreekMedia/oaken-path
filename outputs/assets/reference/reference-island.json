@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "originalAuthor": "Alder / Oaken Path",
+  "license": "Original project artwork; private repository",
+  "referenceSHA256": "59afae70e2e20c410567923cfe2924e520a8f36bc5c365063020aa060986f655",
+  "units": "metres",
+  "sourceAxis": "Blender Z up; glTF Y up",
+  "anchors": {
+    "door": [
+      -1.2,
+      0.65,
+      0.5
+    ],
+    "rest": [
+      -3.2,
+      0.40059658858243846,
+      1.5
+    ],
+    "hearth": [
+      -1.6,
+      0.38354947901065084,
+      1.65
+    ],
+    "fish": [
+      2.5,
+      0.5402715469966112,
+      3.3
+    ],
+    "garden": [
+      3.8,
+      0.5398352127699027,
+      -0.8
+    ],
+    "chimney": [
+      -0.3,
+      5.3,
+      -2.9
+    ]
+  },
+  "surface": "0.48 + 0.08*sin(x*0.7) + 0.045*cos(z*1.3)",
+  "bounds": [
+    8.5,
+    5.5
+  ],
+  "collections": [
+    "terrain",
+    "paths",
+    "home",
+    "vegetation",
+    "fences",
+    "water",
+    "tower",
+    "windmill",
+    "lanterns",
+    "machinery",
+    "anchors"
+  ],
+  "files": {
+    "reference-island.blend": {
+      "bytes": 1046657,
+      "sha256": "04d2381eef945c63e3b842dff6fede00c63a6b0347203b37c261d3a120b374c1"
+    },
+    "reference-island.glb": {
+      "bytes": 3113908,
+      "sha256": "1524e1afc39533f585ee6c884f4b65d870583b0c14707ee48b640775176ad43e"
+    },
+    "reference-island-blender.png": {
+      "bytes": 165958,
+      "sha256": "53fbc4ffba30c5b6f960666513ad6952b25e3c75cac7a76fdee50900b2ab7f7a"
+    }
+  }
+}

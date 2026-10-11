@@ -9,7 +9,7 @@
  function key(s,a){return day(s)+':'+phase(s)+':'+a;}
  function choose(s){const l=s.lifeDay;if(!l?.enabled)return null;const p=phase(s),k=s.campKit;
   if(p==='night'||s.hp<85||s.energy<55)return has(s,'bedroll')?'sleep':'rest';
-  const available={cook:has(s,'pot')&&has(s,'flint')&&(k.fish>0||s.food>1)&&k.meals<5,fish:has(s,'rod')&&s.campSite?.water&&k.fish<5,tend:s.campSite?.kind!=='shelter'&&s.plots?.some(p=>p.growth>=100)&&s.food<=996,maintain:!s.preparation.charges&&s.materials.scrap>0&&s.bag.some(i=>i.id===s.equipped)};
+  const available={cook:has(s,'pot')&&has(s,'flint')&&(k.fish>0||s.food>1)&&k.meals<5,fish:has(s,'rod')&&(s.campSite?.water||s.homePondV1?.visited)&&k.fish<5,tend:s.campSite?.kind!=='shelter'&&s.plots?.some(p=>p.growth>=100)&&s.food<=996,maintain:!s.preparation.charges&&s.materials.scrap>0&&s.bag.some(i=>i.id===s.equipped)};
   const order=p==='dawn'?['cook','maintain']:p==='morning'?['fish','cook','tend']:p==='afternoon'?['tend','maintain']:['cook'];
   return order.find(a=>available[a]&&!l.done[key(s,a)])||(p==='evening'?'pet':s.campTask?.action==='fire'?'read':has(s,'flint')?'fire':'rest');
  }

@@ -67,3 +67,6 @@ View-only orbit, quiet hinged instruments, grounded fishing/cooking, three curat
 
 ## P1.2 —12 October2026
 Original live pixel-impostor presentation, coordinated haunted greenhouse/woodland materials and mechanical fittings, original field glyphs and actual compact vitals. Simulation/catalog/save ownership unchanged. See ART-P12 release for verification and incomplete art.
+
+## P1.3 review branch — not deployed
+Original Blender-authored reference island and legal physical home pond approach; technical verification/evidence in docs/REFERENCE-P13-RELEASE-2026-10-12.md. Visual target not yet met; native P1.2 preserved.

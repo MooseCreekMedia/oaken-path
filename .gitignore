@@ -118,3 +118,12 @@
 !outputs/living-atmosphere.js
 
 !outputs/haunted-presentation.js
+
+# P1.3 original authored scene; no private reference PNG or runtime evidence.
+!/outputs/reference-island.js
+!/outputs/assets/reference/
+/outputs/assets/reference/*
+!/outputs/assets/reference/reference-island.glb
+!/outputs/assets/reference/reference-island.blend
+!/outputs/assets/reference/reference-island.json
+!/outputs/assets/reference/README.md

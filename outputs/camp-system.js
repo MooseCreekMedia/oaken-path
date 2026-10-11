@@ -14,7 +14,7 @@
  function choose(s,seconds){const k=init(s),has=t=>k.tools.includes(t);const planned=root.AcreLifeDay?.choose(s);if(planned)return planned;
   if(s.hp<85||s.energy<85)return has('bedroll')?'sleep':'rest';
   if(has('pot')&&has('flint')&&(k.fish>0||s.food>1)&&k.meals<5)return 'cook';
-  if(has('rod')&&s.campSite?.water&&s.food<995&&k.fish<5)return 'fish';
+  if(has('rod')&&(s.campSite?.water||s.homePondV1?.visited)&&(s.food<995||s.homePondV1?.visited)&&k.fish<5)return 'fish';
   if(s.campSite?.kind!=='shelter'&&(s.plots||[]).some(p=>p.growth>=100)&&s.food<=996)return 'tend';
   if(has('bedroll')&&k.skills.cooking>=20&&!k.quilt&&s.wood>=3&&s.materials.scrap>=2)return 'weave';
   if(!s.preparation.charges&&s.materials.scrap>0&&s.bag.some(i=>i.id===s.equipped))return 'maintain';
@@ -22,7 +22,7 @@
   const calm=has('flint')?['fire','read','pet','rest']:['read','pet','rest'];return calm[(calm.indexOf(s.campTask?.action)+1)%calm.length];
  }
  function act(s,action){const k=init(s);if(root.AcreInteractions?.definitions[action]&&!root.AcreInteractions.eligible(s,action))return null;
-  if(action==='fish'&&k.tools.includes('rod')&&s.campSite?.water&&k.fish<5){k.fish=Math.min(5,k.fish+1+Math.min(2,Math.floor(k.skills.fishing/100)));k.skills.fishing+=5;return 'Fish +1 · fishing +5 XP';}
+  if(action==='fish'&&k.tools.includes('rod')&&(s.campSite?.water||s.homePondV1?.visited)&&k.fish<5){k.fish=Math.min(5,k.fish+1+Math.min(2,Math.floor(k.skills.fishing/100)));k.skills.fishing+=5;return 'Fish +1 · fishing +5 XP';}
   if(action==='cook'&&k.tools.includes('pot')&&k.tools.includes('flint')&&(k.fish>0||s.food>1)&&k.meals<5){if(k.fish>0)k.fish--;else s.food--;k.meals++;k.skills.cooking+=5;s.hp=Math.min(100,s.hp+12+Math.floor(k.skills.cooking/50));return 'Meal +1 · cooking +5 XP';}
   if(action==='roast'&&k.tools.includes('flint')&&s.food>0){s.food--;s.energy=Math.min(100,s.energy+8);s.hp=Math.min(100,s.hp+5);k.skills.cooking+=3;return 'Warm ration · cooking +3 XP';}
   if(action==='tend'&&s.campSite?.kind!=='shelter'&&s.food<=996){const p=s.plots.find(p=>p.growth>=100);if(p){p.growth=0;s.food=Math.min(999,s.food+2+Math.min(1,Math.floor(k.skills.gardening/50)));k.skills.gardening+=5;return 'Harvest · gardening +5 XP';}}
@@ -51,6 +51,7 @@
   else if(task.phase==='move'){
    const target=task.path[0];s.campAction=target&&target[0]<task.x?'walkLeft':'walk';if(!target){task.phase='work';task.elapsed=0;}else{const dx=target[0]-task.x,dy=target[1]-task.y,d=Math.hypot(dx,dy),step=34*dt;if(d<=step){task.x=target[0];task.y=target[1];task.path.shift();}else{task.x+=dx/d*step;task.y+=dy/d*step;}}
   }else if(task.phase==='work'){
+   if(task.action==='walk'&&Math.hypot(task.x-352,task.y-124)<.1)s.homePondV1={version:1,visited:true};
    if(task.workDuration===undefined)task.workDuration=task.action==='sleep'&&s.lifeDay?.enabled&&root.AcreLifeDay.phase(s)==='night'?Math.max(24,Math.min(240,((5-root.AcreLifeDay.hour(s)+24)%24)*30)):duration(task.action);
    const seated=['rest','read','fire','roast','pet','sleep'].includes(task.action);
    s.campAction=task.elapsed<1.3?(seated?(task.elapsed<.65?'sit':task.action==='sleep'?'unpack':task.action):'unpack'):task.action;
@@ -62,5 +63,6 @@
  }
  function consume(s){const k=init(s);if(k.meals>0&&s.hp<85){k.meals--;s.hp=Math.min(100,s.hp+15+Math.floor(k.skills.cooking/50));}}
  function trade(s,id,salvage){const item=s.bag.find(i=>i.id===id);if(!item||root.AcreInventory.protectedItem(s,item))return false;s.bag=s.bag.filter(i=>i!==item);if(salvage)s.materials.scrap+=1+item.r*2;else s.coins=(s.coins||0)+2+item.r*4+item.star;return true;}
- root.AcreCamp={init,discover,choose,act,step,consume,trade,point,duration,presentation,animationTime};
+ function visitPond(s){if(s.lifeDay?.outing||!s.campTask)return false;const t=s.campTask;s.campTask={layoutVersion:1,phase:'move',action:'walk',elapsed:0,x:t.x,y:t.y,path:root.AcreCampLayout.route([t.x,t.y],point('fish'))};return true;}
+ root.AcreCamp={visitPond,init,discover,choose,act,step,consume,trade,point,duration,presentation,animationTime};
 })(typeof globalThis!=='undefined'?globalThis:this);

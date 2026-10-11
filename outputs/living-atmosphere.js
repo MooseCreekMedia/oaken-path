@@ -12,7 +12,7 @@ export function createAtmosphere(T,{D,L,keep,scene,mat}){
   drops.visible=wet&&!reduced;drops.material.size=snow?.045:.022;drops.material.color.set(snow?'#d9e1df':'#86bdcb');drops.geometry.setDrawRange(0,snow?96:144);
   if(drops.visible){for(let i=0;i<144;i++){const a=i*3,x=L.hash(seed+'wx'+i)*10-5,z=L.hash(seed+'wz'+i)*6-3,fall=(time*(snow?.28:1.7)+L.hash(i+'rain')*5)%5;positions[a]=x+Math.sin(time*.25+i)*.1;positions[a+1]=D.height(x,z,seed)+4.5-fall;positions[a+2]=z;}geo.attributes.position.needsUpdate=true;}
   clouds.visible=span>8;clouds.count=weather?.type==='cloudy'||wet?12:6;
-  for(let i=0;i<12;i++){const x=(i%4)*2.6-4.2+(reduced?0:Math.sin(time*.025+i)*.3),z=-2.7-Math.floor(i/4)*.5;o.position.set(x,2.4+Math.floor(i/4)*.2,z);o.scale.set(1.0,.19,.42);o.rotation.set(0,0,0);o.updateMatrix();clouds.setMatrixAt(i,o.matrix);}clouds.instanceMatrix.needsUpdate=true;
+  for(let i=0;i<12;i++){const x=(i%4)*2.6-4.2+(reduced?0:Math.sin(time*.025+i)*.3),z=-7-Math.floor(i/4)*.6;o.position.set(x,-3-Math.floor(i/4)*1.2,z);o.scale.set(2.0,.25,.6);o.rotation.set(0,0,0);o.updateMatrix();clouds.setMatrixAt(i,o.matrix);}clouds.instanceMatrix.needsUpdate=true;
   lights.visible=camping&&span<14;for(let i=0;i<12;i++){const t=reduced?i:time*.12+i,x=Math.sin(t*.71+i)*3.6-homeOffset,z=Math.cos(t*.51+i)*2.2;o.position.set(x,D.height(x,z,seed)+.2+(Math.sin(t)+1)*.25,z);o.scale.setScalar(.5+(Math.sin(t*2)+1)*.25);o.updateMatrix();lights.setMatrixAt(i,o.matrix);}lights.instanceMatrix.needsUpdate=true;
   last={type:weather?.type||'clear',particles:drops.visible?(snow?96:144):0,clouds:clouds.visible?clouds.count:0,fireflies:lights.visible?12:0};
  }

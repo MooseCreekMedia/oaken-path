@@ -18,16 +18,16 @@ export function createHauntedPresentation(T,{renderer,scene,camera,traveler,keep
  #include <colorspace_fragment>
  }`}));const screen=new T.Mesh(keep(new T.PlaneGeometry(2,2)),finish);screen.onBeforeRender=()=>{};finishScene.add(screen);
  let stats={calls:0,triangles:0},angle=0;
- function render({width,height,scale,pose,charm}){
-  const w=Math.max(1,Math.round(width*2/3)),h=Math.max(1,Math.round(height*2/3));if(worldTarget.width!==w||worldTarget.height!==h){worldTarget.setSize(w,h);finish.uniforms.texel.value.set(1/w,1/h);}
+ function render({width,height,scale,displayScale=1,pose,charm}){
+  const w=Math.max(1,Math.round(width)),h=Math.max(1,Math.round(height));if(worldTarget.width!==w||worldTarget.height!==h){worldTarget.setSize(w,h);finish.uniforms.texel.value.set(1/w,1/h);}
   scene.updateMatrixWorld(true);const center=traveler.root.localToWorld(new T.Vector3(0,.64,0)),direction=camera.position.clone().sub(center).normalize();angle=Math.round(Math.atan2(direction.x,direction.z)/(Math.PI/4))*Math.PI/4;
   // Eight deliberately limited viewing angles, flat nearest-filtered cutout, same actual animated rig.
-  spriteCamera.left=-.82*scale;spriteCamera.right=.82*scale;spriteCamera.top=.99*scale;spriteCamera.bottom=-.99*scale;
+  spriteCamera.left=-.82*scale*displayScale;spriteCamera.right=.82*scale*displayScale;spriteCamera.top=.99*scale*displayScale;spriteCamera.bottom=-.99*scale*displayScale;
   spriteCamera.position.copy(center).add(new T.Vector3(Math.sin(angle)*8,2.4,Math.cos(angle)*8));spriteCamera.lookAt(center);spriteCamera.updateProjectionMatrix();
   traveler.root.traverse(o=>o.layers.set(1));charm?.traverse(o=>o.layers.set(1));scene.traverse(o=>{if(o.isLight)o.layers.enable(1);});
   const bg=scene.background,fog=scene.fog,oldColor=renderer.getClearColor(new T.Color()),alpha=renderer.getClearAlpha();scene.background=null;scene.fog=null;sprite.visible=false;
   renderer.setRenderTarget(spriteTarget);renderer.setClearColor(0,0);renderer.clear();renderer.render(scene,spriteCamera);const a={...renderer.info.render};scene.background=bg;scene.fog=fog;
-  sprite.visible=true;sprite.position.copy(center);sprite.quaternion.copy(camera.quaternion);sprite.scale.set(1.64*scale,1.98*scale,1);
+  sprite.visible=true;sprite.position.copy(scene.worldToLocal(center.clone()));sprite.quaternion.copy(camera.quaternion);sprite.scale.set(1.64*scale,1.98*scale,1);
   charm?.traverse(o=>o.layers.set(0));const charmVisible=charm?.visible;if(charm)charm.visible=false;renderer.setRenderTarget(worldTarget);renderer.setClearColor(oldColor,alpha);renderer.render(scene,camera);const b={...renderer.info.render};
   if(charm)charm.visible=charmVisible;finish.uniforms.opaque.value=bg?1:0;renderer.setRenderTarget(null);renderer.render(finishScene,finishCamera);stats={calls:a.calls+b.calls+1,triangles:a.triangles+b.triangles+2};
  }

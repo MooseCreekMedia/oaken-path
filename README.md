@@ -77,3 +77,5 @@ P0.6: original Blender-authored functional A-frame/sword, shared experimental cu
 P0.7 implementation: [orbit, instruments, activity and honest transparency gate](docs/ART-P07-RELEASE-2026-10-11.md). Native Chrome remains sole owner; transparent Qt replacement is not enabled.
 
 P1.2 haunted greenhouse art reset: see [release, limitations and recovery](docs/ART-P12-RELEASE-2026-10-12.md). Live eight-angle pixel traveler, coordinated original copper/ink art, native instruments; owner artistic review remains required.
+
+P1.3 reconstruction is an undeployed review branch; see [review report](docs/REFERENCE-P13-RELEASE-2026-10-12.md). Native P1.2 remains the working version pending art acceptance.

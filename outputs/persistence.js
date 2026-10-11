@@ -203,6 +203,7 @@
     if(s.campFeedback!==undefined)requireValue(object(s.campFeedback)&&typeof s.campFeedback.text==='string'&&s.campFeedback.text.length<120&&nonnegative(s.campFeedback.until),"camp feedback");
     if (s.coins !== undefined) requireValue(nonnegative(s.coins), "coins");
     if(s.worldClock!==undefined)requireValue(root.AcreWorldClock?.valid(s.worldClock),'world clock');
+    if(s.homePondV1!==undefined)requireValue(object(s.homePondV1)&&s.homePondV1.version===1&&s.homePondV1.visited===true,'home pond geography');
     if(s.environmentMemoryV1!==undefined)requireValue(root.AcreGroundMemory?.valid(s.environmentMemoryV1),'ground memory');
     if(s.lifeDay!==undefined){const l=s.lifeDay;
       requireValue(object(l)&&l.version===1&&typeof l.enabled==='boolean'&&nonnegative(l.seconds)&&l.seconds<=1e12&&object(l.done)&&Object.keys(l.done).length<=80&&Object.entries(l.done).every(([k,v])=>/^\d+:(dawn|morning|afternoon|evening|night):[a-z]+$/.test(k)&&v===true)&&Number.isInteger(l.lastOuting)&&l.lastOuting>=-1,'home day');

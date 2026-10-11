@@ -1,0 +1,22 @@
+{
+ "version":1,
+ "status":"IMPLEMENTED_VISUAL_CONTRACT_WITH_EXISTING_TRANSACTION",
+ "units":"metres; Y up; source-world coordinates before projection",
+ "actor":"single owner s.appearance and gear IDs; view-only articulated joint groups",
+ "recipe":{
+  "id":"pond.fish.v1","verb":"fish","affordance":"fishable-water",
+  "requires":{"tool":"campKit.tools:rod","context":"campSite.water"},
+  "intent":"existing camp director; optional home day",
+  "approach":"existing AcreCampLayout route and campTask",
+  "phases":["prepare","cast","settle","wait","bite","reel","land","finish"],
+  "phaseClock":"AcreLifeDay.fishing(campTask.elapsed)",
+  "contacts":{"rightHand":"hand1 world socket","rod":"one hand-rooted pole; tip endpoint","float":"actual local pond surface; dip on bite","line":"rod tip to projected float","feet":"source-world camp station + rigid tangent"},
+  "transaction":"ONLY AcreCamp.act on existing completion; never renderer",
+  "interruption":"existing pause/finish/reload guards; no new inventory mutation",
+  "environment":"wind uniform, shoreline ripples; no weather gameplay modifier"
+ },
+ "memory":{"implemented":"16 transient footfall source-coordinate samples; dust and nearest-foot grass bend","coordinate":"viewer foot.x + terrainOrigin, foot.z","lifetimeSeconds":2,"persistence":"NONE; no save schema change","future":"versioned bounded geographic heat map; regrowth and material-paid stone upgrade require separate tests"},
+ "seasonHooks":{"implemented":["daylight and wind"],"proposed":["season calendar","snow accumulation","rain wetness","garden phenology"],"rule":"weather may parameterize valid recipes; never manufacture unsupported outcomes"},
+ "extensionRule":"Register a verb/affordance only with owned-tool/context gates, actual sockets, temporal phases, one legal transaction, visible result, interruption tests and bounded traces. Unsupported combinations rejected; no Cartesian-product feature count.",
+ "deferred":["NPCs","visitors","deliveries","wildlife ecology","pet spacecraft","persistent paths","thousands of interactions"]
+}

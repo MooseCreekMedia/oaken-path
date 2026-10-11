@@ -1,5 +1,8 @@
 # Implementation changelog
 
+## 2026-10-11 — P0.9 first beautiful minute
+Original transform-joint traveler with saved appearance/gear binding and hand-rooted tools; camera-independent facing and bed-aligned sleep. Full wheel range, measured large far traveler, textured woodland/soil, original Blender stump, wind grass/leaves, bounded footsteps and pond rings. Existing simulation/reward transactions unchanged. Twelve Node suites, hardware browser regressions and 65-second continuous native-size evidence. See docs/ART-P09-RELEASE-2026-10-11.md. Alpha, permanent environmental memory and seasons remain deferred; owner art acceptance pending.
+
 ## 2026-10-11 — P0.8 one day / zoom
 Rigid tangent anchoring, measured smooth zoom, real fishing contact phases, optional saved tool-gated home day, sustained sleep, source-distance local hike and same-home return. Existing models/licenses indexed for reuse. Eleven suites plus hardware browser/full-day evidence; native deployment proof in docs/ART-P08-RELEASE-2026-10-11.md. No alpha/system changes.
 

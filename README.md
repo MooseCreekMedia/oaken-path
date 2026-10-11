@@ -1,10 +1,10 @@
 # Oaken Path
 
-P0.8: continuous traveler zoom, rigid house/gear, purposeful fishing and optional 12-minute home day with a short local hike/return. See [P0.8 release evidence and limitations](docs/ART-P08-RELEASE-2026-10-11.md). Native source remains `outputs/`; ⚙ → ☷ → Home day enables the preview. Native alpha remains deferred.
+P0.9: original articulated traveler, full-range continuous zoom, richer woodland materials, GPU wind and bounded foot-contact responses. See [P0.9 evidence, performance and artistic limitations](docs/ART-P09-RELEASE-2026-10-11.md). Native source remains `outputs/`; save format and simulation are unchanged. Native alpha remains blocked; owner visual acceptance is pending.
 
 **Approved product vision:** a **tiny floating living diorama** inhabited by an autonomous but influenceable traveler; long-form expeditions/loot, gradually emerging personality and homestead, and lifelong cross-world history. It should feel like a small living Tamagotchi world-object on the desktop, not just a sideways road rendered in 3D.
 
-**Current software reality:** the living-diorama P0 implementation uses a bounded sculpted floating landform, grounded pixel traveler and three views of one Three.js scene. Owner art acceptance is still pending; no production lifelong-life simulator exists yet. The player tends equipment/progression while the traveler auto-explores/battles/camps. This is not yet a finished Steam game.
+**Current software reality:** the living-diorama P0 implementation uses a bounded sculpted floating landform, grounded articulated traveler and three views of one Three.js scene. Owner art acceptance is still pending; no production lifelong-life simulator exists yet. The player tends equipment/progression while the traveler auto-explores/battles/camps. This is not yet a finished Steam game.
 
 ## Run and test
 
@@ -24,7 +24,7 @@ Plain JavaScript simulation at 10 Hz with a locally bundled Three.js r180 WebGL2
 
 Use [current state](outputs/CURRENT-STATE.md), [specification](outputs/V1-SPEC.md) and [Cohesion 0.1 results](outputs/COHESION-0.1-RELEASE-CHECKS.md) for behavior, verification and limitations. [Journey authoring](outputs/JOURNEY-AUTHORING.md) describes original content packs. [Changelog](CHANGELOG.md) records completed changes. The historical visual report applies to its own build.
 
-**Start here:** [Controlling Product Manifest & Roadmap](docs/PRODUCT-MANIFEST-AND-ROADMAP.md) → [Design Bible v0.3](docs/OAKEN-PATH-DESIGN-BIBLE.md) → [Next owner-approved visual coding assignment](docs/NEXT-CODEX-ASSIGNMENT-LIVING-DIORAMA.md). These capture the completed travel/life/home/combat interviews and owner's rejection of the previous visually flat road-like presentation. Design intent is not deployed runtime evidence.
+**Start here:** [Controlling Product Manifest & Roadmap](docs/PRODUCT-MANIFEST-AND-ROADMAP.md) → [Design Bible v0.8](docs/OAKEN-PATH-DESIGN-BIBLE.md) → [P0.9 controlling assignment](docs/NEXT-CODEX-ASSIGNMENT-P09-FIRST-BEAUTIFUL-MINUTE-2026-10-11.md). These capture the completed travel/life/home/combat interviews and owner's rejection of the previous visually flat road-like presentation. Design intent is not deployed runtime evidence.
 
 ## Preservation and collaboration
 

@@ -103,3 +103,7 @@
 
 # P0.8 bounded optional day director.
 !/outputs/life-day.js
+
+# P0.9 original articulated visual rig and environmental response.
+!/outputs/traveler-rig.js
+!/outputs/environment-life.js

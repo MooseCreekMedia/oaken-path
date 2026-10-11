@@ -18,7 +18,7 @@
  `;
  function install(material,uniform){
   if(material.userData.acreProjection)return;material.userData.acreProjection=true;
-  material.onBeforeCompile=shader=>{shader.uniforms.acreCurve=uniform;shader.vertexShader=glsl+shader.vertexShader;
+  const previousCompile=material.onBeforeCompile,previousKey=material.customProgramCacheKey.bind(material);material.onBeforeCompile=shader=>{previousCompile.call(material,shader);shader.uniforms.acreCurve=uniform;shader.vertexShader=glsl+shader.vertexShader;
    shader.vertexShader=shader.vertexShader.replace('#include <project_vertex>',`vec4 acreSource=vec4(transformed,1.);
  #ifdef USE_INSTANCING
  acreSource=instanceMatrix*acreSource;
@@ -35,7 +35,7 @@
  vec3 acreT=normalize(cross(acreN,abs(acreN.y)>.9?vec3(1.,0.,0.):vec3(0.,1.,0.)));vec3 acreB=cross(acreN,acreT);
  vec3 acre0=acreProject(acreP);vec3 acreNT=acreProject(acreP+acreT*.005)-acre0;vec3 acreNB=acreProject(acreP+acreB*.005)-acre0;
  transformedNormal=normalize(mat3(viewMatrix)*cross(acreNT,acreNB));`);
-  };material.customProgramCacheKey=()=> 'acre-shared-projection-v1';
+  };material.customProgramCacheKey=()=> 'acre-shared-projection-v2:'+previousKey();
  }
  root.AcreWorldProjection={project,curvature,frame,install};if(typeof module!=='undefined')module.exports=root.AcreWorldProjection;
 })(globalThis);

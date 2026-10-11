@@ -1,5 +1,7 @@
 # Current state — 11 October 2026
 
+P0.9.1 supersedes the implementation status below: [asset-first release](../docs/ART-P091-RELEASE-2026-10-11.md). Actual skinned Blender-derived traveler, same authoritative simulation, saved appearance/owned gear, three geometry LODs and connected fishing shore. Engineering verification does not establish owner art acceptance. No new equipment definitions, save migration or native alpha work. Stop for visual review.
+
 P0.9 supersedes the historical visual status below. Current bounded implementation/evidence: [P0.9 release](../docs/ART-P09-RELEASE-2026-10-11.md). Original articulated traveler, source-grounded equipment, richer woodland, wind/contact responses, unchanged 10 Hz simulation/save schema. Native alpha and lasting seasons/path memory are NOT implemented. Earlier reports below describe their own builds.
 
 Cohesion 0.1 is deployed; see COHESION-0.1-RELEASE-CHECKS.md and its JSON evidence for the latest bounded changes. The preceding visual camp/animation pass is deployed at the existing oaken-path.html URL. This is a stronger idle-expedition prototype, not an accepted v1 or Steam release. Current evidence is VISUAL-PASS-RELEASE-CHECKS.md; ASSIGNMENT-RELEASE-CHECKS.md, POLISH-RELEASE-CHECKS.md and V1-RELEASE-CHECKS.md describe earlier builds.

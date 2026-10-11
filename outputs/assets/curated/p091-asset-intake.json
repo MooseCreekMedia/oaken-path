@@ -1,0 +1,68 @@
+{
+  "date": "2026-10-11",
+  "selected": "Quaternius Universal rig + Ranger outfit + six UAL2 clips",
+  "comparison": "Exactly two ecosystems; actual Blender imports and private 460x240 authoring renders. System G6 texture-node migration required. Quaternius selected for 65-bone fingered rig, compatible modular clothing and adaptable gait/upper-body clips. Neither is owner-art-accepted.",
+  "sources": [
+    {
+      "pack": "universal-base-characters",
+      "source": "https://quaternius.com/packs/universalbasecharacters.html",
+      "archiveSHA256": "fdbf1804c90dfc1ea03e992bff7da2dfd1a79318e13270a660180f9308455f40",
+      "archiveBytes": 128968391,
+      "archiveLicenseFile": "Universal Base Characters[Standard]/License_Standard.txt",
+      "archiveSays": "CC0 1.0",
+      "effectiveHandling": "GAME-EMBEDDED ONLY pending resolution of newer website QAL; NOT raw-public bucket"
+    },
+    {
+      "pack": "modular-character-outfits-fantasy",
+      "source": "https://quaternius.com/packs/modularcharacteroutfitsfantasy.html",
+      "archiveSHA256": "c3468b18871cc8c8f05ab14df7712baf22cb9f389cbd870babf130e595187f70",
+      "archiveBytes": 294347394,
+      "archiveLicenseFile": "Modular Character Outfits - Fantasy[Standard]/License_Standard.txt",
+      "archiveSays": "CC0 1.0",
+      "effectiveHandling": "GAME-EMBEDDED ONLY pending resolution of newer website QAL; NOT raw-public bucket"
+    },
+    {
+      "pack": "universal-animation-library-2",
+      "source": "https://quaternius.com/packs/universalanimationlibrary2.html",
+      "archiveSHA256": "4008ea208a604773a2b2177d965f0f5d3195498b5bf838c3f5785d68e95f2a68",
+      "archiveBytes": 18735003,
+      "archiveLicenseFile": "Universal Animation Library 2[Standard]/License.txt",
+      "archiveSays": "CC0 1.0",
+      "effectiveHandling": "GAME-EMBEDDED ONLY pending resolution of newer website QAL; NOT raw-public bucket"
+    },
+    {
+      "pack": "System G6 Modular RPG Characters",
+      "source": "https://opengameart.org/content/modular-rpg-characters",
+      "archiveSHA256": "ef53003c6b29798a634fb27a3f9fc3181a2c02b217689744f2944fc5fcc0fd99",
+      "archiveBytes": 16600670,
+      "license": "CC0 per author listing; archive README attribution notice consistent",
+      "lane": "RAW-OPEN CC0 candidate, not selected runtime",
+      "notes": "Blender 2.79 material migration needed; 43 bones, two examined idle/run clips; no new unrelated assets"
+    }
+  ],
+  "runtime": {
+    "file": "assets/hero/quaternius-traveler.glb",
+    "SHA256": "0656606ee064121cf666a96a0676e46c1ca1b38c0beca46217c43bbd6cc35610",
+    "lane": "GAME-EMBEDDED ONLY",
+    "status": "RUNTIME-STAGED pending final native acceptance",
+    "author": "Quaternius; adaptation Alder/Oaken Path",
+    "sourceProject": "private work/p091-intake/oaken-traveler.blend",
+    "exporter": "authoring/adapt-quaternius.py",
+    "bones": 65,
+    "geometryLODs": [
+      0.22,
+      0.55,
+      1
+    ],
+    "clips": [
+      "Idle_No_Loop",
+      "Walk_Carry_Loop",
+      "Sword_Regular_Combo",
+      "Farm_PlantSeed",
+      "Consume",
+      "LayToIdle"
+    ],
+    "fishing": "Original two-bone reach layer on sourced skeleton, NOT a stock fishing clip",
+    "ownership": "Saved appearance/outfit tint, owned hood only, owned outfit shoulder piece, existing item ID-driven weapon and backpack; no new item/stat minting. Unsupported headwear/bow/quiver variants remain backlog."
+  }
+}

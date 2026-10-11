@@ -32,3 +32,9 @@ For a byte-for-byte deployment checkpoint, inspect the private `preservation-*` 
 ## P0.9 checkpoint — 11 October 2026
 
 `art-p09-baseline-20261011` preserves source at `5b0b3f5`. Private `work/p09-preservation/` contains the pre-pass deployed outputs and 230-file validated manifest, logical native-before/pre-refresh/after JSON (0600), best-effort Profile 1 storage and settings/session copies, and Sunshine/KWin/unit copies under 0700. These are local-only, not GitHub disaster recovery. Do not replace live browser state during ordinary source rollback. See ART-P09-RELEASE-2026-10-11.md for the source-only comparison/rollback procedure.
+
+## P0.9.1 checkpoint — 11 October 2026
+
+`art-p091-baseline-20261011` preserves pre-pass source at `81659d1`. Private `work/p091-preservation/` holds the pre-pass deployed outputs, checksummed manifest, validated logical Profile 1 save and best-effort browser storage/settings, plus Sunshine/KWin/service snapshots under mode 0700. `work/p091-intake/` holds restricted authoring inputs and the editable adapted Blender project; it is not a public CC0 asset bucket. Source Git does not back up these directories.
+
+For source-only recovery, create a detached inspection worktree at that tag, compare the P0.9.1 release's changed paths, then deliberately revert only this pass's game source/assets as a new commit. Do not restore browser databases, change origin/profile, import old saves or replace projector configuration. Use the existing scoped one-window refresh helper only after confirming exactly one Acre window, then verify live progress and geometry. No rollback was performed by this pass.

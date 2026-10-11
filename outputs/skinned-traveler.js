@@ -1,0 +1,41 @@
+/* Quaternius adapted game-embedded avatar. Never owns simulation or save writes. */
+import {GLTFLoader} from './vendor/GLTFLoader.js';
+import {createTraveler as createFallback} from './traveler-rig.js';
+export function createTraveler(T,keep){
+ const fallback=createFallback(T,keep),root=new T.Group();root.add(fallback.root);let model=null,mixer=null,clips={},bones={},ready=false,error=null,disposed=false,current='',lod=1,owned=[],socketBone=null,lastStyle='',bind={};
+ const clock={value:0},detail={value:1},materials=[];let pack=null;
+ new GLTFLoader().load(new URL('./assets/hero/quaternius-traveler.glb',import.meta.url).href,g=>{
+  if(disposed)return;model=g.scene;root.add(model);model.name='SkinnedOakenTraveler';
+  const variants=new Map(),remove=[];const meshRows=n=>{const a=[];n.traverse(o=>{if(o.isMesh)a.push(o);});return a;};model.traverse(o=>{if(/^LOD[01]_/.test(o.name)){const key=o.name.slice(5);if(!variants.has(key))variants.set(key,[]);variants.get(key)[Number(o.name[3])]=meshRows(o).map(m=>m.geometry);remove.push(o);}});remove.forEach(o=>o.parent.remove(o));
+  for(const [key,rows]of variants){const n=model.getObjectByName(key);if(!n)continue;meshRows(n).forEach((o,i)=>{o.userData.role=key;o.userData.lods=[rows[0]?.[i]||o.geometry,rows[1]?.[i]||o.geometry,o.geometry];});}
+  model.traverse(o=>{if(o.isBone){bones[o.name]=o;bind[o.name]=o.quaternion.clone();}if(o.isMesh){o.frustumCulled=false;owned.push(o);o.userData.role ||=o.name;o.userData.lods||=[o.geometry,o.geometry,o.geometry];for(const old of [].concat(o.material)){const mat=new T.MeshPhongMaterial({map:old.map,normalMap:old.normalMap,specular:'#617b7c',shininess:14,color:'#ffffff',side:T.FrontSide});mat.name=old.name;mat.color.copy(old.color);const farColor={value:new T.Color(o.userData.role.includes('Hair')?'#4c3928':/Skin|Eyes/.test(o.userData.role)?'#c49c79':o.userData.role.includes('Feet')?'#533e2f':'#526653')};mat.userData.acreRigid=true;mat.userData.acreAvatar=true;mat.onBeforeCompile=shader=>{shader.uniforms.oakenDetail=detail;shader.uniforms.oakenFar=farColor;shader.fragmentShader='uniform float oakenDetail;uniform vec3 oakenFar;\n'+shader.fragmentShader;shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`#ifdef USE_MAP
+ vec4 texelColor=texture2D(map,vMapUv);diffuseColor*=mix(vec4(oakenFar,1.),texelColor,oakenDetail);
+ #endif`);shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>','outgoingLight=mix(outgoingLight,floor(outgoingLight*7.)/7.,.20);\n#include <opaque_fragment>');};mat.customProgramCacheKey=()=> 'oaken-faceted-skin-v1';if(mat.map){mat.map.magFilter=T.NearestFilter;mat.map.minFilter=T.LinearMipmapLinearFilter;}materials.push(mat);keep(mat);o.material=mat;}}});
+  const b=new T.Box3().setFromObject(model),h=b.max.y-b.min.y;model.scale.setScalar(1.3/h);model.position.y=-b.min.y*model.scale.x;
+  mixer=new T.AnimationMixer(model);clips=Object.fromEntries(g.animations.map(c=>[c.name,mixer.clipAction(c)]));socketBone=bones.hand_r;ready=true;fallback.root.visible=false;
+  pack=fallback.root.getObjectByName('pack')?.clone();if(pack&&bones.spine_03){bones.spine_03.add(pack);pack.position.set(0,.03,-.16/model.scale.x);pack.scale.setScalar(1/model.scale.x);}
+ },undefined,e=>{error=String(e.message||e);});
+ function reach(side,target,pole){
+  const u=bones['upperarm_'+side],f=bones['lowerarm_'+side],h=bones['hand_'+side];if(!u||!f||!h)return;
+  const a=u.getWorldPosition(new T.Vector3()),b=f.getWorldPosition(new T.Vector3()),c=h.getWorldPosition(new T.Vector3()),l=a.distanceTo(b),m=b.distanceTo(c),v=target.clone().sub(a),d=Math.max(.001,Math.min(v.length(),l+m-.001));v.normalize();const x=(l*l-m*m+d*d)/(2*d),y=Math.sqrt(Math.max(0,l*l-x*x)),p=pole.clone().sub(a);p.addScaledVector(v,-p.dot(v)).normalize();const elbow=a.clone().addScaledVector(v,x).addScaledVector(p,y);
+  function aim(bone,child,at){const start=bone.getWorldPosition(new T.Vector3()),dir=child.getWorldPosition(new T.Vector3()).sub(start).normalize(),next=at.clone().sub(start).normalize(),q=new T.Quaternion().setFromUnitVectors(dir,next).multiply(bone.getWorldQuaternion(new T.Quaternion()));bone.quaternion.copy(bone.parent.getWorldQuaternion(new T.Quaternion()).invert().multiply(q));root.updateMatrixWorld(true);}
+  aim(u,f,elbow);aim(f,h,target);
+ }
+ function update(p){fallback.update(p);if(!ready)return;const {pose,t,gear,appearance,worn,fish,span=5.2,calm}=p;lod=span>12?0:span>3?1:2;detail.value=Math.max(0,Math.min(1,(15-span)/9));clock.value=t;
+  const name=pose==='walk'?'Walk_Carry_Loop':pose==='attack'?'Sword_Regular_Combo':pose==='tend'?'Farm_PlantSeed':pose==='cook'?'Consume':'Idle_No_Loop';if(current!==name){Object.values(clips).forEach(a=>a.stop());current=name;clips[name]?.reset().play();}mixer.setTime(t%(clips[name]?.getClip().duration||2));
+  // Shared real skeleton with a small original action layer: elbows/hands reach toward the pond.
+  if(pose==='fish'){
+   root.updateMatrixWorld(true);const cast=fish?.stage==='cast',reel=fish?.stage==='reel';
+   for(const side of ['l','r']){const sign=side==='r'?-1:1,goal=root.localToWorld(new T.Vector3(sign*.14,cast?.99:.82,(cast?.16:.32)+(reel?Math.sin(t*8)*.035:0)));reach(side,goal,root.localToWorld(new T.Vector3(sign*.4,.55,.05)));}
+  }
+  if(pose==='fire'||pose==='rest'||pose==='sleep'){for(const side of ['l','r']){const thigh=bones['thigh_'+side],calf=bones['calf_'+side];if(thigh){thigh.quaternion.copy(bind[thigh.name]);thigh.rotateX(-1.2);}if(calf){calf.quaternion.copy(bind[calf.name]);calf.rotateX(1.35);}}model.position.y=-.3;}
+  else model.position.y=0;
+  if(pose==='sleep'){model.rotation.z=Math.PI/2;model.position.y=.18;model.position.x=.18;}else{model.rotation.z=0;model.position.x=0;}
+  if(bones.Head)bones.Head.scale.setScalar(1.55);
+  const sig=JSON.stringify([gear,appearance]);if(sig!==lastStyle){lastStyle=sig;for(const o of owned){const role=o.userData.role;let tint=/Hair|Eyebrows/.test(role)?appearance?.hair:role==='FaceSkin'?appearance?.skin:role.includes('Body')?gear?.outfit?.color:role.includes('Head_Hood')?gear?.head?.color:null;o.material.color.set(tint||'#ffffff');}}
+  for(const o of owned){const n=o.userData.role;o.geometry=o.userData.lods[lod]||o.userData.lods[2];o.visible=!n.startsWith('Icosphere');if(/Acc_Pauldron/.test(n))o.visible=!!gear?.outfit;if(/Head_Hood/.test(n))o.visible=!!gear?.head&&gear.head.visual==='hood';if(/Eyebrows|Hair_Beard|Belt_2/.test(n))o.visible=lod>0;}
+  if(pack)pack.visible=!!worn;
+  root.updateMatrixWorld(true);for(const o of owned)if(o.isSkinnedMesh)o.skeleton.update();
+ }
+ return {root,update,socket(){root.updateMatrixWorld(true);return ready?socketBone.getWorldPosition(new T.Vector3()):fallback.socket();},flash(on){for(const m of materials)m.emissive.set(on?'#362311':'#0b100d');},bounds:()=>new T.Box3().setFromObject(root),joints:()=>ready?Object.keys(bones):fallback.joints(),backSocket(){root.updateMatrixWorld(true);return ready?bones.spine_03.getWorldPosition(new T.Vector3()):root.localToWorld(new T.Vector3(0,.65,-.18));},metrics:()=>({ready,error,skinnedMeshes:owned.filter(o=>o.isSkinnedMesh).length,clip:current,lod,detail:detail.value}),dispose(){disposed=true;mixer?.stopAllAction();fallback.dispose();for(const o of owned){o.geometry.dispose();o.material.map?.dispose();}}};
+}

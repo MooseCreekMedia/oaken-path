@@ -107,3 +107,6 @@
 # P0.9 original articulated visual rig and environmental response.
 !/outputs/traveler-rig.js
 !/outputs/environment-life.js
+
+!outputs/skinned-traveler.js
+!outputs/shoreline.js

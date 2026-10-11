@@ -1,5 +1,8 @@
 # Implementation changelog
 
+## 2026-10-11 — P0.9.1 asset-first Blender lookdev
+Two actual rig candidates compared; selected Quaternius base/Ranger/UAL2 with conservative game-only license treatment. Adapted weighted rest frames in Blender, exported a 65-bone avatar with three geometry LODs and six clips, bound existing tools/equipment to real hands/spine, and connected the pond shore to an outlet waterfall. Thirteen Node suites, hardware browser regressions and 65-second continuous gameplay recording pass. No simulation, save-schema, service or transparent-host changes. Owner artistic review remains pending. See docs/ART-P091-RELEASE-2026-10-11.md.
+
 ## 2026-10-11 — P0.9 first beautiful minute
 Original transform-joint traveler with saved appearance/gear binding and hand-rooted tools; camera-independent facing and bed-aligned sleep. Full wheel range, measured large far traveler, textured woodland/soil, original Blender stump, wind grass/leaves, bounded footsteps and pond rings. Existing simulation/reward transactions unchanged. Twelve Node suites, hardware browser regressions and 65-second continuous native-size evidence. See docs/ART-P09-RELEASE-2026-10-11.md. Alpha, permanent environmental memory and seasons remain deferred; owner art acceptance pending.
 

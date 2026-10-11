@@ -1,6 +1,6 @@
 # Oaken Path
 
-P0.9: original articulated traveler, full-range continuous zoom, richer woodland materials, GPU wind and bounded foot-contact responses. See [P0.9 evidence, performance and artistic limitations](docs/ART-P09-RELEASE-2026-10-11.md). Native source remains `outputs/`; save format and simulation are unchanged. Native alpha remains blocked; owner visual acceptance is pending.
+P0.9.1: a real 65-bone skinned traveler, adapted Blender wardrobe/animation, three geometry detail levels, hand-bound tools and a connected pond/shore/waterfall. See [release evidence and limitations](docs/ART-P091-RELEASE-2026-10-11.md). One existing simulation/save remains authoritative. Native desktop alpha remains blocked; owner artistic acceptance is pending.
 
 **Approved product vision:** a **tiny floating living diorama** inhabited by an autonomous but influenceable traveler; long-form expeditions/loot, gradually emerging personality and homestead, and lifelong cross-world history. It should feel like a small living Tamagotchi world-object on the desktop, not just a sideways road rendered in 3D.
 
@@ -24,7 +24,7 @@ Plain JavaScript simulation at 10 Hz with a locally bundled Three.js r180 WebGL2
 
 Use [current state](outputs/CURRENT-STATE.md), [specification](outputs/V1-SPEC.md) and [Cohesion 0.1 results](outputs/COHESION-0.1-RELEASE-CHECKS.md) for behavior, verification and limitations. [Journey authoring](outputs/JOURNEY-AUTHORING.md) describes original content packs. [Changelog](CHANGELOG.md) records completed changes. The historical visual report applies to its own build.
 
-**Start here:** [Controlling Product Manifest & Roadmap](docs/PRODUCT-MANIFEST-AND-ROADMAP.md) → [Design Bible v0.8](docs/OAKEN-PATH-DESIGN-BIBLE.md) → [P0.9 controlling assignment](docs/NEXT-CODEX-ASSIGNMENT-P09-FIRST-BEAUTIFUL-MINUTE-2026-10-11.md). These capture the completed travel/life/home/combat interviews and owner's rejection of the previous visually flat road-like presentation. Design intent is not deployed runtime evidence.
+**Start here:** [Controlling Product Manifest & Roadmap](docs/PRODUCT-MANIFEST-AND-ROADMAP.md) → [Design Bible v0.9](docs/OAKEN-PATH-DESIGN-BIBLE.md) → [P0.9 controlling assignment](docs/NEXT-CODEX-ASSIGNMENT-P09-FIRST-BEAUTIFUL-MINUTE-2026-10-11.md). These capture the completed travel/life/home/combat interviews and owner's rejection of the previous visually flat road-like presentation. Design intent is not deployed runtime evidence.
 
 ## Preservation and collaboration
 
@@ -32,7 +32,7 @@ Read [recovery](docs/RECOVERY.md) and [implementation workflow](docs/WORKFLOW.md
 
 The private GitHub repository backs up source, not Chrome saves or the projector installation. Never expose it publicly without Jeff's authorization. Do not run broad cleanup, reset or force-push commands over another session's work.
 
-## NEXT — P0.9.1 ASSET-FIRST BLENDER ART REPLACEMENT
+## P0.9.1 — IMPLEMENTED; STOP FOR OWNER VISUAL REVIEW
 
 **P0.9 visual review received:** The game is technically delivered at acc5780, but owner says the art still looks like a dated primitive demo. Next solution is **source/compare two existing legally licensed skinned humanoids** (Quaternius universal base+fantasy modular outfits+animation library and/or OpenGameArt CC0 modular Blender RPG characters), choose one visually superior rig, actually adapt and integrate into Three; design pixel-treated faceted/glowing 2.5D appearance and proper gloves/gauntlets, armor, leggings/greaves/boots, weapons/bow/quiver where legitimate game items exist. Three real LOD levels: simplified far globe/hero yet bold silhouette at 0.7–1.0 globe, readable mid activity, detailed close hands/gear/body. Prove one seated/working activity with chair/tool linked through scroll and one artistically improved house interior/outhouse OR lake/waterfall/shore. These are distinct next gates, not an excuse to invent items or thousands of animations immediately.
 
@@ -42,7 +42,7 @@ The private GitHub repository backs up source, not Chrome saves or the projector
 
 **Owner verdict:** P0.8 is technically implemented (optional day, actual fishing, zoom/camera logic, local hike and return), but visual fidelity is still a very weak demo compared to reference photographs/concept art. P0.8.1 storybook-only fix was prepared but UNSENT; its GitHub issue #2 has been closed as superseded. Do not run both jobs.
 
-**COMPLETED HISTORICAL CODING BRIEF:** [P0.9 First Beautiful Minute](docs/NEXT-CODEX-ASSIGNMENT-P09-FIRST-BEAUTIFUL-MINUTE-2026-10-11.md), [Issue #3](https://github.com/MooseCreekMedia/oaken-path/issues/3) remains open until owner visual acceptance. Alder delivered source and native game at acc5780; see [P0.9 Release](docs/ART-P09-RELEASE-2026-10-11.md). 12 suites, fresh Moonlight receiver capture, original articulated traveler, improved woodland/foliage/feet/water and 0.766 far traveler:globe silhouette ratio. STILL NOT ARTISTICALLY ACCEPTED; no next implementation brief yet.
+**COMPLETED HISTORICAL CODING BRIEF:** [P0.9 First Beautiful Minute](docs/NEXT-CODEX-ASSIGNMENT-P09-FIRST-BEAUTIFUL-MINUTE-2026-10-11.md), [Issue #3](https://github.com/MooseCreekMedia/oaken-path/issues/3) remains open until owner visual acceptance. Alder delivered source and native game at acc5780; see [P0.9 Release](docs/ART-P09-RELEASE-2026-10-11.md). 12 suites, fresh Moonlight receiver capture, original articulated traveler, improved woodland/foliage/feet/water and 0.766 far traveler:globe silhouette ratio. STILL NOT ARTISTICALLY ACCEPTED; superseded by the bounded P0.9.1 implementation.
 
 **Visual gate:** at MAX distance traveler is nearly same on-screen height as the tiny grassy ball, physically appearing to stand on top. Every inner scroll grows him and reveals genuine body, pack, headgear, hands, weapon and actual action. Far→middle→close is one seamless same actor/task in one simulation, no rubbery A-frame; near character is main focus. Give the world convincing landscape, dense but readable natural textures/material, pond and ridge, deep soil/roots underside, convincing timber house/interior and camp life, animated wind grass/leaves and footstep/soil contact with actual shadow/light. Preserve fully functional previous game and show truly improved real native 460×240 footage, not glossy static mockup. Full seasons, snow/rain, persistent grass-wear→stone paths, action grammar, monkey spaceship and visits are FUTURE stages in Roadmap. True no-background alpha floating desktop is high priority final target but Qt redraw/click-through is still BLOCKED; no fake CSS alpha or second save owner.
 

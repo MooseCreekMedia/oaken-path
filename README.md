@@ -32,7 +32,10 @@ Read [recovery](docs/RECOVERY.md) and [implementation workflow](docs/WORKFLOW.md
 
 The private GitHub repository backs up source, not Chrome saves or the projector installation. Never expose it publicly without Jeff's authorization. Do not run broad cleanup, reset or force-push commands over another session's work.
 
-## Current pass — P0.8 One Day of Life, Rigid Zoom & World Beyond
+## NEXT VISUAL FIX — P0.8.1 Storybook Traveler Scale
+**P0.8 is delivered but its zoom is NOT visually approved.** Previous source reports 19.56px tall traveler in far globe GLANCE; the owner wants the traveler **nearly the same on-screen height as the visible orb**, standing on top, even at the farthest zoom. Every wheel step inward grows him much larger and reveals real detailed life/gear/action; close should be actor-centric. This intentionally uses magical storybook presentation scale, not strict realistic person/planet ratio. Preserve real actor/sim ID and rigid house/bed/tool contact. **NEXT**: [P0.8.1 controlling zoom correction](docs/NEXT-CODEX-ASSIGNMENT-P081-STORYBOOK-TRAVELER-ZOOM-2026-10-11.md), [GitHub issue #2](https://github.com/MooseCreekMedia/oaken-path/issues/2). Existing one-day loop/fishing/hike are delivered and remain untouched by this correction. Native game last restored to 460×240 at (350,470); Android receiver offline during last restoration, so host and Moonlight verification must be distinguished. No Qt transparency work or new engine.
+
+## Previous completed pass — P0.8 One Day of Life, Rigid Zoom & World Beyond
 
 **P0.7 delivered** at 577fb79: native 360° orbit, quieter collapsible brass/teal drawer, tool-anchored fishing/cooking, three Blender-adapted Kenney CC0 props, ten passing regression suites and existing Moonlight/projector/native-save continuity. **True native alpha floating world is still BLOCKED** by compositor trails and unverified desktop pointer pass-through; opt-in experiment remains disabled. CPU renderer p95 11.8ms at ~30fps in short normal-speed test.
 

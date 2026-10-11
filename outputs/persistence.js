@@ -198,7 +198,7 @@
     if(s.energy!==undefined)requireValue(nonnegative(s.energy)&&s.energy<=100,"energy");
     if(s.reducedMotion!==undefined)requireValue(typeof s.reducedMotion==='boolean',"motion preference");
     if(s.preparation!==undefined)requireValue(object(s.preparation)&&id(s.preparation.item)&&id(s.preparation.charges)&&s.preparation.charges<=3,"preparation");
-    if(s.campTask!=null){const t=s.campTask;requireValue(object(t)&&['arrive','move','work','finish'].includes(t.phase)&&['unpack','walk','rest','fire','roast','cook','sleep','maintain','weave','tend','fish','pet'].includes(t.action)&&nonnegative(t.elapsed)&&nonnegative(t.x)&&t.x<=460&&nonnegative(t.y)&&t.y<=180&&Array.isArray(t.path)&&t.path.length<=4&&t.path.every(p=>Array.isArray(p)&&p.length===2&&p.every(n=>nonnegative(n)&&n<=460)),"camp task");}
+    if(s.campTask!=null){const t=s.campTask;requireValue(object(t)&&['arrive','move','work','finish'].includes(t.phase)&&['unpack','walk','rest','fire','roast','cook','sleep','maintain','weave','tend','fish','pet','read'].includes(t.action)&&nonnegative(t.elapsed)&&nonnegative(t.x)&&t.x<=460&&nonnegative(t.y)&&t.y<=180&&Array.isArray(t.path)&&t.path.length<=4&&t.path.every(p=>Array.isArray(p)&&p.length===2&&p.every(n=>nonnegative(n)&&n<=460)),"camp task");}
     if(s.campTask?.workDuration!==undefined)requireValue(nonnegative(s.campTask.workDuration)&&s.campTask.workDuration>=12&&s.campTask.workDuration<=240,'activity commitment');
     if(s.campFeedback!==undefined)requireValue(object(s.campFeedback)&&typeof s.campFeedback.text==='string'&&s.campFeedback.text.length<120&&nonnegative(s.campFeedback.until),"camp feedback");
     if (s.coins !== undefined) requireValue(nonnegative(s.coins), "coins");

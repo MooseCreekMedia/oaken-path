@@ -42,3 +42,6 @@ For source-only recovery, create a detached inspection worktree at that tag, com
 ## P1.0 checkpoint — 11 October2026
 
 `world-p10-baseline-20261011` at`e62cede` preserves the prior runtime. Private`work/p10-preservation/` contains checksummed deployed source, logical native save, best-effort Profile1 storage/settings/sessions and Sunshine/KWin/unit configuration under0700. P1.0 keeps save version2 and adds optional version1`worldClock`/`environmentMemoryV1` fields; no inventory reset. Older source ignores these fields. For source-only recovery, inspect the tag and revert only the reviewed P1.0 source changes as a new commit, preserving current progress and profiles. Do not replace raw databases or import an old save to change visuals. Use the scoped one-window helper and verify settled460×240 geometry, native progress and receiver. See WORLD-P10-RELEASE-2026-10-11.md.
+
+## P1.1 checkpoint — 12 October2026
+Baseline tag demo-p11-baseline-20261012 =7649821. Private work/p11-preservation contains253 hashed baseline files, logical native save and best-effort Profile1/environment copies under0700/0600. Source-only rollback must account for the new valid read camp task: older source needs that one action normalized to rest, not an old inventory/save restore. See DEMO-P11-RELEASE-2026-10-12.md. Never replace live profile files or projector configuration.

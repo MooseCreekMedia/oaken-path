@@ -10,9 +10,12 @@ export function createTraveler(T,keep){
   for(const [key,rows]of variants){const n=model.getObjectByName(key);if(!n)continue;meshRows(n).forEach((o,i)=>{o.userData.role=key;o.userData.lods=[rows[0]?.[i]||o.geometry,rows[1]?.[i]||o.geometry,o.geometry];});}
   model.traverse(o=>{if(o.isBone){bones[o.name]=o;bind[o.name]=o.quaternion.clone();}if(o.isMesh){o.frustumCulled=false;owned.push(o);o.userData.role ||=o.name;o.userData.lods||=[o.geometry,o.geometry,o.geometry];for(const old of [].concat(o.material)){const mat=new T.MeshPhongMaterial({map:old.map,normalMap:old.normalMap,specular:'#617b7c',shininess:14,color:'#ffffff',side:T.FrontSide});mat.name=old.name;mat.color.copy(old.color);const farColor={value:new T.Color(o.userData.role.includes('Hair')?'#4c3928':/Skin|Eyes/.test(o.userData.role)?'#c49c79':o.userData.role.includes('Feet')?'#533e2f':'#526653')};mat.userData.acreRigid=true;mat.userData.acreAvatar=true;mat.onBeforeCompile=shader=>{shader.uniforms.oakenDetail=detail;shader.uniforms.oakenFar=farColor;shader.fragmentShader='uniform float oakenDetail;uniform vec3 oakenFar;\n'+shader.fragmentShader;shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`#ifdef USE_MAP
  vec4 texelColor=texture2D(map,vMapUv);diffuseColor*=mix(vec4(oakenFar,1.),texelColor,oakenDetail);
- #endif`);shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>','outgoingLight=mix(outgoingLight,floor(outgoingLight*7.)/7.,.20);\n#include <opaque_fragment>');};mat.customProgramCacheKey=()=> 'oaken-faceted-skin-v1';if(mat.map){mat.map.magFilter=T.NearestFilter;mat.map.minFilter=T.LinearMipmapLinearFilter;}materials.push(mat);keep(mat);o.material=mat;}}});
-  const b=new T.Box3().setFromObject(model),h=b.max.y-b.min.y;model.scale.setScalar(1.3/h);model.position.y=-b.min.y*model.scale.x;
-  mixer=new T.AnimationMixer(model);clips=Object.fromEntries(g.animations.map(c=>[c.name,mixer.clipAction(c)]));socketBone=bones.hand_r;ready=true;fallback.root.visible=false;
+ #endif`);shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>','outgoingLight=mix(outgoingLight,floor(outgoingLight*5.)/5.,.65);\n#include <opaque_fragment>');};mat.customProgramCacheKey=()=> 'oaken-faceted-skin-v1';if(mat.map){mat.map.magFilter=T.NearestFilter;mat.map.minFilter=T.LinearMipmapLinearFilter;}materials.push(mat);keep(mat);o.material=mat;}}});
+  mixer=new T.AnimationMixer(model);clips=Object.fromEntries(g.animations.map(c=>[c.name,mixer.clipAction(c)]));
+  // Bind-pose bounds include imported authoring offsets; calibrate the actual animated rig.
+  clips.Idle_No_Loop?.reset().play();mixer.setTime(0);root.updateMatrixWorld(true);
+  const head=root.worldToLocal(bones.Head.getWorldPosition(new T.Vector3())),pelvis=root.worldToLocal(bones.pelvis.getWorldPosition(new T.Vector3())),torso=head.distanceTo(pelvis);model.scale.setScalar(.50/torso);model.position.y=0;
+  socketBone=bones.hand_r;ready=true;fallback.root.visible=false;
   pack=fallback.root.getObjectByName('pack')?.clone();if(pack&&bones.spine_03){bones.spine_03.add(pack);pack.position.set(0,.03,-.16/model.scale.x);pack.scale.setScalar(1/model.scale.x);}
  },undefined,e=>{error=String(e.message||e);});
  function reach(side,target,pole,leg=false){
@@ -28,13 +31,21 @@ export function createTraveler(T,keep){
    root.updateMatrixWorld(true);const cast=fish?.stage==='cast',reel=fish?.stage==='reel';
    for(const side of ['l','r']){const sign=side==='r'?-1:1,goal=root.localToWorld(new T.Vector3(sign*.14,cast?.99:.82,(cast?.16:.32)+(reel?Math.sin(t*8)*.035:0)));reach(side,goal,root.localToWorld(new T.Vector3(sign*.4,.55,.05)));}
   }
-  const seated=p.seat!==false&&['fire','rest','pet','roast','sit','rise'].includes(pose);const sitWeight=!seated?0:pose==='sit'?Math.min(1,t/.65):pose==='rise'?Math.max(0,1-t/.8):1;
+  const seated=p.seat!==false&&['fire','rest','read','pet','roast','sit','rise'].includes(pose);const sitWeight=!seated?0:pose==='sit'?Math.min(1,t/.65):pose==='rise'?Math.max(0,1-t/.8):1;
   if(seated||pose==='sleep'){for(const side of ['l','r']){const thigh=bones['thigh_'+side],calf=bones['calf_'+side];if(thigh){thigh.quaternion.copy(bind[thigh.name]);thigh.rotateX(-1.2*(pose==='sleep'?1:sitWeight));}if(calf){calf.quaternion.copy(bind[calf.name]);calf.rotateX(1.35*(pose==='sleep'?1:sitWeight));}}model.position.y=-.3;}
   else model.position.y=0;
   if(pose==='sleep'){model.rotation.z=Math.PI/2;model.position.y=.18;model.position.x=.18;}else{model.rotation.z=0;model.position.x=0;}
   if(bones.Head)bones.Head.scale.setScalar(1.55);
   seatError=null;if(seated&&bones.pelvis){root.updateMatrixWorld(true);const pelvis=root.worldToLocal(bones.pelvis.getWorldPosition(new T.Vector3()));const target=.42+.065;model.position.y+= (target-pelvis.y)*sitWeight;root.updateMatrixWorld(true);seatError=Math.abs(root.worldToLocal(bones.pelvis.getWorldPosition(new T.Vector3())).y-target);if(sitWeight>.99)for(const side of ['l','r']){const sign=side==='r'?-1:1;reach(side,root.localToWorld(new T.Vector3(sign*.10,.06,.28)),root.localToWorld(new T.Vector3(sign*.13,.38,.56)),true);}}
 
+  // Original activity overlay on the existing rig: both hands meet the same physical prop.
+  if(['cook','fire','roast','maintain','weave','read','pet'].includes(pose)){
+   root.updateMatrixWorld(true);
+   for(const side of ['l','r']){const sign=side==='r'?-1:1,reading=pose==='read',stir=pose==='cook'||pose==='fire'||pose==='roast',phase=calm?0:Math.sin(t*(stir?2.3:1.1));
+    const goal=root.localToWorld(new T.Vector3(sign*(reading?.16:.15)+(side==='r'&&stir?phase*.035:0),reading?.66:pose==='pet'?.53:.79,reading?.28:stir?.37:.23));
+    reach(side,goal,root.localToWorld(new T.Vector3(sign*.42,.5,.05)));
+   }
+  }
   const sig=JSON.stringify([gear,appearance]);if(sig!==lastStyle){lastStyle=sig;for(const o of owned){const role=o.userData.role;let tint=/Hair|Eyebrows/.test(role)?appearance?.hair:role==='FaceSkin'?appearance?.skin:/Body$|Arms$/.test(role)?(gear?.outfit?.color||'#568b81'):role.includes('Legs')?'#455c5d':role.includes('Feet')?'#74503b':role.includes('Head_Hood')?gear?.head?.color:null;o.material.color.set(tint||'#ffffff');if(role==='FaceSkin'||/Hair|Eyebrows|Body$|Arms$|Legs|Feet/.test(role)){o.material.map=null;o.material.needsUpdate=true;}}}
   for(const o of owned){const n=o.userData.role;o.geometry=o.userData.lods[lod]||o.userData.lods[2];o.visible=!n.startsWith('Icosphere');if(/Arms_Bracer/.test(n))o.visible=!!gear?.outfit;if(/Acc_Pauldron/.test(n))o.visible=!!gear?.outfit;if(/Head_Hood/.test(n))o.visible=!!gear?.head&&gear.head.visual==='hood';if(/Eyebrows|Hair_Beard|Belt_2/.test(n))o.visible=lod>0;}
   if(pack)pack.visible=!!worn;

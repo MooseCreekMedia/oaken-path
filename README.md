@@ -1,3 +1,5 @@
+P1.1 integrated demo-forward pass: [release and limitations](docs/DEMO-P11-RELEASE-2026-10-12.md). See the live game at http://127.0.0.1:6090/oaken-path.html; field instruments give direct pack/camp/journey/view access.
+
 # Oaken Path
 
 P1.0 adds source-world planted-step terrain memory, a reversible365-day calendar, independent real-date holiday hooks and a small interaction registry. Corrects the native legacy Moss charm/skin/clothing mapping and rest seat contact. See [P1.0 verification and limitations](docs/WORLD-P10-RELEASE-2026-10-11.md). One simulation/save owner remains; no new assets or alpha-host work. Stop for owner visual review.

@@ -646,3 +646,18 @@ function showInstruments(open){document.body.classList.toggle('instruments-open'
 instruments.onclick=()=>showInstruments(!document.body.classList.contains('instruments-open'));
 $('dangerCue').onclick=()=>$('travelerHUD').click();
 addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='Escape'){closePanels();showInstruments(false);}else if(e.key.toLowerCase()==='i'){showInstruments(!document.body.classList.contains('instruments-open'));}else if(e.key.toLowerCase()==='b'){$('gear').click();}else if(e.key.toLowerCase()==='j'){$('portals').click();}else if(e.key.toLowerCase()==='h'){$('travelerHUD').click();}});
+
+// Field instruments are view/access controls, never a second task/reward loop.
+for(const [button,target] of Object.entries({quickPack:'gear',quickRoad:'journey',quickCamp:'camp',quickView:'camera',quickCenter:'center',buildBadge:'gear',intentBadge:'travelerHUD'}))$(button).onclick=()=>$(target).click();
+function fieldInstruments(){
+ const camping=mode==='camp'||mode==='home'||run().state==='packing',p=camping?AcreCamp.presentation(s):null;
+ const outing=s.lifeDay?.outing,stage=journey?.stages?.[run().stage]||{};
+ $('intentLabel').textContent=outing?(outing.returning?'Walking home':'Exploring nearby'):p?.label||($('activity').textContent||'Following the road');
+ const reason=outing?'Return to this same home':p?.reason||('Waypoint '+((run().cursor||0)+1)+' · '+(stage.name||journey?.title||'Expedition'));
+ $('intentReason').textContent=reason;
+ $('intentBadge').style.setProperty('--work',Math.round((p?.progress||0)*100)+'%');
+ const item=relic(),g=$('buildIcon').getContext('2d');if(g?.clearRect){g.clearRect(0,0,64,64);if(item)AcreRenderer.icon(g,item);}
+ $('buildBadge').title=(item?.name||'Equipped relic')+' · open pack';
+ $('intentBadge').title=reason+' · energy '+Math.round(s.energy)+'/100 · health '+Math.round(s.hp)+'/100';
+}
+setInterval(fieldInstruments,1000);fieldInstruments();

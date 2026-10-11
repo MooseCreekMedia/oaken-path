@@ -114,3 +114,5 @@
 !/outputs/world-clock.js
 !/outputs/ground-memory.js
 !/outputs/interactions.js
+
+!outputs/living-atmosphere.js

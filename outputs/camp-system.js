@@ -2,7 +2,7 @@
 (function(root){
  const tools=['flint','bedroll','rod','pot','lamp'];
  const archetypes={flint:'camp-flint',bedroll:'bedroll-harness',rod:'fishing-kit',pot:'cookpot-carrier',lamp:'starglass-staff'};
- const fallback={entrance:[92,156],rest:[151,157],fire:[199,157],roast:[199,157],cook:[211,153],sleep:[60,153],maintain:[291,153],weave:[291,153],tend:[372,155],fish:[352,124],pet:[170,158]};
+ const fallback={entrance:[92,156],rest:[151,157],fire:[199,157],roast:[199,157],cook:[211,153],sleep:[60,153],maintain:[291,153],weave:[291,153],tend:[372,155],fish:[352,124],pet:[170,158],read:[151,157]};
  const point=a=>(root.AcreCampLayout?.point(a)||fallback[a]||fallback.rest).slice();
  function init(s){
   s.campKit??={tools:s.kills>=20?['flint']:[],skills:{fishing:0,cooking:0},fish:0,meals:0};
@@ -19,7 +19,7 @@
   if(has('bedroll')&&k.skills.cooking>=20&&!k.quilt&&s.wood>=3&&s.materials.scrap>=2)return 'weave';
   if(!s.preparation.charges&&s.materials.scrap>0&&s.bag.some(i=>i.id===s.equipped))return 'maintain';
   if(has('flint')&&!has('pot')&&s.food>2&&s.energy<98)return 'roast';
-  return ['pet',has('flint')?'fire':'rest','rest'][Math.floor(seconds/12)%3];
+  const calm=has('flint')?['fire','read','pet','rest']:['read','pet','rest'];return calm[(calm.indexOf(s.campTask?.action)+1)%calm.length];
  }
  function act(s,action){const k=init(s);if(root.AcreInteractions?.definitions[action]&&!root.AcreInteractions.eligible(s,action))return null;
   if(action==='fish'&&k.tools.includes('rod')&&s.campSite?.water&&k.fish<5){k.fish=Math.min(5,k.fish+1+Math.min(2,Math.floor(k.skills.fishing/100)));k.skills.fishing+=5;return 'Fish +1 · fishing +5 XP';}
@@ -30,8 +30,8 @@
   if(action==='weave'&&!k.quilt&&k.tools.includes('bedroll')&&k.skills.cooking>=20&&s.wood>=3&&s.materials.scrap>=2){s.wood-=3;s.materials.scrap-=2;k.quilt=true;return 'Field quilt · better energy recovery';}
   return null;
  }
- const activities={rest:['Rest','Recover energy'],sleep:['Sleep','Recover energy in bedding'],cook:['Cook','Prepare a meal for the road'],fish:['Fish','Store fish and practice fishing'],roast:['Roast','Use a ration for warmth and recovery'],tend:['Harvest','Gather ripe food and practice gardening'],maintain:['Prepare gear','Spend scrap for three prepared encounters'],weave:['Stitch quilt','Improve bedding with wood and scrap'],fire:['Tend fire','Rest beside the fire'],pet:['Companion time','Rest with the companion'],unpack:['Unpack','Prepare the resting place']};
- function duration(action){return ['rest','sleep','fire','pet'].includes(action)?24:12;}
+ const activities={read:['Read journal','Review the road and recover energy'],rest:['Rest','Recover energy'],sleep:['Sleep','Recover energy in bedding'],cook:['Cook','Prepare a meal for the road'],fish:['Fish','Store fish and practice fishing'],roast:['Roast','Use a ration for warmth and recovery'],tend:['Harvest','Gather ripe food and practice gardening'],maintain:['Prepare gear','Spend scrap for three prepared encounters'],weave:['Stitch quilt','Improve bedding with wood and scrap'],fire:['Tend fire','Rest beside the fire'],pet:['Companion time','Rest with the companion'],unpack:['Unpack','Prepare the resting place']};
+ function duration(action){return ['rest','sleep','fire','pet','read'].includes(action)?24:12;}
  function presentation(s){const task=s.campTask,action=task?.action||s.campAction||'rest',entry=activities[action]||activities.rest;
   if(s.phase==='packing')return {label:task?.phase==='finish'?'Getting up':task?.phase==='move'?'Return to pack':'Pack camp',reason:'Put away camp and continue the road',progress:task?.phase==='work'?Math.min(1,(s.timer||0)/4):0};
   const elapsed=task?.elapsed||0,phase=task?.phase;
@@ -52,12 +52,12 @@
    const target=task.path[0];s.campAction=target&&target[0]<task.x?'walkLeft':'walk';if(!target){task.phase='work';task.elapsed=0;}else{const dx=target[0]-task.x,dy=target[1]-task.y,d=Math.hypot(dx,dy),step=34*dt;if(d<=step){task.x=target[0];task.y=target[1];task.path.shift();}else{task.x+=dx/d*step;task.y+=dy/d*step;}}
   }else if(task.phase==='work'){
    if(task.workDuration===undefined)task.workDuration=task.action==='sleep'&&s.lifeDay?.enabled&&root.AcreLifeDay.phase(s)==='night'?Math.max(24,Math.min(240,((5-root.AcreLifeDay.hour(s)+24)%24)*30)):duration(task.action);
-   const seated=['rest','fire','roast','pet','sleep'].includes(task.action);
+   const seated=['rest','read','fire','roast','pet','sleep'].includes(task.action);
    s.campAction=task.elapsed<1.3?(seated?(task.elapsed<.65?'sit':task.action==='sleep'?'unpack':task.action):'unpack'):task.action;
-   const relaxing=['sleep','rest','pet','fire'].includes(task.action);
+   const relaxing=['sleep','rest','pet','fire','read'].includes(task.action);
    s.energy=Math.max(0,Math.min(100,s.energy+dt*(relaxing?(task.action==='sleep'?2.8:2.2)*(s.campKit.quilt?1.15:1):-.12)));
    if(task.elapsed>=task.workDuration){const result=act(s,task.action);root.AcreLifeDay?.completed(s,task.action);if(result)s.campFeedback={text:result,until:s.t+4};task.phase='finish';task.elapsed=0;}
-  }else{ s.campAction=['rest','sleep','fire','pet','roast'].includes(task.action)?'rise':'turn';if(task.elapsed>=.8)startMove(s,task,seconds); }
+  }else{ s.campAction=['rest','read','sleep','fire','pet','roast'].includes(task.action)?'rise':'turn';if(task.elapsed>=.8)startMove(s,task,seconds); }
   return task.phase==='finish';
  }
  function consume(s){const k=init(s);if(k.meals>0&&s.hp<85){k.meals--;s.hp=Math.min(100,s.hp+15+Math.floor(k.skills.cooking/50));}}

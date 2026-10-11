@@ -853,6 +853,7 @@
     rect(g, x - 5, y - 8 + b, 11, 2, p.color || "#88b8a5");
     rect(g, x + 5, y - 6, 7, 3, "#b18c5c");
     rect(g, x + 10, y - 10, 2, 5, "#b18c5c");
+    if(p.behavior){const f=Math.sin(t*7),c=p.kind==='fox'?'#c0854e':'#a67a50';rect(g,x-7,y-8,3,4+(p.behavior==='inspect'?1:Math.round(f*2)),c);rect(g,x+6,y-8,3,4-Math.round(f*2),c);rect(g,x-4,y-2,3,3,c);rect(g,x+3,y-2,3,3,c);if(p.behavior==='inspect'){rect(g,x+8,y-12,4,1,'#e0c491');rect(g,x+11,y-15,3,3,'#b4dcd5');} }
     if (p.hat === "leaf") {rect(g,x-5,y-24,10,5,"#83b671");rect(g,x,y-27,5,5,"#b3cc82");}
     if (p.hat && p.hat !== "none")
       rect(g, x - 7, y - 19 + b, 15, 3, p.hat === "crown" ? GOLD : "#77998b");

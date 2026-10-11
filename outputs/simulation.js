@@ -52,7 +52,7 @@ function tickGameplay(dt) {
     const task=s.campTask;
     if(task?.phase==='finish'){
       s.timer=0;r.timer=0;task.elapsed+=dt;
-      s.campAction=['rest','sleep','fire','pet','roast'].includes(task.action)?'rise':'turn';
+      s.campAction=['rest','read','sleep','fire','pet','roast'].includes(task.action)?'rise':'turn';
       if(task.elapsed>=.8){task.phase='move';task.elapsed=0;}
       return;
     }

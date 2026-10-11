@@ -1,3 +1,5 @@
+P1.1 integrated home-life source pass; release docs/DEMO-P11-RELEASE-2026-10-12.md records tested/deployed status and limitations. Single original simulation/native save remains authoritative.
+
 # Current state — 11 October 2026
 
 P1.0 supersedes the implementation status below: [world rules release](../docs/WORLD-P10-RELEASE-2026-10-11.md). Source-world saved walking wear, fictional calendar and real-date hooks, contact/identity corrections and small truthful interaction registry are implemented. Full seasonal visuals, generalized collision/navigation, visitors and native desktop alpha remain incomplete. Engineering verification is not owner acceptance; stop for review.

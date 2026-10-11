@@ -1,0 +1,121 @@
+{
+  "schema": "oaken-asset-research-v1",
+  "status": "RESEARCH_ONLY_NO_FILES_DOWNLOADED",
+  "date": "2026-10-11",
+  "declaration": "Design Studio research index, not imported, licensed, packaged, game-ready or published. Alder must verify actual downloaded archive and rights before changing to LICENSE_VERIFIED.",
+  "lanes": {
+    "OPEN_CC0": "CC0 confirmed for actual archive: potentially redistributable as raw file with provenance",
+    "GAME_ONLY": "Permitted inside product, no raw asset pack distribution",
+    "UNRESOLVED": "Conflicting/stale pack vs current terms or rights not actually checked: no publishing or committing third-party raw files"
+  },
+  "candidates": [
+    {
+      "id": "oga-systemg6-modular-rpg-characters",
+      "name": "Modular RPG Characters",
+      "author": "System G6 (Qoma)",
+      "url": "https://opengameart.org/content/modular-rpg-characters",
+      "format": "BLEND in 7z",
+      "claimedLicense": "CC0",
+      "rightsLane": "OPEN_CC0_CANDIDATE_VERIFY_ARCHIVE",
+      "scope": "2 modular characters; ~45 clips each; weapons, socket and older Blender IK files",
+      "priority": 1
+    },
+    {
+      "id": "quaternius-universal-base-characters",
+      "name": "Universal Base Characters",
+      "author": "Quaternius",
+      "url": "https://quaternius.com/packs/universalbasecharacters.html",
+      "format": "glTF/FBX; source BLEND may be paid",
+      "claimedLicense": "Pack page CC0; general 2026 QAL conflicts for new acquisition",
+      "rightsLane": "UNRESOLVED",
+      "scope": "6 rigged humanoids, ~20 hairstyles, ~13k tris",
+      "priority": 1
+    },
+    {
+      "id": "quaternius-fantasy-modular-outfits",
+      "name": "Modular Character Outfits - Fantasy",
+      "author": "Quaternius",
+      "url": "https://quaternius.com/packs/modularcharacteroutfitsfantasy.html",
+      "format": "glTF/FBX; BLEND paid/source dependent",
+      "claimedLicense": "Pack page CC0; general QAL 2026 conflicts for raw redistribution",
+      "rightsLane": "UNRESOLVED",
+      "scope": "12 outfits/62 parts for Universal Base rig, inspect for bracers/greaves/boots slots",
+      "priority": 1
+    },
+    {
+      "id": "quaternius-universal-animation-2",
+      "name": "Universal Animation Library 2",
+      "author": "Quaternius",
+      "url": "https://quaternius.com/packs/universalanimationlibrary2.html",
+      "format": "FBX/GLB; BLEND source may be paid",
+      "claimedLicense": "Pack page CC0; general QAL 2026 conflicts for raw redistribution",
+      "rightsLane": "UNRESOLVED",
+      "scope": "130+ clips, fishing/farming/combat",
+      "priority": 1
+    },
+    {
+      "id": "quaternius-stylized-nature-megakit",
+      "name": "Stylized Nature MegaKit",
+      "author": "Quaternius",
+      "url": "https://quaternius.com/packs/stylizednaturemegakit.html",
+      "format": "glTF/FBX; BLEND source tier dependent",
+      "claimedLicense": "Pack page CC0; general QAL 2026 conflicts for raw redistribution",
+      "rightsLane": "UNRESOLVED",
+      "scope": "116 trees/flowers/rocks/grass, select 4-8 harmonious objects only",
+      "priority": 2
+    },
+    {
+      "id": "kenney-nature-kit",
+      "name": "Nature Kit",
+      "author": "Kenney",
+      "url": "https://kenney.nl/assets/nature-kit",
+      "format": "3D FBX/OBJ/GLB check archive",
+      "claimedLicense": "CC0 listed on official pack",
+      "rightsLane": "OPEN_CC0_CANDIDATE_VERIFY_ARCHIVE",
+      "scope": "330 nature pieces; low poly, use selectively far LOD/authoring",
+      "priority": 2
+    },
+    {
+      "id": "polyhaven-materials",
+      "name": "Poly Haven CC0 Materials",
+      "author": "Poly Haven",
+      "url": "https://polyhaven.com/",
+      "format": "PBR texture image/HDRI/BLEND verify individually",
+      "claimedLicense": "Official assets CC0",
+      "rightsLane": "OPEN_CC0_CANDIDATE_VERIFY_ARCHIVE",
+      "scope": "Wood, rock, moss, water/lighting lookdev; produce reduced 512-1024 textures for WebGL2",
+      "priority": 2
+    },
+    {
+      "id": "kenney-fantasy-town-kit",
+      "name": "Fantasy Town Kit",
+      "author": "Kenney",
+      "url": "https://kenney.nl/assets/fantasy-town-kit",
+      "format": "FBX/OBJ/glTF verify archive",
+      "claimedLicense": "CC0",
+      "rightsLane": "OPEN_CC0_CANDIDATE_VERIFY_ARCHIVE",
+      "scope": "Modular architecture/backdrop reference; may feel too simple at close",
+      "priority": 3
+    },
+    {
+      "id": "mixamo-optional",
+      "name": "Mixamo Humanoid Clips",
+      "author": "Adobe",
+      "url": "https://helpx.adobe.com/creative-cloud/faq/mixamo-faq.html",
+      "format": "FBX humanoid",
+      "claimedLicense": "Commercial-game permitted; raw distribution restricted",
+      "rightsLane": "GAME_ONLY",
+      "scope": "Fallback retarget locomotion/sit/fish, does not belong in public raw asset bucket",
+      "priority": 3
+    }
+  ],
+  "checksToPromote": [
+    "snapshot exact license terms and full ZIP LICENSE from downloaded file",
+    "download URL and SHA-256",
+    "legal standalone raw redistribution vs game-only flag",
+    "successful Blender import+armature/skinning inspection",
+    "clip/pose retarget, weapon/hand/seat sockets",
+    "triangles/materials/textures/gpu memory",
+    "native 460x240 aesthetic approval"
+  ]
+}

@@ -658,6 +658,10 @@ function fieldInstruments(){
  $('intentBadge').style.setProperty('--work',Math.round((p?.progress||0)*100)+'%');
  const item=relic(),g=$('buildIcon').getContext('2d');if(g?.clearRect){g.clearRect(0,0,64,64);if(item)AcreRenderer.icon(g,item);}
  $('buildBadge').title=(item?.name||'Equipped relic')+' · open pack';
+ $('fieldHealth').style.width=Math.max(0,Math.min(100,s.hp))+'%';$('fieldEnergy').style.width=Math.max(0,Math.min(100,s.energy))+'%';$('fieldVitals').setAttribute('aria-label','Health '+Math.round(s.hp)+' of 100; energy '+Math.round(s.energy)+' of 100');
  $('intentBadge').title=reason+' · energy '+Math.round(s.energy)+'/100 · health '+Math.round(s.hp)+'/100';
 }
 setInterval(fieldInstruments,1000);fieldInstruments();
+
+// Original single-stroke instrument glyphs; IDs, names and existing handlers stay intact.
+for(const [id,path]of Object.entries({quickPack:'M5 8V5h10v3M4 8h12v11H4ZM8 11h4v4H8Z',quickRoad:'M3 16l4-7 4 4 6-9M12 4h5v5',quickCamp:'M2 18L10 3l8 15ZM7 18l3-6 3 6',quickView:'M2 11q8-11 16 0-8 11-16 0ZM10 8a3 3 0 1 0 0 6 3 3 0 1 0 0-6',quickCenter:'M10 2v5m0 6v5M2 10h5m6 0h5M6 6h8v8H6Z'}))$(id).innerHTML='<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="'+path+'"/></svg>';

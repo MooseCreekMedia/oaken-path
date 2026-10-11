@@ -64,3 +64,6 @@ P0.6: original Blender-authored functional A-frame/sword, shared experimental cu
 
 ## P0.7 — 2026-10-11
 View-only orbit, quiet hinged instruments, grounded fishing/cooking, three curated CC0 Blender props. Native alpha remains experimental and disabled. See docs/ART-P07-RELEASE-2026-10-11.md for proof and recovery.
+
+## P1.2 —12 October2026
+Original live pixel-impostor presentation, coordinated haunted greenhouse/woodland materials and mechanical fittings, original field glyphs and actual compact vitals. Simulation/catalog/save ownership unchanged. See ART-P12 release for verification and incomplete art.

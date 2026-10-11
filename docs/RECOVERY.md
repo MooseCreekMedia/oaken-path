@@ -45,3 +45,6 @@ For source-only recovery, create a detached inspection worktree at that tag, com
 
 ## P1.1 checkpoint — 12 October2026
 Baseline tag demo-p11-baseline-20261012 =7649821. Private work/p11-preservation contains253 hashed baseline files, logical native save and best-effort Profile1/environment copies under0700/0600. Source-only rollback must account for the new valid read camp task: older source needs that one action normalized to rest, not an old inventory/save restore. See DEMO-P11-RELEASE-2026-10-12.md. Never replace live profile files or projector configuration.
+
+## P1.2 checkpoint —12 October2026
+Source tag art-p12-baseline-20261012 =6888af0. Private work/p12-preservation contains254 initial hashed source/profile/config/logical files under0700/0600. Revert only reviewed art/UI source as a new commit; preserve live storage/Profile1/valid read task and services. See ART-P12-RELEASE-2026-10-12.md. No rollback performed.

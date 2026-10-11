@@ -60,3 +60,6 @@ See ../docs/ART-P07-RELEASE-2026-10-11.md. Quiet default controls and orbit reta
 
 ## P0.8 — latest bounded delivery
 See docs/ART-P08-RELEASE-2026-10-11.md for current tested zoom/rigid-asset/day/local-hike status, native proof, performance and recovery. Optional preview via Settings → Home day; not full P1 life or permanent inter-world homesteads. Single owner/saves/88 items/Journey DNA remain authoritative. Stop for owner visual review.
+
+## P1.2 art reset —12 October2026
+See docs/ART-P12-RELEASE-2026-10-12.md for current delivery/partial/blocked distinctions. One rig-fed96×128 eight-angle cutout, two-thirds world pixel treatment, original copper/ink greenhouse fittings and compact instruments; no gameplay/save-format/configuration changes. Not artistically accepted.

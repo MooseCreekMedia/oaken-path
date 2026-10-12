@@ -1,0 +1,14 @@
+{
+  "weapons": 1024,
+  "otherItems": 1024,
+  "uniqueIds": 2048,
+  "uniqueGrammarSignatures": 2048,
+  "premiumConcepts": 32,
+  "loadouts": 8,
+  "allExemplarAndLoadoutReferencesResolve": true,
+  "allStatus": "SPEC ONLY",
+  "finishedModels": 0,
+  "runtimeDefinitionsAdded": 0,
+  "individuallyPlaytested": 0,
+  "limitation": "Combinatorial authored concepts. Unique grammar signatures do not prove 2048 independently novel or balanced behaviors."
+}

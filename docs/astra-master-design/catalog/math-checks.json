@@ -1,0 +1,17 @@
+{
+  "status": "DESIGN ARITHMETIC EXECUTED; NOT ENGINE TESTS",
+  "results": {
+    "sword_dps": 8.292857142857144,
+    "dagger_dps": 12.625000000000002,
+    "dagger_vs100armor": 7.575,
+    "hammer_dps": 7.467857142857144,
+    "counter_hammer_noncrit": 29.142857142857142,
+    "coil_dps": 8.128125,
+    "coil_resist60_dps": 5.647500000000001,
+    "rarity_sum": 1.0,
+    "singular_per_encounter": 0.000175,
+    "expected_singular_interval": 5714.285714285715,
+    "second_same_tag_synergy": 0.12,
+    "shield_incoming_before_round": 11.25
+  }
+}

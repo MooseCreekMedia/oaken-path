@@ -1,0 +1,46 @@
+{
+  "status": "DESIGN-ONLY BERNOULLI SAMPLING; NOT FULL BATTLES OR ENGINE VERIFICATION",
+  "seed": 271828,
+  "omissions": [
+    "energy",
+    "AI",
+    "defense",
+    "position",
+    "status",
+    "rounding"
+  ],
+  "results": [
+    {
+      "build": "sword",
+      "swings": 100000,
+      "hits": 89963,
+      "crits": 13526,
+      "expectedDPS": 8.292857142857143,
+      "observedDPS": 8.290800000012663
+    },
+    {
+      "build": "dagger",
+      "swings": 100000,
+      "hits": 79842,
+      "crits": 27712,
+      "expectedDPS": 12.624999999999998,
+      "observedDPS": 12.578249999999999
+    },
+    {
+      "build": "hammer",
+      "swings": 100000,
+      "hits": 89803,
+      "crits": 4393,
+      "expectedDPS": 7.467857142857144,
+      "observedDPS": 7.447578571426502
+    },
+    {
+      "build": "coil",
+      "swings": 100000,
+      "hits": 89924,
+      "crits": 9000,
+      "expectedDPS": 8.128125,
+      "observedDPS": 8.121588095252413
+    }
+  ]
+}

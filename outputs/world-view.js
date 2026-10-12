@@ -61,7 +61,7 @@ import {loadHeroes} from './hero-assets.js';
   const shore=createShore(T,{D,L,keep,scene,mat});
   const atmosphere=createAtmosphere(T,{D,L,keep,scene,mat});
   const art=root.AcreDioramaArt.create({T,L,D,keep,mat,box,mesh,boxGeo,sphereGeo,cylinderGeo,texture});
-  const skyCanvas=document.createElement('canvas');skyCanvas.width=1;skyCanvas.height=128;const skyTex=texture(skyCanvas);scene.background=skyTex;
+  const skyCanvas=document.createElement('canvas');skyCanvas.width=1;skyCanvas.height=128;const skyTex=texture(skyCanvas),companionBackdrop=new T.Color('#121a21');scene.background=skyTex;
   const starPositions=new Float32Array(60*3);for(let i=0;i<60;i++){starPositions[i*3]=L.hash('starx'+i)*70-35;starPositions[i*3+1]=-1+L.hash('stary'+i)*1.5;starPositions[i*3+2]=-8-L.hash('starz'+i)*3;}
   const starGeo=keep(new T.BufferGeometry());starGeo.setAttribute('position',new T.BufferAttribute(starPositions,3));const stars=new T.Points(starGeo,keep(new T.PointsMaterial({color:'#eadfbe',size:.045,transparent:true,opacity:.7})));scene.add(stars);
   const moon=mesh(keep(new T.SphereGeometry(.36,8,6)),keep(new T.MeshBasicMaterial({color:'#ece2bd'})));
@@ -149,6 +149,7 @@ import {loadHeroes} from './hero-assets.js';
   }
   let lastHomePose=null;let currentPose='rest',lastTimeTask=0;let paletteSignature='',gearSignature='',actionClock=0,nightMix=0,walkDistance=0,previousFoot=null;
   function palette(v,d){const hour=v.s.lifeDay?.enabled?root.AcreLifeDay.hour(v.s):v.s.worldClock?root.AcreWorldClock.date(v.s.worldClock).hour:(v.worldTime||0)/3600%24,night=hour<6||hour>19,biome=v.stage?.biome||'meadow',p=palettes[biome]||palettes.meadow;nightMix=night?1:0;
+   if(root.AcreCompanion&&!new URLSearchParams(location.search).has('overlay'))scene.background=companionBackdrop;
    const season=v.s.worldClock?root.AcreWorldClock.date(v.s.worldClock).season:0;const sig=biome+night+season;if(sig!==paletteSignature){paletteSignature=sig;const q=skyCanvas.getContext('2d'),gradient=q.createLinearGradient(0,0,0,128);gradient.addColorStop(0,night?'#040b20':'#111d2c');gradient.addColorStop(1,night?'#122440':'#36485a');q.fillStyle=gradient;q.fillRect(0,0,1,128);skyTex.needsUpdate=true;}
    for(const [key,color]of [['ground',({spring:'#667a7c',summer:'#5a7376',autumn:'#846779',winter:'#9babb9'})[season]||'#667a7c'],['road','#89717a'],['leaves','#415967']])if(mats[key])mats[key].color.lerp(new T.Color(color).multiplyScalar(night?.83:1),.035);
    const daylight=Math.max(0,Math.sin((hour-6)/12*Math.PI));underfill.intensity=night?.75:.35;ambient.intensity=night?.66:1.5+daylight*.25;sunlight.intensity=night?.95:1.5+daylight*.9;sunlight.position.set(Math.cos((hour-6)/12*Math.PI)*12,5+daylight*12,9);sunlight.color.set(night?'#8faedc':'#c6c4ed');stars.visible=night;stars.position.set(0,5,-7);moon.position.set(-6,4,-5);moon.visible=night;clouds.visible=!night;clouds.position.set(v.s.reducedMotion?0:Math.sin(v.time*.008)*2,4,-2);stars.visible=moon.visible=clouds.visible=false; // Celestial scenery is deferred; never cuts across orbiting physical world.
@@ -166,12 +167,12 @@ import {loadHeroes} from './hero-assets.js';
    if(!chunks.has(0))chunks.set(0,terrainChunk(0,seed));
    // Camera changes only framing of the same island, objects and actor IDs.
    viewMode=controls.mode;const aspect=(canvas.width||460)/(canvas.height||240);
-   viewSpan+=(controls.span(aspect)-viewSpan)*(s.reducedMotion?1:Math.min(1,dt*6));const span=viewSpan;
+   viewSpan+=((controls.span(aspect)*(root.AcreCompanion&&controls.goal==='world'&&controls.mode==='watch'?1.22:1))-viewSpan)*(s.reducedMotion?1:Math.min(1,dt*6));const span=viewSpan;
    // Camera optics own magnification. Only explicit Glance uses storybook actor emphasis.
    heroScale=controls.mode==='glance'?4.8:1.4;displayScale=1;
    // Source geography stays rigid at every camera scale; no zoom-driven terrain folding.
    curve=0;curveUniform.value=0;
-   const desiredFocus=new T.Vector3(0,-1.2,0),pan=controls.pan;
+   const desiredFocus=new T.Vector3(0,root.AcreCompanion?-2:-1.2,0),pan=controls.pan;
    if(controls.goal==='traveler'&&foot)desiredFocus.set(foot.x,foot.y+.68*heroScale,foot.z);
    desiredFocus.x+=pan.x;desiredFocus.z+=pan.z;cameraFocus.lerp(desiredFocus,s.reducedMotion?1:Math.min(1,dt*6));const focus=cameraFocus;
    camera.left=-span*aspect/2;camera.right=span*aspect/2;camera.top=span/2;camera.bottom=-span/2;
@@ -251,7 +252,7 @@ import {loadHeroes} from './hero-assets.js';
     local.copy(swordHeld?traveler.socket():traveler.backSocket());heroes.sword.position.copy(local);heroes.sword.quaternion.copy(traveler.root.quaternion).multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),swordHeld?-grip.angle*sign:2.7));
     heroes.sword.scale.setScalar(heroScale*(v.item.visual==='short-blade'?.7:1));swordSocket=local.toArray();
    }
-   reference.update({time,span:controls.mode==='glance'?Math.max(20,span):span*.8,night:nightMix,enabled:referenceActive,displayScale,pondActivity:fishing.visible?{x:floatAt.x,z:floatAt.z}:null,reduced:s.reducedMotion,weather:s.worldClock?root.AcreWorldClock.weather(s.worldClock,r.seed||s.routeId):null,room:homePose?.room,repair:s.homeRepairV1?.feeder});
+   reference.update({time,span:controls.mode==='glance'?Math.max(20,span):span*.8,night:nightMix,enabled:referenceActive,displayScale,pondActivity:fishing.visible?{x:floatAt.x,z:floatAt.z}:null,reduced:s.reducedMotion,weather:s.worldClock?root.AcreWorldClock.weather(s.worldClock,r.seed||s.routeId):null,room:new URLSearchParams(location.search).has('companion')&&controls.goal==='world'?null:homePose?.room,repair:s.homeRepairV1?.feeder});
    if(referenceActive){tentGroup.visible=false;bench.visible=garden.visible=dock.visible=false;water.position.set(3.5,.43,1.65);water.visible=false;if(woodlandStump)woodlandStump.visible=false;}else tentGroup.visible=true;
    atmosphere.update({seed,time,reduced:s.reducedMotion,span,weather:s.worldClock?root.AcreWorldClock.weather(s.worldClock,r.seed||s.routeId):null,foot,homeOffset,camping});
    shore.update({seed,offset:homeOffset,water:water.position,time,span,eligible:water.visible&&!referenceActive});

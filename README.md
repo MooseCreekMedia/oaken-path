@@ -89,3 +89,9 @@ P1.3 reconstruction is an undeployed review branch; see [review report](docs/REF
 The owner rejected the first P1.3 visual result. Its structural correction remains an isolated review build: [correction report](docs/REFERENCE-P13-CORRECTION-2026-10-12.md). No native replacement is authorized by passing tests.
 
 P1.4 remains a **partial, undeployed art review branch**, not an exact reference match: [evidence, tests and preservation](docs/REFERENCE-P14-REVIEW-2026-10-12.md). Native P1.2 remains intact.
+
+## Companion miniature preview — 13 October 2026
+
+Use the existing **Oaken Path Living Preview** desktop shortcut. It restores the single isolated 6099 preview; native Profile1/6090 is unchanged. Click the world for four petals, drag to orbit and scroll to zoom. Companion → Move/Resize invokes KDE placement; move the pointer then click. Pin, size, Hide and scene Recenter are there too. The shortcut restores a hidden companion. Position/size/pin are private under `~/.local/state/oaken-companion/`, sampled every15s.
+
+This is an honest **frameless opaque fallback**, not compositor transparency. Existing activities and saves are reused. Hidden/minimized Chrome can throttle/pause activity. See [the companion release](docs/COMPANION-MINIATURE-RELEASE-2026-10-13.md) for evidence, limits and recovery. Do not open a duplicate simulator or import a test save.

@@ -87,3 +87,7 @@ Original Blender foliage/roof/greenhouse/shore/cliff/core refinement; foreground
 
 ## 2026-10-13 — Studio art production (isolated preview)
 Corrected vertical waterfall phase direction, lower-reach spray/mist, and far-LOD belt/apron/beard suppression. Original Blender oak/cliff/shingles/glazing/planted ceramics/workshop/coat sources, material-batched exports and garment/flow/orbit regressions. Existing preview refresh preserves its save; native deployment is unchanged. Artistic fidelity remains partial. See docs/STUDIO-ART-PRODUCTION-2026-10-13.md.
+
+## 2026-10-13 — Companion miniature presentation
+
+Quiet optional world-first preview, four animated action petals, temporary non-pausing menus, wider whole-world framing and preserved house silhouette. Scoped KDE helper adds movable/resizable frameless presentation, pin/hide/restore and private geometry memory. Native source/profile and projector settings unchanged. True desktop alpha remains blocked; premium art is partial. See companion release for measured tests and private recovery paths.

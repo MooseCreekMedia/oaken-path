@@ -137,3 +137,8 @@
 
 # Original reusable Blender garment; private profiles/evidence remain excluded.
 !/outputs/assets/reference/traveler-coat.glb
+
+# Companion presentation source only.
+!/outputs/companion-view.js
+!/outputs/companion-view.css
+!/outputs/companion-desktop.py

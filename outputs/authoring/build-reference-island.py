@@ -11,17 +11,19 @@ def mat(n,c,metal=0,glow=0,alpha=1):
  m=bpy.data.materials.new(n);m.diffuse_color=(*c,alpha);m.use_nodes=True;p=m.node_tree.nodes.get('Principled BSDF');p.inputs['Base Color'].default_value=(*c,alpha);p.inputs['Metallic'].default_value=metal;p.inputs['Roughness'].default_value=.8;p.inputs['Emission Color'].default_value=(*c,1);p.inputs['Emission Strength'].default_value=glow;p.inputs['Alpha'].default_value=alpha
  if alpha<1:m.surface_render_method='DITHERED'
  M[n]=m;return m
-for n,c in {'soil':(.20,.13,.08),'rock':(.31,.34,.39),'rockLight':(.43,.43,.37),'grass':(.19,.31,.10),'moss':(.28,.39,.12),'leaf':(.16,.28,.07),'leafGold':(.35,.43,.09),'bark':(.22,.12,.045),'oak':(.38,.19,.07),'copper':(.44,.25,.09),'iron':(.075,.09,.11),'path':(.45,.38,.23),'flower':(.95,.72,.18),'whiteflower':(.85,.87,.65),'purple':(.48,.27,.65)}.items():mat(n,c,.55 if n=='copper' else 0)
+for n,c in {'soil':(.20,.13,.08),'rock':(.26,.25,.23),'rockLight':(.40,.37,.29),'grass':(.19,.31,.10),'moss':(.28,.39,.12),'leaf':(.16,.28,.07),'leafGold':(.35,.43,.09),'bark':(.22,.12,.045),'oak':(.38,.19,.07),'copper':(.44,.25,.09),'iron':(.075,.09,.11),'path':(.45,.38,.23),'flower':(.95,.72,.18),'whiteflower':(.85,.87,.65),'purple':(.48,.27,.65)}.items():mat(n,c,.55 if n=='copper' else 0)
 mat('amber', (1,.40,.065),0,4);mat('cyan',(.08,.7,.95),.2,3);mat('water',(.035,.25,.39),.45,.14,.82);mat('foam',(.35,.8,1),0,.8,.7);mat('glass',(.4,.64,.39),.1,.15,.24);M['glass'].node_tree.nodes.get('Principled BSDF').inputs['Emission Color'].default_value=(1,.42,.08,1);M['glass'].node_tree.nodes.get('Principled BSDF').inputs['Emission Strength'].default_value=.5
 mat('leafDeep',(.07,.16,.055));mat('leafTip',(.38,.47,.13))
 # Small original painted pixel materials, embedded in both source and GLB.
 for name,kind in [('grass','soil'),('rock','stone'),('rockLight','stone'),('bark','wood'),('oak','wood'),('copper','metal')]:
- image=bpy.data.images.new('Original '+name+' paint',width=64,height=64,alpha=True);pixels=[];base=M[name].diffuse_color[:3]
- for yy in range(64):
-  for xx in range(64):
+ image=bpy.data.images.new('Original '+name+' paint',width=128,height=128,alpha=True);pixels=[];base=M[name].diffuse_color[:3]
+ for yy in range(128):
+  for xx in range(128):
    n=random.random();grain=math.sin(xx*.7+math.sin(yy*.13)*2) if kind=='wood' else math.sin(xx*.9+yy*.6)*.25
    f=.78+n*.32+grain*.12
-   if kind=='stone' and (xx+int(math.sin(yy*.3)*4))%21==0:f*=.58
+   if kind=='stone':
+    f*=.75+.25*math.sin(yy*.22+math.sin(xx*.08))+.15*math.sin(xx*.13+yy*.07)
+    if (yy+int(math.sin(xx*.12)*3))%23<2:f*=.52
    if kind=='soil' and n>.93:f*=1.35
    pixels.extend([min(1,v*f) for v in base]+[1])
  image.pixels=pixels;image.pack();nodes=M[name].node_tree.nodes;tex=nodes.new('ShaderNodeTexImage');tex.image=image;tex.interpolation='Closest';M[name].node_tree.links.new(tex.outputs['Color'],nodes.get('Principled BSDF').inputs['Base Color'])
@@ -354,11 +356,11 @@ for o in list(collections['terrain'].objects):
 category='vegetation'
 for o in list(collections['vegetation'].objects):
  if o.name.startswith(('broadleaf-canopy','individual-lantern-tree-leaves')):bpy.data.objects.remove(o,do_unlink=True)
-mat('leafSun',(.48,.54,.13));mat('leafCool',(.13,.29,.16));mat('rose',(.78,.34,.34));mat('glassHoney',(.92,.46,.10),.05,.65,.55)
+mat('leafSun',(.48,.54,.13));mat('leafCool',(.13,.29,.16));mat('rose',(.78,.34,.34));mat('glassHoney',(.60,.71,.56),.05,.10,.24)
 # Branchlets carry spatially clustered leaves instead of one flat canopy disk.
 leafGroups={k:([],[]) for k in ['leaf','leafGold','leafSun','leafCool']}
 for cluster in range(40):
- a=cluster*2.39996;r=.35+1.85*math.sqrt((cluster+.5)/40);cx=-5+math.cos(a)*r;cz=.1+math.sin(a)*r*.86;cy=3.5+.65*(1-r/2.3)+random.uniform(-.22,.22)
+ a=cluster*2.39996;r=.35+1.85*math.sqrt((cluster+.5)/40);cx=-5+math.cos(a)*r;cz=.1+math.sin(a)*r*.86;cy=3.85+.85*(1-r/2.3)+random.uniform(-.22,.22)
  beam('tree-fine-branch',(-5,2.25,.1),(cx,cy-.18,cz),.045,'bark',6)
  for j in range(90):
   az=random.random()*math.tau;rr=random.random()**.5*.58;x=cx+math.cos(az)*rr;z=cz+math.sin(az)*rr;y=cy+random.uniform(-.28,.32)
@@ -463,6 +465,97 @@ for o in collections['home'].objects:
  world=o.matrix_world.copy();inv=world.inverted()
  for v in o.data.vertices:
   p=world@v.co;p.x=hx+(p.x-hx)*1.25;v.co=inv@p
+# P1.5 image-locked large-form reconstruction. All editable source geometry.
+# Broader glasshouse, more planted depth, lower roof pitch and deliberate stage frontage.
+for o in collections['home'].objects:
+ if o.type!='MESH':continue
+ world=o.matrix_world.copy();inv=world.inverted()
+ for v in o.data.vertices:
+  p=world@v.co
+  p.x=hx+(p.x-hx)*1.08
+  p.y=-hz+(p.y+hz)*1.45
+  if p.z>base:p.z=base+(p.z-base)*.86
+  v.co=inv@p
+# Remove the opaque inclined mock planting plane; plants and shelves now occupy real depth.
+for o in list(collections['home'].objects):
+ if o.name.startswith('greenhouse-inclined-bed'):bpy.data.objects.remove(o,do_unlink=True)
+# Deepen the inhabited cliff, lower taper and mechanical center together.
+for name in ['terrain','undercroft','machinery','fragments']:
+ for o in collections[name].objects:
+  if o.type!='MESH':continue
+  world=o.matrix_world.copy();inv=world.inverted()
+  for v in o.data.vertices:
+   p=world@v.co
+   if p.z<0:p.z*=1.28
+   # Irregular width and terraces replace the repeated straight chamber row.
+   if name=='undercroft':
+    p.y-=.38*math.sin(p.x*.62)
+    p.z+=.28*math.sin(p.x*.81)
+   v.co=inv@p
+# Unify the underside into two principal rooms; remaining chambers recede into shadow.
+category='undercroft'
+for o in collections['undercroft'].objects:
+ if o.name.startswith(('chamber-round-glass','chamber-round-frame','window-brass')) and o.location.x>-.2:
+  o.hide_render=True
+  o.hide_viewport=True
+# Arched copper maintenance gallery on the front-left rock face.
+for j in range(11):
+ a=j*math.pi/10;x=-3.3+math.cos(a)*.92;y=-2.25+math.sin(a)*.92;z=4.65
+ orb('gallery-voussoir',(x,y,z),(.20,.20,.18),'rockLight',2)
+for x in [-4.22,-2.38]:beam('gallery-side-column',(x,-2.25,4.65),(x,-3.1,4.65),.15,'copper')
+torus('great-amber-room',(-3.3,-2.8,4.66),.68,.12,'copper')
+o=cone('great-room-glass',(-3.3,-2.8,4.67),.57,.57,.05,'amber',32);o.rotation_euler.x=math.pi/2
+beam('great-room-mullion',(-3.3,-3.37,4.72),(-3.3,-2.23,4.72),.045,'oak')
+beam('great-room-cross',(-3.88,-2.8,4.72),(-2.72,-2.8,4.72),.045,'oak')
+# Tall organic bedrock buttresses; coherent stratum rather than scattered identical rocks.
+category='terrain'
+for i in range(19):
+ a=i*math.tau/19+.06;xx=7.6*math.cos(a);zz=4.85*math.sin(a);yy=-1.1-(i%3)*.45
+ o=orb('rooted-basalt-buttress',(xx,yy,zz),(.65,1.25+(i%4)*.2,.53),'rockLight' if i%4==0 else 'rock',2)
+ o.rotation_euler.y=.22*math.sin(a*3)
+# Roots are connected to upper land and follow fractured cliff to the undercroft.
+category='vegetation'
+for i in range(22):
+ a=i*math.tau/22;xx=8.0*math.cos(a);zz=5.1*math.sin(a);prev=(xx,.35,zz)
+ for j in range(7):
+  q=j/6;nxt=(xx*(1-.13*q)+math.sin(a+j*.9)*.12,-.18-j*.55,zz*(1-.11*q))
+  beam('living-cliff-root',prev,nxt,.07*(1-q*.72),'bark',7);prev=nxt
+# Warm greenhouse nursery: descending shelves, distinct leaves and fruit visible behind panes.
+category='home'
+for row in range(3):
+ xx=hx+.65+row*.70;yy=1.1+(.8-row*.22);zz=hz
+ box('nursery-shelf',(xx,yy,zz),(.56,.10,4.3),'oak',.025)
+ for k in range(10):
+  z=hz-2.05+k*.43;cone('nursery-pot',(xx,yy+.17,z),.14,.18,.26,'copper',10)
+  for j in range(4):
+   a=j*1.57+k;orb('nursery-leaf',(xx+math.cos(a)*.12,yy+.42+(.06*j),z+math.sin(a)*.12),(.10,.22,.08),'leafSun' if j%2 else 'moss',2)
+  if k%2==0:orb('nursery-fruit',(xx+.10,yy+.37,z+.08),(.07,.08,.07),'flower',2)
+# Actual underside attached dangling chains.
+category='undercroft'
+for x,y,z in [(-6.4,-1.8,3.4),(-1.8,-4.2,3.1),(5.9,-2.1,3.5)]:
+ for j in range(7):
+  o=torus('forged-chain-link',(x,y-j*.15,z),.095,.018,'iron');o.rotation_euler.z=(j%2)*math.pi/2
+ lamp(x,y-1.3,z)
+# Continuous curved main fall; suppress the old flat banner.
+category='water'
+for o in list(collections['water'].objects):
+ if o.name.startswith(('waterfall-main','flowing-ribbon','fall-streak')):bpy.data.objects.remove(o,do_unlink=True)
+for i in range(17):
+ xx=4.48+i*.066;vs0=[]
+ for j in range(25):
+  t=j/24;y=.43-8.25*t;z=4.84+.42*(1-math.exp(-t*12))+.18*t*t
+  x=xx+math.sin(t*8+i*.8)*(.025+.035*t);width=.048 if i%3 else .072
+  vs0.extend([(x-width,y,z),(x+width,y,z)])
+ mesh('riverfall-stream',vs0,[(j*2,j*2+1,j*2+3,j*2+2) for j in range(24)],'foam' if i%3==0 else 'water')
+# Use colored foliage and stone with restrained microtexture, rather than flat dark facets.
+for key in ['leaf','leafGold','leafSun','leafCool','leafDeep','moss']:
+ pr=M[key].node_tree.nodes.get('Principled BSDF');pr.inputs['Roughness'].default_value=.88
+for key in ['amber','cyan']:
+ M[key].node_tree.nodes.get('Principled BSDF').inputs['Emission Strength'].default_value=2.4 if key=='amber' else 3.2
+M['glass'].node_tree.nodes.get('Principled BSDF').inputs['Roughness'].default_value=.16
+M['glass'].node_tree.nodes.get('Principled BSDF').inputs['Alpha'].default_value=.18
+M['glass'].node_tree.nodes.get('Principled BSDF').inputs['Emission Strength'].default_value=.08
+
 # Consistent face-projected paint UVs on authored meshes, including direct mesh primitives.
 for c in collections.values():
  for o in c.objects:
@@ -474,12 +567,12 @@ for c in collections.values():
     v=d.vertices[d.loops[k].vertex_index].co;uv.data[k].uv=(v[axes[0]]*.5,v[axes[1]]*.5)
 # Save ORIGINAL editable source before export batching.
 scene=bpy.context.scene;scene.world.use_nodes=True;scene.world.node_tree.nodes.get('Background').inputs['Color'].default_value=(.008,.015,.045,1);scene.world.node_tree.nodes.get('Background').inputs['Strength'].default_value=.4
-bpy.ops.object.camera_add(location=(9,-30,17));camera=bpy.context.object;camera.rotation_euler=(Vector((0,0,-.8))-camera.location).to_track_quat('-Z','Y').to_euler();camera.data.type='ORTHO';camera.data.ortho_scale=32.6;scene.camera=camera
+bpy.ops.object.camera_add(location=(9,-30,20));camera=bpy.context.object;camera.rotation_euler=(Vector((0,0,-1.2))-camera.location).to_track_quat('-Z','Y').to_euler();camera.data.type='ORTHO';camera.data.ortho_scale=22;scene.camera=camera
 for p,color,power,size in [((-7,-12,15),(1,.67,.32),700,10),((5,6,10),(.22,.43,1),1200,9),((-3,-12,-2),(.45,.58,1),650,8)]:
  bpy.ops.object.light_add(type='AREA',location=p);o=bpy.context.object;o.data.color=color;o.data.energy=power;o.data.shape='DISK';o.data.size=size;o.rotation_euler=(-o.location).to_track_quat('-Z','Y').to_euler()
 for p,c in [((-.5,2,1.1),(1,.38,.05)),((0,-4.8,.8),(.05,.6,1)),((-5,2,.1),(1,.45,.08)),((0,2.3,-1.8),(1,.45,.09)),((6,2,-.4),(1,.45,.08)),((-3,-1.8,4),(1,.45,.08))]:
  bpy.ops.object.light_add(type='POINT',location=P(p));bpy.context.object.data.energy=180;bpy.context.object.data.color=c;bpy.context.object.data.shadow_soft_size=1
-scene.render.engine='BLENDER_EEVEE';scene.render.resolution_x=460;scene.render.resolution_y=240;scene.render.resolution_percentage=100;scene.render.image_settings.file_format='PNG';scene.render.filepath=os.path.join(out,'reference-island-blender.png');scene.view_settings.view_transform='AgX'
+scene.render.engine='BLENDER_EEVEE';scene.render.resolution_x=768;scene.render.resolution_y=768;scene.render.resolution_percentage=100;scene.render.image_settings.file_format='PNG';scene.render.filepath=os.path.join(out,'reference-island-blender.png');scene.view_settings.view_transform='AgX'
 # Blender 5.2 compositor node tree is scene.compositing_node_group.
 try:
  scene.use_nodes=True;nodes=scene.node_tree.nodes;nodes.clear();rl=nodes.new('CompositorNodeRLayers');gl=nodes.new('CompositorNodeGlare');gl.glare_type='FOG_GLOW';gl.threshold=1.5;gl.quality='HIGH';output=nodes.new('CompositorNodeComposite');scene.node_tree.links.new(rl.outputs['Image'],gl.inputs['Image']);scene.node_tree.links.new(gl.outputs['Image'],output.inputs['Image'])
@@ -493,6 +586,7 @@ bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out,'reference-island.blend'))
 for name,c in collections.items():
  groups={}
  for o in list(c.objects):
+  if o.hide_render:continue
   if o.type=='MESH':groups.setdefault(o.data.materials[0].name,[]).append(o)
  for m,objects in groups.items():
   bpy.ops.object.select_all(action='DESELECT')
@@ -500,9 +594,10 @@ for name,c in collections.items():
   bpy.context.view_layer.objects.active=objects[0];bpy.ops.object.join();objects[0].name=name+'__'+m;bpy.ops.object.transform_apply(location=True,rotation=True,scale=True)
 bpy.ops.object.select_all(action='DESELECT')
 for c in collections.values():
- for o in c.objects:o.select_set(True)
+ for o in c.objects:
+  if not o.hide_render:o.select_set(True)
 bpy.ops.export_scene.gltf(filepath=os.path.join(out,'reference-island.glb'),use_selection=True,export_format='GLB',export_yup=True,export_materials='EXPORT',export_cameras=False,export_lights=False)
-manifest={'version':1,'originalAuthor':'Alder / Oaken Path','license':'Original project artwork; private repository','referenceSHA256':'59afae70e2e20c410567923cfe2924e520a8f36bc5c365063020aa060986f655','units':'metres','sourceAxis':'Blender Z up; glTF Y up','anchors':anchors,'surface':'0.48 + 0.08*sin(x*0.7) + 0.045*cos(z*1.3)','bounds':[8.5,5.5],'collections':list(collections),'files':{}}
+manifest={'version':15,'originalAuthor':'Alder / Oaken Path','license':'Original project artwork; private repository','referenceSHA256':'59afae70e2e20c410567923cfe2924e520a8f36bc5c365063020aa060986f655','units':'metres','sourceAxis':'Blender Z up; glTF Y up','anchors':anchors,'surface':'0.48 + 0.08*sin(x*0.7) + 0.045*cos(z*1.3)','bounds':[8.5,5.5],'collections':list(collections),'files':{}}
 for name in ['reference-island.blend','reference-island.glb','reference-island-blender.png']:
  p=os.path.join(out,name);manifest['files'][name]={'bytes':os.path.getsize(p),'sha256':hashlib.sha256(open(p,'rb').read()).hexdigest()}
 json.dump(manifest,open(os.path.join(out,'reference-island.json'),'w'),indent=2)

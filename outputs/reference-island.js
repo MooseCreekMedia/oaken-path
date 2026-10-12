@@ -3,9 +3,9 @@ import {GLTFLoader} from './vendor/GLTFLoader.js';
 export function createReferenceIsland(T,{scene,keep}){
  const root=new T.Group();root.name='ReferenceLivingIsland';scene.add(root);let ready=false,error=null,nodes=[],wind=[],water=[],glows=[],sails=[],lights=[],clock=0;
  const height=(x,z)=>.48+.08*Math.sin(x*.7)+.045*Math.cos(z*1.3);
- const promise=new GLTFLoader().loadAsync('/assets/reference/reference-island.glb?v=p14-leaf-roof-2').then(g=>{
+ const promise=new GLTFLoader().loadAsync('/assets/reference/reference-island.glb?v=p15-image-locked-1').then(g=>{
   root.add(g.scene);g.scene.traverse(o=>{if(!o.isMesh)return;nodes.push(o);o.castShadow=!/water|glass|foam/.test(o.material.name);o.receiveShadow=true;keep(o.geometry);o.frustumCulled=false;
-   for(const m of [].concat(o.material)){keep(m);if(m.map)keep(m.map);m.side=T.DoubleSide;m.userData.acreRigid=true;if(m.name==='glass'){m.transparent=true;m.opacity=.30;m.depthWrite=false;m.color.set('#6f8a42');m.emissive.set('#e49b2a');m.emissiveIntensity=.75;m.opacity=.42;}if(m.name==='glassHoney'){m.transparent=true;m.opacity=.70;m.depthWrite=false;}if(m.name==='water'||m.name==='foam'){
+   for(const m of [].concat(o.material)){keep(m);if(m.map)keep(m.map);m.side=T.DoubleSide;m.userData.acreRigid=true;if(m.name==='glass'){m.transparent=true;m.opacity=.18;m.depthWrite=false;m.color.set('#a7c5bb');m.emissive.set('#b08039');m.emissiveIntensity=.08;m.roughness=.16;}if(m.name==='glassHoney'){m.transparent=true;m.opacity=.28;m.depthWrite=false;}if(m.name==='water'||m.name==='foam'){
     m.transparent=true;m.depthWrite=false;m.roughness=.18;m.metalness=.35;if(m.name==='foam'){m.color.set('#80cee9');m.emissive.set('#2c8eb8');m.emissiveIntensity=.30;m.opacity=.68;}
     const t={value:0};m.userData.flow=t;water.push(m);m.onBeforeCompile=shader=>{shader.uniforms.oakenTime=t;shader.vertexShader='uniform float oakenTime;varying vec3 oakenSurface;\n'+shader.vertexShader;shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n oakenSurface=position;transformed.y+=sin(position.x*7.+position.z*11.+oakenTime*2.)*.013;transformed.x+=sin(position.y*9.-oakenTime*7.)*.018;');shader.fragmentShader='uniform float oakenTime;varying vec3 oakenSurface;\n'+shader.fragmentShader;shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n diffuseColor.rgb*=.80+.20*sin(oakenSurface.x*47.+sin(oakenSurface.y*1.4-oakenTime*5.));diffuseColor.a*=.85+.15*sin(oakenSurface.y*9.-oakenTime*8.);totalEmissiveRadiance += vec3(.08,.22,.29)*(0.5+0.5*sin(vViewPosition.y*18.+oakenTime*5.))*0.24;');};m.customProgramCacheKey=()=> 'p14-water-v3';
    }if(m.emissiveIntensity>0&&/amber|cyan/.test(m.name))glows.push(m);}
@@ -29,11 +29,11 @@ export function createReferenceIsland(T,{scene,keep}){
   for(const {o,base}of wind){o.rotation.copy(base);if(!reduced)o.rotation.z=Math.sin(time*.8)*.003;}
   // Sails were authored with their world pivot; keep geometry grounded while turning.
   for(const o of sails){if(!o.userData.centered){o.geometry.translate(-6,-3.1,.4);o.position.set(6,3.1,-.4);o.userData.centered=true;}o.rotation.z=reduced?0:time*.17;}
-  glows.forEach((m,i)=>m.emissiveIntensity=(m.name==='cyan'?3.0:2.6)*(night?1:.38)*(reduced?1:1+.035*Math.sin(time*(2.1+i*.13)+i)));
-  lights.forEach((l,i)=>l.intensity=(i===5?16:18)*(night?1:.18)*displayScale*displayScale*(reduced?1:1+.025*Math.sin(time*3+i)));
+  glows.forEach((m,i)=>m.emissiveIntensity=(m.name==='cyan'?2.4:1.5)*(night?1:.38)*(reduced?1:1+.035*Math.sin(time*(2.1+i*.13)+i)));
+  lights.forEach((l,i)=>l.intensity=(i===5?12:12)*(night?1:.18)*displayScale*displayScale*(reduced?1:1+.025*Math.sin(time*3+i)));
   const far=span>19;nodes.forEach(o=>{o.visible=!(far&&/^(vegetation__(flower|whiteflower|purple)|fences__|lanterns__|paths__)/.test(o.name));});
   smoke.visible=!far;for(let i=0;i<12;i++){const t=((clock*.22+i/12)%1);dummy.position.set(-.3+t*(weather?.wind||.35)*2,5.3+t*2.2,-2.9+t*.35);dummy.scale.setScalar(.08+t*.32);dummy.updateMatrix();smoke.setMatrixAt(i,dummy.matrix);}smoke.instanceMatrix.needsUpdate=true;
-  last={ready,error,meshes:nodes.length,undercroftMeshes:nodes.filter(o=>o.name.startsWith('undercroft__')).length,fragmentMeshes:nodes.filter(o=>o.name.startsWith('fragments__')).length,lights:lights.length,waterMaterials:water.length,activityRipples:ripples.visible,windMeshes:wind.length,far,source:'original Blender reference-island.blend',surfaceVersion:2,artVersion:14};
+  last={ready,error,meshes:nodes.length,undercroftMeshes:nodes.filter(o=>o.name.startsWith('undercroft__')).length,fragmentMeshes:nodes.filter(o=>o.name.startsWith('fragments__')).length,lights:lights.length,waterMaterials:water.length,activityRipples:ripples.visible,windMeshes:wind.length,far,source:'original Blender reference-island.blend',surfaceVersion:2,artVersion:15};
  }
  return{root,promise,height,update,metrics:()=>last,get ready(){return ready;},dispose(){root.removeFromParent();sky.removeFromParent();smoke.dispose();}};
 }

@@ -667,3 +667,22 @@ setInterval(fieldInstruments,1000);fieldInstruments();
 for(const [id,path]of Object.entries({quickPack:'M5 8V5h10v3M4 8h12v11H4ZM8 11h4v4H8Z',quickRoad:'M3 16l4-7 4 4 6-9M12 4h5v5',quickCamp:'M2 18L10 3l8 15ZM7 18l3-6 3 6',quickView:'M2 11q8-11 16 0-8 11-16 0ZM10 8a3 3 0 1 0 0 6 3 3 0 1 0 0-6',quickCenter:'M10 2v5m0 6v5M2 10h5m6 0h5M6 6h8v8H6Z'}))$(id).innerHTML='<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="'+path+'"/></svg>';
 
 $("visitHomePond").onclick=()=>{if((mode==='camp'||mode==='home')&&AcreCamp.visitPond(s)){closePanels();save();}else $("campKitSummary").textContent='Return to camp before visiting the pond.';};
+
+// P1.5 projected mechanical instruments: view-only DOM anchors, existing command owners.
+(function(){
+ const scene=document.getElementById('gameScene'),ns='http://www.w3.org/2000/svg';if(!scene||typeof document.createElementNS!=='function')return;
+ const links=document.createElementNS(ns,'svg');links.id='instrumentLinks';links.setAttribute('aria-hidden','true');scene.append(links);
+ const pairs=[['quickPack','pack'],['quickRoad','journey'],['quickCamp','home'],['quickCenter','center'],['instrumentToggle','instruments']];
+ const cameraGoals=document.createElement('div');cameraGoals.id='cameraGoals';cameraGoals.innerHTML='<button id="cameraWorld" title="World context" aria-label="World context camera">◎</button><button id="cameraTraveler" title="Traveler detail" aria-label="Traveler detail camera">♙</button><button id="cameraGlance" title="Glance" aria-label="Glance camera">◌</button><button id="cameraPause" title="Pause or resume" aria-label="Pause or resume">Ⅱ</button>';scene.append(cameraGoals);
+ document.getElementById('cameraWorld').onclick=()=>globalThis.acreWorld?.setCameraGoal('world');document.getElementById('cameraTraveler').onclick=()=>globalThis.acreWorld?.setCameraGoal('traveler');document.getElementById('cameraGlance').onclick=()=>{globalThis.acreWorld?.setCameraGoal('world');globalThis.acreWorld?.toggleClose();globalThis.acreWorld?.toggleClose();};document.getElementById('cameraPause').onclick=()=>document.getElementById('pause').click();
+ let anchorState=null;
+ addEventListener('acre-instrument-anchors',e=>{anchorState=e.detail;const {anchors,visible}=anchorState;scene.classList.toggle('anchoredInstruments',visible);links.style.display=visible?'block':'none';if(!visible)return;
+  const w=scene.clientWidth,h=scene.clientHeight,occupied=[],paths=[];
+  for(const [id,key]of pairs){const el=document.getElementById(id),a=anchors[key];if(!el||!a)continue;let x=Math.max(18,Math.min(w-18,a.x)),y=Math.max(18,Math.min(h-18,a.y));
+   for(let k=0;k<12&&occupied.some(p=>Math.hypot(p.x-x,p.y-y)<34);k++){x=Math.max(18,Math.min(w-18,x+(k%2?36:-36)));y=Math.max(18,Math.min(h-18,y-17));}
+   occupied.push({x,y});el.style.setProperty('--anchor-x',x+'px');el.style.setProperty('--anchor-y',y+'px');el.dataset.anchor=key;
+   paths.push('<path d="M '+a.x+' '+a.y+' L '+x+' '+(y+8)+' L '+x+' '+y+'"/><circle cx="'+a.x+'" cy="'+a.y+'" r="3"/>');
+  }
+  links.setAttribute('viewBox','0 0 '+w+' '+h);links.innerHTML=paths.join('');const vital=document.getElementById('fieldVitals'),core=anchors.instruments;if(vital){vital.style.left=Math.max(8,Math.min(w-76,core.x-40))+'px';vital.style.top=Math.max(8,Math.min(h-44,core.y-38))+'px';vital.style.bottom='auto';}
+ });
+})();

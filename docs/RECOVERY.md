@@ -55,3 +55,6 @@ Review work stays on `codex/reference-p13`; live P1.2 deployment/Profile1 were n
 
 ## P1.4 undeployed review checkpoint
 `reference-p14-baseline-20261012` =4414064 preserves P1.3 correction plus current main documentation before P1.4. Separate private `work/p14-preservation/` retains validated logical native save, best-effort hot Profile1 files, deployed source and integration configuration under0700/0600. Native P1.2 was never replaced; no live restore is needed. Review `docs/REFERENCE-P14-REVIEW-2026-10-12.md` and inspect the baseline in a detached worktree before any source-only revert. Never import a fixture or replace live browser storage for an art rollback.
+
+## P1.5 source-only review checkpoint
+`image-locked-p15-baseline-20261012` =99bdf90 reconciles P1.4/main/Astra before this pass. Native P1.2/Profile1/6090 were not replaced. Private `work/p15-preservation` retains validated logical save, best-effort hot profile copies, deployed outputs and integration settings with checksums and restrictive permissions. No live restore needed. Inspect the baseline in a separate detached worktree; revert reviewed source changes as a new commit only. Do not import fixtures or restore raw browser databases for an art rollback. See IMAGE-LOCKED-P15-REVIEW-2026-10-12.md, including observed window geometry changes and unavailable receiver evidence.

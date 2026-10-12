@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 15,
   "originalAuthor": "Alder / Oaken Path",
   "license": "Original project artwork; private repository",
   "referenceSHA256": "59afae70e2e20c410567923cfe2924e520a8f36bc5c365063020aa060986f655",
@@ -59,16 +59,16 @@
   ],
   "files": {
     "reference-island.blend": {
-      "bytes": 2824440,
-      "sha256": "478c36578c48b0c13309b1f7ac9d0ba1b2e3a8127afa98f2d1ebdedb9946ada3"
+      "bytes": 3441805,
+      "sha256": "c6b91996221822d29a315575b582a752a353c87b5add86d85848e017a6b2395a"
     },
     "reference-island.glb": {
-      "bytes": 11831564,
-      "sha256": "ee5854d48abcb3a4a1e93b6867219591218b4aea71eeb9da7eec0ea8cf53b337"
+      "bytes": 13829516,
+      "sha256": "a1420c1bb6aa896f977df09f90976a11539bf5ad616dde97d998e798f9869ae1"
     },
     "reference-island-blender.png": {
-      "bytes": 160241,
-      "sha256": "17ae951d52ff65878229362f6375225ed7a26e758e94e325bc54342976920557"
+      "bytes": 808301,
+      "sha256": "f899998174c1f17290435733452b4a0f533fdebf4c73f40aa4d4945551c0258e"
     }
   }
 }

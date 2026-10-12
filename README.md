@@ -1,3 +1,5 @@
+P1.5 **partial, source-only review build; NOT deployed/art-approved**: [camera, art, UI and preservation results](docs/IMAGE-LOCKED-P15-REVIEW-2026-10-12.md). Native remains P1.2.
+
 P1.1 integrated demo-forward pass: [release and limitations](docs/DEMO-P11-RELEASE-2026-10-12.md). See the live game at http://127.0.0.1:6090/oaken-path.html; field instruments give direct pack/camp/journey/view access.
 
 # Oaken Path

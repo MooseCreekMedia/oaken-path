@@ -18,8 +18,9 @@ export function createHauntedPresentation(T,{renderer,scene,camera,traveler,keep
  #include <colorspace_fragment>
  }`}));const screen=new T.Mesh(keep(new T.PlaneGeometry(2,2)),finish);screen.onBeforeRender=()=>{};finishScene.add(screen);
  let stats={calls:0,triangles:0},angle=0;
- function render({width,height,scale,displayScale=1,pose,charm}){
+ function render({width,height,scale,displayScale=1,pose,charm,direct=false}){
   const w=Math.max(1,Math.round(width)),h=Math.max(1,Math.round(height));if(worldTarget.width!==w||worldTarget.height!==h){worldTarget.setSize(w,h);finish.uniforms.texel.value.set(1/w,1/h);}
+  if(direct){traveler.root.traverse(o=>o.layers.set(0));charm?.traverse(o=>o.layers.set(0));sprite.visible=false;renderer.setRenderTarget(worldTarget);renderer.render(scene,camera);const b={...renderer.info.render};finish.uniforms.opaque.value=scene.background?1:0;renderer.setRenderTarget(null);renderer.render(finishScene,finishCamera);stats={calls:b.calls+1,triangles:b.triangles+2};angle=Math.atan2(camera.position.x,camera.position.z);return;}
   scene.updateMatrixWorld(true);const center=traveler.root.localToWorld(new T.Vector3(0,.64,0)),direction=camera.position.clone().sub(center).normalize();angle=Math.round(Math.atan2(direction.x,direction.z)/(Math.PI/4))*Math.PI/4;
   // Eight deliberately limited viewing angles, flat nearest-filtered cutout, same actual animated rig.
   spriteCamera.left=-.82*scale*displayScale;spriteCamera.right=.82*scale*displayScale;spriteCamera.top=.99*scale*displayScale;spriteCamera.bottom=-.99*scale*displayScale;
@@ -31,5 +32,5 @@ export function createHauntedPresentation(T,{renderer,scene,camera,traveler,keep
   charm?.traverse(o=>o.layers.set(0));const charmVisible=charm?.visible;if(charm)charm.visible=false;renderer.setRenderTarget(worldTarget);renderer.setClearColor(oldColor,alpha);renderer.render(scene,camera);const b={...renderer.info.render};
   if(charm)charm.visible=charmVisible;finish.uniforms.opaque.value=bg?1:0;renderer.setRenderTarget(null);renderer.render(finishScene,finishCamera);stats={calls:a.calls+b.calls+1,triangles:a.triangles+b.triangles+2};
  }
- return{render,metrics:()=>({technique:'live-eight-angle-pixel-impostor',sprite:[96,128],worldPixels:[worldTarget.width,worldTarget.height],angle,...stats}),dispose(){scene.remove(sprite);}};
+ return{render,metrics:()=>({technique:sprite.visible?'glance-eight-angle-impostor':'direct-skinned-pixel-world',sprite:[96,128],worldPixels:[worldTarget.width,worldTarget.height],angle,...stats}),dispose(){scene.remove(sprite);}};
 }

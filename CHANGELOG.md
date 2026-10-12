@@ -1,3 +1,6 @@
+## P1.5 — 12 October2026 — partial protected review
+Independent context/detail camera goals; rigid world and fixed normal actor scale; paused-state full actor/tool framing; direct skinned Watch/Inspect; original Blender island/material revisions and anchored accessible instruments. No save-schema/gameplay rewrite or native deployment. Art target remains unmet; see docs/IMAGE-LOCKED-P15-REVIEW-2026-10-12.md for measured checks and scope cuts.
+
 ## P1.1 — 12 October2026
 Integrated home-life presentation: sustained saved journal activity, coherent activity hands/ladle, wider watch view, companion roam, weather-driven bounded atmosphere, pond detail and accessible field instruments. No native alpha claim or save reset. See docs/DEMO-P11-RELEASE-2026-10-12.md.
 

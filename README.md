@@ -81,3 +81,5 @@ P1.2 haunted greenhouse art reset: see [release, limitations and recovery](docs/
 P1.3 reconstruction is an undeployed review branch; see [review report](docs/REFERENCE-P13-RELEASE-2026-10-12.md). Native P1.2 remains the working version pending art acceptance.
 
 The owner rejected the first P1.3 visual result. Its structural correction remains an isolated review build: [correction report](docs/REFERENCE-P13-CORRECTION-2026-10-12.md). No native replacement is authorized by passing tests.
+
+P1.4 remains a **partial, undeployed art review branch**, not an exact reference match: [evidence, tests and preservation](docs/REFERENCE-P14-REVIEW-2026-10-12.md). Native P1.2 remains intact.

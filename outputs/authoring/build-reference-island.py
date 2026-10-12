@@ -98,7 +98,7 @@ for i in range(35):
   p=(prev[0]*.91+random.uniform(-.15,.15),prev[1]-.48,prev[2]*.91);beam('hanging-root',prev,p,.035,'bark');orb('ivy',(p[0],p[1],p[2]),(.14,.23,.12),'leaf');prev=p
 category='paths'
 # Three coherent branches: porch/fire, pond and right tower.
-for start,end in [((-1.2,.3),(-3.2,1.5)),((-3.2,1.5),(2.5,3.2)),((2.5,3.2),(5,-.6)),((-1.2,.3),(4,-.8))]:
+for start,end in [((-1.2,.3),(-4.1,3.1)),((-4.1,3.1),(2.5,3.2)),((2.5,3.2),(5,-.6)),((-1.2,.3),(4,-.8))]:
  dx=end[0]-start[0];dz=end[1]-start[1];steps=int(math.hypot(dx,dz)*3)
  for i in range(steps+1):
   t=i/max(1,steps);x=start[0]+dx*t;z=start[1]+dz*t
@@ -349,9 +349,112 @@ for o in list(collections['terrain'].objects):
  if o.name.startswith(('floating-rock-fragment','fragment-moss-cap')):
   collections['terrain'].objects.unlink(o);coll('fragments').objects.link(o)
 
+# P1.4 crafted silhouette: fine leaf sprays replace broad low-poly crown masses.
+# Geometry is original and editable, exported through the same material batching.
+category='vegetation'
+for o in list(collections['vegetation'].objects):
+ if o.name.startswith(('broadleaf-canopy','individual-lantern-tree-leaves')):bpy.data.objects.remove(o,do_unlink=True)
+mat('leafSun',(.48,.54,.13));mat('leafCool',(.13,.29,.16));mat('rose',(.78,.34,.34));mat('glassHoney',(.92,.46,.10),.05,.65,.55)
+# Branchlets carry spatially clustered leaves instead of one flat canopy disk.
+leafGroups={k:([],[]) for k in ['leaf','leafGold','leafSun','leafCool']}
+for cluster in range(40):
+ a=cluster*2.39996;r=.35+1.85*math.sqrt((cluster+.5)/40);cx=-5+math.cos(a)*r;cz=.1+math.sin(a)*r*.86;cy=3.5+.65*(1-r/2.3)+random.uniform(-.22,.22)
+ beam('tree-fine-branch',(-5,2.25,.1),(cx,cy-.18,cz),.045,'bark',6)
+ for j in range(90):
+  az=random.random()*math.tau;rr=random.random()**.5*.58;x=cx+math.cos(az)*rr;z=cz+math.sin(az)*rr;y=cy+random.uniform(-.28,.32)
+  size=random.uniform(.10,.23);key=['leafCool','leaf','leafGold','leafSun'][(j+cluster)%4];v,f=leafGroups[key];n=len(v);dx=math.cos(az)*size;dz=math.sin(az)*size
+  v.extend([(x-dx,y,z-dz),(x-dz*.5,y+.035,z+dx*.5),(x+dx,y-.02,z+dz),(x+dz*.5,y-.025,z-dx*.5)]);f.extend([(n,n+1,n+2),(n,n+2,n+3)])
+for key,(v,f) in leafGroups.items():mesh('crafted-oak-leaves-'+key,v,f,key)
+# Gnarled, flared root feet and bark ribs give the lantern tree a tangible trunk.
+for i in range(11):
+ a=i*math.tau/11;beam('oak-root-buttress',(-5+math.cos(a)*.2,1.0,.1+math.sin(a)*.2),(-5+math.cos(a)*.95,height(-5,.1),.1+math.sin(a)*.8),.095,'bark',7)
+ beam('oak-bark-ridge',(-5+math.cos(a)*.29,.8,.1+math.sin(a)*.29),(-5+math.cos(a)*.18,2.7,.1+math.sin(a)*.18),.035,'oak',5)
+# Fern rosettes, flowers and leaves on the cliff rim provide layered fine silhouettes.
+for i in range(170):
+ a=random.random()*math.tau;x=7.8*math.cos(a);z=4.85*math.sin(a);y=height(x,z)
+ if .43<a<.8:continue
+ for k in range(5):
+  az=k*math.tau/5+i;dx=math.cos(az)*.21;dz=math.sin(az)*.21
+  mesh('fern-frond',[(x,y+.03,z),(x+dx*.5-dz*.12,y+.22,z+dz*.5+dx*.12),(x+dx,y+.12,z+dz),(x+dx*.5+dz*.12,y+.22,z+dz*.5-dx*.12)],[(0,1,2),(0,2,3)],'leafGold' if i%4==0 else 'leafCool')
+ if i%3==0:
+  for k in range(4):
+   az=k*1.57;orb('rim-blossom',(x+math.cos(az)*.035,y+.24,z+math.sin(az)*.035),(.04,.025,.04),'whiteflower' if i%2 else 'rose')
+# True shingle quads follow the roof plane; no rotated bars floating across the ridge.
+category='home'
+for o in list(collections['home'].objects):
+ if o.name.startswith('roof-shingle'):bpy.data.objects.remove(o,do_unlink=True)
+for j in range(20):
+ t0=j/20;t1=(j+1.14)/20
+ for k in range(10):
+  z0=hz-depth/2+k*depth/10;z1=z0+depth/10-.018
+  mesh('hand-cut-roof-shingle',[(hx-w*(1-t0)-.025,base+ridge*t0+.045,z0),(hx-w*(1-t1)-.025,base+ridge*t1+.045,z0),(hx-w*(1-t1)-.025,base+ridge*t1+.045,z1),(hx-w*(1-t0)-.025,base+ridge*t0+.045,z1)],[(0,1,2,3)],'copper' if (j+k)%7==0 else 'bark')
+# Honey-lit greenhouse: planted silhouettes behind real translucent glazing.
+for j in range(5):
+ for k in range(7):
+  t=(j+.5)/5;x=hx+w*(1-t)-.10;y=base+ridge*t-.13;z=hz-depth/2+(k+.5)*depth/7
+  orb('glasshouse-leaf',(x,y,z),(.14,.20,.17),'leafSun' if (j+k)%2 else 'moss',2)
+  if (j+k)%3==0:orb('glasshouse-fruit',(x+.06,y-.08,z),(.065,.065,.065),'flower',2)
+for k in range(6):
+ z0=hz-depth/2+(k+.5)*depth/6
+ box('greenhouse-side-lit-pane',(hx+w-.03,1.04,z0),(.035,.65,.49),'glassHoney')
+ beam('side-window-stile',(hx+w+.02,.68,z0+.26),(hx+w+.02,1.42,z0+.26),.035,'copper')
+# Faceted architraves, sill corbels and chimney masonry.
+for xx in [hx-1.25,hx+1.25]:
+ box('window-sill',(xx,.96,.10),(.8,.10,.20),'copper',.025)
+ for sign in [-1,1]:beam('window-carved-frame',(xx+sign*.34,1.0,.12),(xx+sign*.34,2.12,.12),.065,'oak')
+for yy in [3.4,3.65,3.9,4.15,4.4,4.65,4.9,5.15]:
+ for j in range(3):box('chimney-individual-brick',(hx+.7+j*.19,yy,hz-1.40),(.17,.22,.07),'rockLight' if j%2 else 'path',.018)
+# Lived-in outdoor furniture at the rear garden; not phantom interaction targets.
+category='fences'
+for x,z in [(5.4,-1.6),(-6.5,1.0)]:
+ box('garden-bench-seat',(x,.98,z),(.9,.12,.38),'oak',.03)
+ for sign in [-1,1]:beam('garden-bench-leg',(x+sign*.34,height(x,z),z),(x+sign*.34,.98,z),.06,'bark')
+# Richer shore: reeds, pebbles, lily petals and floating moving-light ribbons.
+category='water'
+for i in range(60):
+ a=i*math.tau/60;x=3.5+2.16*math.cos(a);z=1.65+1.59*math.sin(a)
+ if 1<a<1.55:continue
+ orb('shore-pebble',(x+random.uniform(-.15,.15),.56,z+random.uniform(-.10,.10)),(.075,.06,.09),'path' if i%3 else 'rock')
+ if i%4==0:
+  for k in range(3):beam('shore-reed',(x,.47,z),(x+.05*k,.83+.1*k,z+.03*k),.012,'leafGold',4)
+for i in range(26):
+ x=random.uniform(2.2,4.8);z=random.uniform(.7,2.7)
+ if ((x-3.5)/1.8)**2+((z-1.65)/1.2)**2>1:continue
+ mesh('amber-water-glint',[(x-.05,.456,z),(x+.12,.456,z),(x+.09,.456,z+.025),(x-.02,.456,z+.025)],[(0,1,2,3)],'amber' if i%3 else 'foam')
+# A segmented curtain flows clear of the rock; a mist crown marks its lower reach.
+for i in range(8):
+ x=4.55+i*.13
+ orb('waterfall-spray',(x,-5.9+random.uniform(-.18,.18),5.35),(.15,.09,.15),'foam',1)
+# Copper plates, rivets and layered bevels make the underside a crafted artifact.
+category='undercroft'
+for i in range(16):
+ a=i*math.tau/16;x=math.cos(a)*1.04;z=.8+math.sin(a)*1.04
+ orb('engine-rivet',(x,-4.12,z),(.07,.07,.07),'verdigris',2)
+ beam('engine-cap-strut',(x,-3.84,z),(x*.55,-3.3,.8+(z-.8)*.55),.045,'copper')
+for x,y,z in [(-4.3,-1.6,4.91),(-1.4,-2.3,4.63),(1.45,-2.8,4.23)]:
+ for k in range(6):orb('chamber-frame-rivet',(x+k*.18,y+.65,z),(.045,.045,.035),'verdigris',1)
+# A real inclined planting bed under the glazed slope prevents the distant
+# opposite roof showing through every pane. Leaves stand above its warm soil.
+category='home';mat('greenhouseEarth',(.32,.19,.045),0,.25)
+mesh('greenhouse-inclined-bed',[(hx+w-.11,base-.08,hz-depth/2+.03),(hx-.04,base+ridge-.18,hz-depth/2+.03),(hx-.04,base+ridge-.18,hz+depth/2-.03),(hx+w-.11,base-.08,hz+depth/2-.03)],[(0,1,2,3)],'greenhouseEarth')
+# Thin rooted fracture plates break the too-regular lower rock outline.
+category='terrain'
+for i in range(80):
+ a=i*2.39996;yy=-.8-(i%7)*.45;r=.97+yy*.055;x=8.3*r*math.cos(a);z=5.35*r*math.sin(a)
+ orb('fractured-cliff-scale',(x,yy,z),(.30+random.random()*.23,.28+random.random()*.32,.24+random.random()*.17),'rock' if i%3 else 'rockLight',2)
+category='vegetation'
+for i in range(50):
+ a=i*2.39996;yy=-.3-(i%4)*.30;x=8.25*math.cos(a);z=5.30*math.sin(a)
+ for k in range(5):
+  dx=math.sin(a+k)*.10;dz=math.cos(a+k)*.10;mesh('cliff-ivy-leaf',[(x-dx,yy-k*.19,z-dz),(x+.10,yy+.05-k*.19,z),(x+dx,yy-.10-k*.19,z+dz),(x-.10,yy-.04-k*.19,z)],[(0,1,2),(0,2,3)],'leafGold' if i%4 else 'leafCool')
+# P1.4 material treatment: warm cut stone, copper highlights, textured foliage.
+for key in ['path','rockLight','oak','copper']:
+ M[key].node_tree.nodes.get('Principled BSDF').inputs['Roughness'].default_value=.58 if key=='copper' else .76
+M['glass'].node_tree.nodes.get('Principled BSDF').inputs['Emission Strength'].default_value=.85
+
 # Named origins/interaction metadata remain editable and export as empties.
 category='anchors'
-anchors={'door':(-1.2,.65,.5),'rest':(-3.2,height(-3.2,1.5),1.5),'hearth':(-1.6,height(-1.6,1.65),1.65),'fish':(2.5,height(2.5,3.3),3.3),'garden':(3.8,height(3.8,-.8),-.8),'chimney':(-.3,5.3,-2.9)}
+anchors={'door':(-1.2,.65,.5),'rest':(-4.1,height(-4.1,3.1),3.1),'hearth':(-2.5,height(-2.5,3.25),3.25),'fish':(2.5,height(2.5,3.3),3.3),'garden':(3.8,height(3.8,-.8),-.8),'chimney':(-.3,5.3,-2.9)}
 for n,p in anchors.items():o=bpy.data.objects.new('anchor-'+n,None);o.location=P(p);coll(category).objects.link(o)
 # A broader cottage silhouette, preserving actual entrance height and center anchor.
 bpy.context.view_layer.update()
@@ -375,7 +478,7 @@ bpy.ops.object.camera_add(location=(9,-30,17));camera=bpy.context.object;camera.
 for p,color,power,size in [((-7,-12,15),(1,.67,.32),700,10),((5,6,10),(.22,.43,1),1200,9),((-3,-12,-2),(.45,.58,1),650,8)]:
  bpy.ops.object.light_add(type='AREA',location=p);o=bpy.context.object;o.data.color=color;o.data.energy=power;o.data.shape='DISK';o.data.size=size;o.rotation_euler=(-o.location).to_track_quat('-Z','Y').to_euler()
 for p,c in [((-.5,2,1.1),(1,.38,.05)),((0,-4.8,.8),(.05,.6,1)),((-5,2,.1),(1,.45,.08)),((0,2.3,-1.8),(1,.45,.09)),((6,2,-.4),(1,.45,.08)),((-3,-1.8,4),(1,.45,.08))]:
- bpy.ops.object.light_add(type='POINT',location=P(p));bpy.context.object.data.energy=90;bpy.context.object.data.color=c;bpy.context.object.data.shadow_soft_size=1
+ bpy.ops.object.light_add(type='POINT',location=P(p));bpy.context.object.data.energy=180;bpy.context.object.data.color=c;bpy.context.object.data.shadow_soft_size=1
 scene.render.engine='BLENDER_EEVEE';scene.render.resolution_x=460;scene.render.resolution_y=240;scene.render.resolution_percentage=100;scene.render.image_settings.file_format='PNG';scene.render.filepath=os.path.join(out,'reference-island-blender.png');scene.view_settings.view_transform='AgX'
 # Blender 5.2 compositor node tree is scene.compositing_node_group.
 try:

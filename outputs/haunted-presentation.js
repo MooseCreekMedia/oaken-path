@@ -12,8 +12,8 @@ export function createHauntedPresentation(T,{renderer,scene,camera,traveler,keep
  void main(){vec4 a=texture2D(image,uv0);vec3 c=a.rgb*1.45;float l=lum(c),edge=0.;vec3 glow=vec3(0.);
  for(int i=0;i<4;i++){vec2 v=i==0?vec2(1.,0.):i==1?vec2(-1.,0.):i==2?vec2(0.,1.):vec2(0.,-1.);vec3 n=texture2D(image,uv0+v*texel).rgb;edge=max(edge,lum(n)-l);glow+=max(vec3(0.),n-vec3(.68));}
  c=mix(c,c*vec3(.52,.49,.65),smoothstep(.11,.28,edge)*.40);
- c+=glow*.12;c=mix(c,vec3(l)*vec3(.86,.89,1.08),.10);
- c=pow(max(c,vec3(0.)),vec3(1./2.2));float d=mod(floor(gl_FragCoord.x)+floor(gl_FragCoord.y)*2.,4.)/4.;c=floor(c*64.+.5)/64.;
+ for(int j=0;j<4;j++){vec2 v=j==0?vec2(2.,2.):j==1?vec2(-2.,2.):j==2?vec2(2.,-2.):vec2(-2.,-2.);glow+=max(vec3(0.),texture2D(image,uv0+v*texel).rgb-vec3(.72))*.35;}c+=glow*.21;c=mix(c,vec3(l)*vec3(.86,.89,1.08),.10);
+ c=pow(max(c,vec3(0.)),vec3(1./2.2));float d=mod(floor(gl_FragCoord.x)+floor(gl_FragCoord.y)*2.,4.)/4.;c=floor(c*96.+.3+d*.4)/96.;
  c=pow(max(c,vec3(0.)),vec3(2.2));gl_FragColor=vec4(c,mix(a.a,1.,opaque));
  #include <colorspace_fragment>
  }`}));const screen=new T.Mesh(keep(new T.PlaneGeometry(2,2)),finish);screen.onBeforeRender=()=>{};finishScene.add(screen);

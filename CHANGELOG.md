@@ -73,3 +73,6 @@ Original Blender-authored reference island and legal physical home pond approach
 
 ## P1.3 structural visual correction — review only
 Tiered cliff/undercroft architecture, suspended cyan engine, floating fragments, branching conifers, clustered vegetation, broader cottage, corrected entry/waterfall channel, spatial fishing contact and ripples, native-size framing and compact brass/wood instruments. Native deployment stays untouched; see docs/REFERENCE-P13-CORRECTION-2026-10-12.md.
+
+## 2026-10-12 — P1.4 partial reference-world review
+Original Blender foliage/roof/greenhouse/shore/cliff/core refinement; foreground activity mapping, bounded lighting/flow/bloom and circular field instruments. Sixteen Node and ten hardware browser suites, final targeted shader reruns and native-size continuous evidence. No native deployment or artistic acceptance. See docs/REFERENCE-P14-REVIEW-2026-10-12.md.

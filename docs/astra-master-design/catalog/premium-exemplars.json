@@ -1,0 +1,482 @@
+[
+  {
+    "itemId": "concept.weapon.hh.longsword.vigil",
+    "priority": "P1 hero",
+    "status": "SPEC ONLY",
+    "brief": "Model the leaf blade and short swept guard; a rearward protective fin; segmented lantern cage. Preserve patinated copper and smoked oak; make the warmth reservoir an actual recessed mechanism, not a decal.",
+    "contactProof": "hand grip/stow + strike",
+    "tinyProof": "weapon family recognized atWatch",
+    "sourceDeliverables": [
+      "editable Blender",
+      "exported GLB + anchor metadata",
+      "three LOD icons",
+      "eight-angle runtime capture"
+    ],
+    "notProduced": true
+  },
+  {
+    "itemId": "concept.item.hh.bracers.field",
+    "priority": "P1 hero",
+    "status": "SPEC ONLY",
+    "brief": "Model the folded narrow bracers profile with a locking travel joint; segmented lantern cage. Preserve patinated copper and smoked oak; make the warmth reservoir an actual recessed mechanism, not a decal.",
+    "contactProof": "wrist/elbow flex without clipping",
+    "tinyProof": "forearm distinct from bare sleeve",
+    "sourceDeliverables": [
+      "editable Blender",
+      "exported GLB + anchor metadata",
+      "three LOD icons",
+      "eight-angle runtime capture"
+    ],
+    "notProduced": true
+  },
+  {
+    "itemId": "concept.item.hh.backpack.field",
+    "priority": "P1 hero",
+    "status": "SPEC ONLY",
+    "brief": "Model the folded narrow backpack profile with a locking travel joint; segmented lantern cage. Preserve patinated copper and smoked oak; make the warmth reservoir an actual recessed mechanism, not a decal.",
+    "contactProof": "shoulder straps/bedroll clearance",
+    "tinyProof": "rear silhouette distinct atGlance",
+    "sourceDeliverables": [
+      "editable Blender",
+      "exported GLB + anchor metadata",
+      "three LOD icons",
+      "eight-angle runtime capture"
+    ],
+    "notProduced": true
+  },
+  {
+    "itemId": "concept.item.hh.kettle.hearth",
+    "priority": "P1 hero",
+    "status": "SPEC ONLY",
+    "brief": "Model the broad stable kettle profile with a repairable inset; segmented lantern cage. Preserve patinated copper and smoked oak; make the warmth reservoir an actual recessed mechanism, not a decal.",
+    "contactProof": "station placement/use and cleanup",
+    "tinyProof": "purpose readable during continuous action",
+    "sourceDeliverables": [
+      "editable Blender",
+      "exported GLB + anchor metadata",
+      "three LOD icons",
+      "eight-angle runtime capture"
+    ],
+    "notProduced": true
+  },
+  {
+    "itemId": "concept.weapon.nq.carbine.vigil",
+    "priority": "later premium",
+    "status": "SPEC ONLY",
+    "brief": "Model the compact barrel and folding stock; a rearward protective fin; offset ceramic conduit. Preserve ink ceramic and insulated wire; make the charge conductor an actual recessed mechanism, not a decal.",
+    "contactProof": "hand grip/stow + strike",
+    "tinyProof": "weapon family recognized atWatch",
+    "sourceDeliverables": [
+      "editable Blender",
+      "exported GLB + anchor metadata",
+      "three LOD icons",
+      "eight-angle runtime capture"
+    ],
+    "notProduced": true
+  },
+  {
+    "itemId": "concept.item.nq.bracers.field",
+    "priority": "later premium",
+    "status": "SPEC ONLY",
+    "brief": "Model the folded narrow bracers profile with a locking travel joint; offset ceramic conduit. Preserve ink ceramic and insulated wire; make the charge conductor an actual recessed mechanism, not a decal.",
+    "contactProof": "wrist/elbow flex without clipping",
+    "tinyProof": "forearm distinct from bare sleeve",
+    "sourceDeliverables": [
+      "editable Blender",
+      "exported GLB + anchor metadata",
+      "three LOD icons",
+      "eight-angle runtime capture"
+    ],
+    "notProduced": true
+  },
+  {
+    "itemId": "concept.item.nq.backpack.field",
+    "priority": "later premium",
+    "status": "SPEC ONLY",
+    "brief": "Model the folded narrow backpack profile with a locking travel joint; offset ceramic conduit. Preserve ink ceramic and insulated wire; make the charge conductor an actual recessed mechanism, not a decal.",
+    "contactProof": "shoulder straps/bedroll clearance",
+    "tinyProof": "rear silhouette distinct atGlance",
+    "sourceDeliverables": [
+      "editable Blender",
+      "exported GLB + anchor metadata",
+      "three LOD icons",
+      "eight-angle runtime capture"
+    ],
+    "notProduced": true
+  },
+  {
+    "itemId": "concept.item.nq.stove.hearth",
+    "priority": "later premium",
+    "status": "SPEC ONLY",
+    "brief": "Model the broad stable stove profile with a repairable inset; offset ceramic conduit. Preserve ink ceramic and insulated wire; make the charge conductor an actual recessed mechanism, not a decal.",
+    "contactProof": "station placement/use and cleanup",
+    "tinyProof": "purpose readable during continuous action",
+    "sourceDeliverables": [
+      "editable Blender",
+      "exported GLB + anchor metadata",
+      "three LOD icons",
+      "eight-angle runtime capture"
+    ],
+    "notProduced": true
+  },
+  {
+    "itemId": "concept.weapon.fg.longbow.vigil",
+    "priority": "later premium",
+    "status": "SPEC ONLY",
+    "brief": "Model the tall narrow limbs and horn tips; a rearward protective fin; branch-fork binding. Preserve sapglass and woven bark; make the sustaining sap channel an actual recessed mechanism, not a decal.",
+    "contactProof": "hand grip/stow + strike",
+    "tinyProof": "weapon family recognized atWatch",
+    "sourceDeliverables": [
+      "editable Blender",
+      "exported GLB + anchor metadata",
+      "three LOD icons",
+      "eight-angle runtime capture"
+    ],
+    "notProduced": true
+  },
+  {
+    "itemId": "concept.item.fg.bracers.field",
+    "priority": "later premium",
+    "status": "SPEC ONLY",
+    "brief": "Model the folded narrow bracers profile with a locking travel joint; branch-fork binding. Preserve sapglass and woven bark; make the sustaining sap channel an actual recessed mechanism, not a decal.",
+    "contactProof": "wrist/elbow flex without clipping",
+    "tinyProof": "forearm distinct from bare sleeve",
+    "sourceDeliverables": [
+      "editable Blender",
+      "exported GLB + anchor metadata",
+      "three LOD icons",
+      "eight-angle runtime capture"
+    ],
+    "notProduced": true
+  },
+  {
+    "itemId": "concept.item.fg.backpack.field",
+    "priority": "later premium",
+    "status": "SPEC ONLY",
+    "brief": "Model the folded narrow backpack profile with a locking travel joint; branch-fork binding. Preserve sapglass and woven bark; make the sustaining sap channel an actual recessed mechanism, not a decal.",
+    "contactProof": "shoulder straps/bedroll clearance",
+    "tinyProof": "rear silhouette distinct atGlance",
+    "sourceDeliverables": [
+      "editable Blender",
+      "exported GLB + anchor metadata",
+      "three LOD icons",
+      "eight-angle runtime capture"
+    ],
+    "notProduced": true
+  },
+  {
+    "itemId": "concept.item.fg.planter.hearth",
+    "priority": "later premium",
+    "status": "SPEC ONLY",
+    "brief": "Model the broad stable planter profile with a repairable inset; branch-fork binding. Preserve sapglass and woven bark; make the sustaining sap channel an actual recessed mechanism, not a decal.",
+    "contactProof": "station placement/use and cleanup",
+    "tinyProof": "purpose readable during continuous action",
+    "sourceDeliverables": [
+      "editable Blender",
+      "exported GLB + anchor metadata",
+      "three LOD icons",
+      "eight-angle runtime capture"
+    ],
+    "notProduced": true
+  },
+  {
+    "itemId": "concept.weapon.bm.warhammer.vigil",
+    "priority": "later premium",
+    "status": "SPEC ONLY",
+    "brief": "Model the square striking face and rear pick; a rearward protective fin; exposed clock latch. Preserve brass and blue steel; make the timed counter latch an actual recessed mechanism, not a decal.",
+    "contactProof": "hand grip/stow + strike",
+    "tinyProof": "weapon family recognized atWatch",
+    "sourceDeliverables": [
+      "editable Blender",
+      "exported GLB + anchor metadata",
+      "three LOD icons",
+      "eight-angle runtime capture"
+    ],
+    "notProduced": true
+  },
+  {
+    "itemId": "concept.item.bm.bracers.field",
+    "priority": "later premium",
+    "status": "SPEC ONLY",
+    "brief": "Model the folded narrow bracers profile with a locking travel joint; exposed clock latch. Preserve brass and blue steel; make the timed counter latch an actual recessed mechanism, not a decal.",
+    "contactProof": "wrist/elbow flex without clipping",
+    "tinyProof": "forearm distinct from bare sleeve",
+    "sourceDeliverables": [
+      "editable Blender",
+      "exported GLB + anchor metadata",
+      "three LOD icons",
+      "eight-angle runtime capture"
+    ],
+    "notProduced": true
+  },
+  {
+    "itemId": "concept.item.bm.backpack.field",
+    "priority": "later premium",
+    "status": "SPEC ONLY",
+    "brief": "Model the folded narrow backpack profile with a locking travel joint; exposed clock latch. Preserve brass and blue steel; make the timed counter latch an actual recessed mechanism, not a decal.",
+    "contactProof": "shoulder straps/bedroll clearance",
+    "tinyProof": "rear silhouette distinct atGlance",
+    "sourceDeliverables": [
+      "editable Blender",
+      "exported GLB + anchor metadata",
+      "three LOD icons",
+      "eight-angle runtime capture"
+    ],
+    "notProduced": true
+  },
+  {
+    "itemId": "concept.item.bm.whetstone.hearth",
+    "priority": "later premium",
+    "status": "SPEC ONLY",
+    "brief": "Model the broad stable whetstone profile with a repairable inset; exposed clock latch. Preserve brass and blue steel; make the timed counter latch an actual recessed mechanism, not a decal.",
+    "contactProof": "station placement/use and cleanup",
+    "tinyProof": "purpose readable during continuous action",
+    "sourceDeliverables": [
+      "editable Blender",
+      "exported GLB + anchor metadata",
+      "three LOD icons",
+      "eight-angle runtime capture"
+    ],
+    "notProduced": true
+  },
+  {
+    "itemId": "concept.weapon.sa.spear.vigil",
+    "priority": "later premium",
+    "status": "SPEC ONLY",
+    "brief": "Model the slender leaf point and ferrule; a rearward protective fin; curved float chamber. Preserve sea-glass and saltwood; make the flow-balance chamber an actual recessed mechanism, not a decal.",
+    "contactProof": "hand grip/stow + strike",
+    "tinyProof": "weapon family recognized atWatch",
+    "sourceDeliverables": [
+      "editable Blender",
+      "exported GLB + anchor metadata",
+      "three LOD icons",
+      "eight-angle runtime capture"
+    ],
+    "notProduced": true
+  },
+  {
+    "itemId": "concept.item.sa.bracers.field",
+    "priority": "later premium",
+    "status": "SPEC ONLY",
+    "brief": "Model the folded narrow bracers profile with a locking travel joint; curved float chamber. Preserve sea-glass and saltwood; make the flow-balance chamber an actual recessed mechanism, not a decal.",
+    "contactProof": "wrist/elbow flex without clipping",
+    "tinyProof": "forearm distinct from bare sleeve",
+    "sourceDeliverables": [
+      "editable Blender",
+      "exported GLB + anchor metadata",
+      "three LOD icons",
+      "eight-angle runtime capture"
+    ],
+    "notProduced": true
+  },
+  {
+    "itemId": "concept.item.sa.backpack.field",
+    "priority": "later premium",
+    "status": "SPEC ONLY",
+    "brief": "Model the folded narrow backpack profile with a locking travel joint; curved float chamber. Preserve sea-glass and saltwood; make the flow-balance chamber an actual recessed mechanism, not a decal.",
+    "contactProof": "shoulder straps/bedroll clearance",
+    "tinyProof": "rear silhouette distinct atGlance",
+    "sourceDeliverables": [
+      "editable Blender",
+      "exported GLB + anchor metadata",
+      "three LOD icons",
+      "eight-angle runtime capture"
+    ],
+    "notProduced": true
+  },
+  {
+    "itemId": "concept.item.sa.kayakmodule.hearth",
+    "priority": "later premium",
+    "status": "SPEC ONLY",
+    "brief": "Model the broad stable kayakmodule profile with a repairable inset; curved float chamber. Preserve sea-glass and saltwood; make the flow-balance chamber an actual recessed mechanism, not a decal.",
+    "contactProof": "station placement/use and cleanup",
+    "tinyProof": "purpose readable during continuous action",
+    "sourceDeliverables": [
+      "editable Blender",
+      "exported GLB + anchor metadata",
+      "three LOD icons",
+      "eight-angle runtime capture"
+    ],
+    "notProduced": true
+  },
+  {
+    "itemId": "concept.weapon.rc.greatblade.vigil",
+    "priority": "later premium",
+    "status": "SPEC ONLY",
+    "brief": "Model the broad stepped blade and long grip; a rearward protective fin; layered felt collar. Preserve bone ceramic and felt; make the insulating baffle an actual recessed mechanism, not a decal.",
+    "contactProof": "hand grip/stow + strike",
+    "tinyProof": "weapon family recognized atWatch",
+    "sourceDeliverables": [
+      "editable Blender",
+      "exported GLB + anchor metadata",
+      "three LOD icons",
+      "eight-angle runtime capture"
+    ],
+    "notProduced": true
+  },
+  {
+    "itemId": "concept.item.rc.bracers.field",
+    "priority": "later premium",
+    "status": "SPEC ONLY",
+    "brief": "Model the folded narrow bracers profile with a locking travel joint; layered felt collar. Preserve bone ceramic and felt; make the insulating baffle an actual recessed mechanism, not a decal.",
+    "contactProof": "wrist/elbow flex without clipping",
+    "tinyProof": "forearm distinct from bare sleeve",
+    "sourceDeliverables": [
+      "editable Blender",
+      "exported GLB + anchor metadata",
+      "three LOD icons",
+      "eight-angle runtime capture"
+    ],
+    "notProduced": true
+  },
+  {
+    "itemId": "concept.item.rc.backpack.field",
+    "priority": "later premium",
+    "status": "SPEC ONLY",
+    "brief": "Model the folded narrow backpack profile with a locking travel joint; layered felt collar. Preserve bone ceramic and felt; make the insulating baffle an actual recessed mechanism, not a decal.",
+    "contactProof": "shoulder straps/bedroll clearance",
+    "tinyProof": "rear silhouette distinct atGlance",
+    "sourceDeliverables": [
+      "editable Blender",
+      "exported GLB + anchor metadata",
+      "three LOD icons",
+      "eight-angle runtime capture"
+    ],
+    "notProduced": true
+  },
+  {
+    "itemId": "concept.item.rc.bedroll.hearth",
+    "priority": "later premium",
+    "status": "SPEC ONLY",
+    "brief": "Model the broad stable bedroll profile with a repairable inset; layered felt collar. Preserve bone ceramic and felt; make the insulating baffle an actual recessed mechanism, not a decal.",
+    "contactProof": "station placement/use and cleanup",
+    "tinyProof": "purpose readable during continuous action",
+    "sourceDeliverables": [
+      "editable Blender",
+      "exported GLB + anchor metadata",
+      "three LOD icons",
+      "eight-angle runtime capture"
+    ],
+    "notProduced": true
+  },
+  {
+    "itemId": "concept.weapon.sh.wand.vigil",
+    "priority": "later premium",
+    "status": "SPEC ONLY",
+    "brief": "Model the tapered focus with thumb rest; a rearward protective fin; vented resin capsule. Preserve amber resin and dark reed; make the sealed spore capsule an actual recessed mechanism, not a decal.",
+    "contactProof": "hand grip/stow + strike",
+    "tinyProof": "weapon family recognized atWatch",
+    "sourceDeliverables": [
+      "editable Blender",
+      "exported GLB + anchor metadata",
+      "three LOD icons",
+      "eight-angle runtime capture"
+    ],
+    "notProduced": true
+  },
+  {
+    "itemId": "concept.item.sh.bracers.field",
+    "priority": "later premium",
+    "status": "SPEC ONLY",
+    "brief": "Model the folded narrow bracers profile with a locking travel joint; vented resin capsule. Preserve amber resin and dark reed; make the sealed spore capsule an actual recessed mechanism, not a decal.",
+    "contactProof": "wrist/elbow flex without clipping",
+    "tinyProof": "forearm distinct from bare sleeve",
+    "sourceDeliverables": [
+      "editable Blender",
+      "exported GLB + anchor metadata",
+      "three LOD icons",
+      "eight-angle runtime capture"
+    ],
+    "notProduced": true
+  },
+  {
+    "itemId": "concept.item.sh.backpack.field",
+    "priority": "later premium",
+    "status": "SPEC ONLY",
+    "brief": "Model the folded narrow backpack profile with a locking travel joint; vented resin capsule. Preserve amber resin and dark reed; make the sealed spore capsule an actual recessed mechanism, not a decal.",
+    "contactProof": "shoulder straps/bedroll clearance",
+    "tinyProof": "rear silhouette distinct atGlance",
+    "sourceDeliverables": [
+      "editable Blender",
+      "exported GLB + anchor metadata",
+      "three LOD icons",
+      "eight-angle runtime capture"
+    ],
+    "notProduced": true
+  },
+  {
+    "itemId": "concept.item.sh.lantern.hearth",
+    "priority": "later premium",
+    "status": "SPEC ONLY",
+    "brief": "Model the broad stable lantern profile with a repairable inset; vented resin capsule. Preserve amber resin and dark reed; make the sealed spore capsule an actual recessed mechanism, not a decal.",
+    "contactProof": "station placement/use and cleanup",
+    "tinyProof": "purpose readable during continuous action",
+    "sourceDeliverables": [
+      "editable Blender",
+      "exported GLB + anchor metadata",
+      "three LOD icons",
+      "eight-angle runtime capture"
+    ],
+    "notProduced": true
+  },
+  {
+    "itemId": "concept.weapon.af.coillance.vigil",
+    "priority": "later premium",
+    "status": "SPEC ONLY",
+    "brief": "Model the forked emitter and insulated long rail; a rearward protective fin; counterweighted orbit hoop. Preserve meteoric iron and violet glass; make the inertial stabilizer an actual recessed mechanism, not a decal.",
+    "contactProof": "hand grip/stow + strike",
+    "tinyProof": "weapon family recognized atWatch",
+    "sourceDeliverables": [
+      "editable Blender",
+      "exported GLB + anchor metadata",
+      "three LOD icons",
+      "eight-angle runtime capture"
+    ],
+    "notProduced": true
+  },
+  {
+    "itemId": "concept.item.af.bracers.field",
+    "priority": "later premium",
+    "status": "SPEC ONLY",
+    "brief": "Model the folded narrow bracers profile with a locking travel joint; counterweighted orbit hoop. Preserve meteoric iron and violet glass; make the inertial stabilizer an actual recessed mechanism, not a decal.",
+    "contactProof": "wrist/elbow flex without clipping",
+    "tinyProof": "forearm distinct from bare sleeve",
+    "sourceDeliverables": [
+      "editable Blender",
+      "exported GLB + anchor metadata",
+      "three LOD icons",
+      "eight-angle runtime capture"
+    ],
+    "notProduced": true
+  },
+  {
+    "itemId": "concept.item.af.backpack.field",
+    "priority": "later premium",
+    "status": "SPEC ONLY",
+    "brief": "Model the folded narrow backpack profile with a locking travel joint; counterweighted orbit hoop. Preserve meteoric iron and violet glass; make the inertial stabilizer an actual recessed mechanism, not a decal.",
+    "contactProof": "shoulder straps/bedroll clearance",
+    "tinyProof": "rear silhouette distinct atGlance",
+    "sourceDeliverables": [
+      "editable Blender",
+      "exported GLB + anchor metadata",
+      "three LOD icons",
+      "eight-angle runtime capture"
+    ],
+    "notProduced": true
+  },
+  {
+    "itemId": "concept.item.af.valve.hearth",
+    "priority": "later premium",
+    "status": "SPEC ONLY",
+    "brief": "Model the broad stable valve profile with a repairable inset; counterweighted orbit hoop. Preserve meteoric iron and violet glass; make the inertial stabilizer an actual recessed mechanism, not a decal.",
+    "contactProof": "station placement/use and cleanup",
+    "tinyProof": "purpose readable during continuous action",
+    "sourceDeliverables": [
+      "editable Blender",
+      "exported GLB + anchor metadata",
+      "three LOD icons",
+      "eight-angle runtime capture"
+    ],
+    "notProduced": true
+  }
+]

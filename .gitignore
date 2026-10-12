@@ -134,3 +134,6 @@
 !/outputs/launch-living-preview.py
 !/outputs/cinder-orchard.json
 !/outputs/cinder-orchard.coverage.json
+
+# Original reusable Blender garment; private profiles/evidence remain excluded.
+!/outputs/assets/reference/traveler-coat.glb

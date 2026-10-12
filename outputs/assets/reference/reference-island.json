@@ -1,5 +1,5 @@
 {
-  "version": 16,
+  "version": 17,
   "rooms": {
     "foyer": {
       "floor": 0.78,
@@ -408,20 +408,27 @@
     "cellar_interior",
     "service_bridge",
     "dock_shell",
-    "navigation"
+    "navigation",
+    "workshop_shell",
+    "workshop_furnishing",
+    "asset_library"
   ],
   "files": {
     "reference-island.blend": {
-      "bytes": 3241071,
-      "sha256": "2237e17114a520274b1bccc8280f9a6ab2c51f6dd825cfa36a7a353e12b46c7d"
+      "bytes": 4129345,
+      "sha256": "bea290d8fe440821a5fa20a3cd68730ca4149b1e4168ea324ba7e27da39e0e50"
     },
     "reference-island.glb": {
-      "bytes": 11801988,
-      "sha256": "d989d850e2d3e3dc39ea43fac873cd9f239063fc373e0094d66d1dfc11f7625b"
+      "bytes": 12263076,
+      "sha256": "3bd527a73c4bd8fef00f80ab89016f67cb9b6f8edcf279818892620df00a4479"
     },
     "reference-island-blender.png": {
-      "bytes": 810750,
-      "sha256": "945ce038038db2c28264a9c2df7e67ad409bc04b91212abaafba32a846785aa9"
+      "bytes": 817079,
+      "sha256": "13fbc66830deca93c4f2f01f873275a2c72a875f71325cc853343dcc56b8ea37"
+    },
+    "traveler-coat.glb": {
+      "bytes": 72604,
+      "sha256": "8e6ef09891602a479cd18c03e13531f93669fbb351032869483785d4903ad725"
     }
   }
 }

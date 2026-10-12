@@ -83,3 +83,7 @@ Tiered cliff/undercroft architecture, suspended cyan engine, floating fragments,
 
 ## 2026-10-12 — P1.4 partial reference-world review
 Original Blender foliage/roof/greenhouse/shore/cliff/core refinement; foreground activity mapping, bounded lighting/flow/bloom and circular field instruments. Sixteen Node and ten hardware browser suites, final targeted shader reruns and native-size continuous evidence. No native deployment or artistic acceptance. See docs/REFERENCE-P14-REVIEW-2026-10-12.md.
+
+
+## 2026-10-13 — Studio art production (isolated preview)
+Corrected vertical waterfall phase direction, lower-reach spray/mist, and far-LOD belt/apron/beard suppression. Original Blender oak/cliff/shingles/glazing/planted ceramics/workshop/coat sources, material-batched exports and garment/flow/orbit regressions. Existing preview refresh preserves its save; native deployment is unchanged. Artistic fidelity remains partial. See docs/STUDIO-ART-PRODUCTION-2026-10-13.md.

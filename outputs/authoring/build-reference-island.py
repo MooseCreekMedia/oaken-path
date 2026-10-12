@@ -710,6 +710,9 @@ for obj in collections['terrain'].objects:
 # Remove obsolete glass-pane light emissions: lighting comes from shared real lights.
 M['glassHoney'].node_tree.nodes.get('Principled BSDF').inputs['Emission Strength'].default_value=.03
 
+# Original premium exemplar library, authored into this same editable scene.
+exec(compile(open(os.path.join(os.path.dirname(__file__),'studio-assets.py')).read(),'studio-assets.py','exec'),globals())
+
 # Consistent face-projected paint UVs on authored meshes, including direct mesh primitives.
 for c in collections.values():
  for o in c.objects:
@@ -736,6 +739,21 @@ except (AttributeError,TypeError):
  if 'Threshold' in gl.inputs:gl.inputs['Threshold'].default_value=1.1
  output=group.nodes.new('NodeGroupOutput');group.links.new(rl.outputs['Image'],gl.inputs['Image']);group.links.new(gl.outputs['Image'],output.inputs['Image'])
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out,'reference-island.blend'));bpy.ops.render.render(write_still=True)
+# Separate reusable garment from the same authoritative source.
+bpy.ops.object.select_all(action='DESELECT')
+cloth_groups={}
+for o in cloth_objects:
+ o.hide_render=False
+ cloth_groups.setdefault(o.data.materials[0].name,[]).append(o)
+cloth_objects=[]
+for material,objects in cloth_groups.items():
+ bpy.ops.object.select_all(action='DESELECT')
+ for o in objects:o.select_set(True)
+ bpy.context.view_layer.objects.active=objects[0];bpy.ops.object.join();objects[0].name='TravelCoat__'+material;cloth_objects.append(objects[0])
+bpy.ops.object.select_all(action='DESELECT')
+for o in cloth_objects:o.select_set(True)
+bpy.ops.export_scene.gltf(filepath=os.path.join(out,'traveler-coat.glb'),use_selection=True,export_format='GLB',export_yup=True,export_materials='EXPORT',export_cameras=False,export_lights=False)
+for o in cloth_objects:o.hide_render=True;o.select_set(False)
 # Batch each collection/material, retain animation/LOD categories and named anchors.
 for name,c in collections.items():
  groups={}
@@ -751,7 +769,7 @@ for c in collections.values():
  for o in c.objects:
   if not o.hide_render:o.select_set(True)
 bpy.ops.export_scene.gltf(filepath=os.path.join(out,'reference-island.glb'),use_selection=True,export_format='GLB',export_yup=True,export_materials='EXPORT',export_cameras=False,export_lights=False)
-manifest={'version':16,'rooms':rooms,'navigation':layout,'originalAuthor':'Alder / Oaken Path','license':'Original project artwork; private repository','referenceSHA256':'59afae70e2e20c410567923cfe2924e520a8f36bc5c365063020aa060986f655','units':'metres','sourceAxis':'Blender Z up; glTF Y up','anchors':anchors,'surface':'0.48 + 0.08*sin(x*0.7) + 0.045*cos(z*1.3)','bounds':[8.5,5.5],'collections':list(collections),'files':{}}
-for name in ['reference-island.blend','reference-island.glb','reference-island-blender.png']:
+manifest={'version':17,'rooms':rooms,'navigation':layout,'originalAuthor':'Alder / Oaken Path','license':'Original project artwork; private repository','referenceSHA256':'59afae70e2e20c410567923cfe2924e520a8f36bc5c365063020aa060986f655','units':'metres','sourceAxis':'Blender Z up; glTF Y up','anchors':anchors,'surface':'0.48 + 0.08*sin(x*0.7) + 0.045*cos(z*1.3)','bounds':[8.5,5.5],'collections':list(collections),'files':{}}
+for name in ['reference-island.blend','reference-island.glb','reference-island-blender.png','traveler-coat.glb']:
  p=os.path.join(out,name);manifest['files'][name]={'bytes':os.path.getsize(p),'sha256':hashlib.sha256(open(p,'rb').read()).hexdigest()}
 json.dump(manifest,open(os.path.join(out,'reference-island.json'),'w'),indent=2)

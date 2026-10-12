@@ -1,3 +1,5 @@
+Studio art production **partial isolated preview, not art-approved**: [corrections, evidence, verification and recovery](docs/STUDIO-ART-PRODUCTION-2026-10-13.md). Use the existing **Oaken Path Living Preview** shortcut; review evidence is on the Desktop in **Oaken Path Studio Review**. Native deployment remains unchanged.
+
 Living V1 **partial isolated live preview**: [implementation, limitations and recovery](docs/LIVING-V1-CHECKPOINT-2026-10-12.md). Run `python3 outputs/launch-living-preview.py` on the Deck. Native P1.2/Profile1 remains untouched.
 
 P1.5 **partial, source-only review build; NOT deployed/art-approved**: [camera, art, UI and preservation results](docs/IMAGE-LOCKED-P15-REVIEW-2026-10-12.md). Native remains P1.2.

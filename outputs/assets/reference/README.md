@@ -20,3 +20,21 @@ Direct BMesh construction avoids thousands of context-dependent Blender operator
 
 ## P1.4 review refinement
 Original fine oak leaf sprays/roots/ferns, roof-plane shingles and planted greenhouse backing, shore detail/flow shading, cliff fracture plates and engine fittings. Export is 68 material batches; shared foreground rest/hearth mapping preserves saved logical task coordinates. Runtime asset revision prevents stale GLB previews. See `../../../docs/REFERENCE-P14-REVIEW-2026-10-12.md`. This remains below the approved art target and is not deployed.
+
+## Studio art family — 13 October 2026
+
+`outputs/authoring/studio-assets.py` is executed by the existing Blender exporter. It replaces overlapping legacy cliff/oak forms with original swept topology, curved almond leaves, chipped stone profiles, scalloped shingles, leaded rose glazing, ceramic pots and a furnished workshop shell. No reference pixels or externally generated assets are embedded. The original project artwork is private project source, not an externally licensed asset pack; the existing Quaternius character keeps its separate recorded provenance.
+
+One authoritative `reference-island.blend` contains individually editable objects, materials and garment source. Collection/material batching happens after saving that source, preventing hundreds of leaf/stone draw calls. Rebuild with Blender 5.2:
+
+```
+blender --background --python outputs/authoring/build-reference-island.py -- outputs/assets/reference
+```
+
+The generated coat GLB is separately batched into three materials. It attaches to the existing pelvis bone and follows the actual outfit color; it is a rigid bone attachment, not weighted cloth or a new owned item. Native beard/belt/apron skin meshes persist at all LODs. Imported character ownership/gear logic is retained.
+
+Coordinates: model source uses metres with Blender Z up; exporter converts to glTF Y up. Oak root is centered near (-5,0.5,0.1) in game coordinates. Workshop floor is y=-3.02; the front ceiling leaves the existing descending stair clear. Existing room navigation and interaction anchors remain authoritative. Cloth origin is the pelvis; local downward skirt extent is 0.43 m. The smooth organic forms use original generated topology and packed procedural paint, with original material colors. No new collision engine is introduced.
+
+Water shader distinguishes horizontal surfaces by their Y normal: horizontal waves advance along +Z; vertical crests advance in negative Y. Geometry transforms are applied before export. Bounded falling spray and lower-reach mist share the outlet location. These are stylized effects, not fluid simulation or physically traced reflections. Cloud volumes are below/behind the island, depth-tested, and intentionally subdued. No desktop transparency claim is made.
+
+Known art debt: the cottage massing, conifers, small-scale plant density, glass lighting/reflections and character detail remain below the approved P13 image. A passing technical suite does not establish owner art acceptance.

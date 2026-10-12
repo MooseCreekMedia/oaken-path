@@ -17,6 +17,7 @@
  function wear(m,region,x,z,day){return heat(m?.regions?.[region]?.cells?.[key(x,z)],day)/20;}
  function position(s,r,mode){const p=root.AcreWorldLayout?.progress(r);if(!p)return null;const origin=p.distance,region=r.seed||s.routeId||'road',o=s.lifeDay?.enabled?s.lifeDay.outing:null;
   if(o?.stage==='hike')return{region,x:origin+o.x,z:o.z,walking:true};
+  const h=root.AcreHomeLife?.pose(s);if(h&&(mode==='home'||mode==='camp'))return{region,home:true,x:origin+h.p.x,z:h.p.z,walking:h.action==='walk'&&!h.room};
   const camp=mode==='camp'||mode==='home'||r.state==='packing';if(camp&&s.campTask){const q=root.AcreInteractions?.sourcePoint([s.campTask.x,s.campTask.y])||{x:(s.campTask.x-234)*.019,z:(s.campTask.y-156)*.045};return{region,home:true,x:origin+q.x,z:q.z,walking:['walk','walkLeft'].includes(s.campAction)};}
   return{region,x:origin,z:root.AcreWorldLayout.path(origin,region).z,walking:r.state==='travel'&&!r.pending};
  }

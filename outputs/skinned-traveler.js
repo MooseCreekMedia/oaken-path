@@ -3,7 +3,7 @@ import {GLTFLoader} from './vendor/GLTFLoader.js';
 import {createTraveler as createFallback} from './traveler-rig.js';
 export function createTraveler(T,keep){
  const fallback=createFallback(T,keep),root=new T.Group();root.add(fallback.root);let model=null,mixer=null,clips={},bones={},ready=false,error=null,disposed=false,current='',lod=1,owned=[],socketBone=null,lastStyle='',bind={};
- const flash={value:0},clock={value:0},detail={value:1},materials=[];let pack=null,seatError=null;
+ const flash={value:0},clock={value:0},detail={value:1},materials=[];let pack=null,seatError=null,contactError=null;
  new GLTFLoader().load(new URL('./assets/hero/quaternius-traveler.glb',import.meta.url).href,g=>{
   if(disposed)return;model=g.scene;root.add(model);model.name='SkinnedOakenTraveler';
   const variants=new Map(),remove=[];const meshRows=n=>{const a=[];n.traverse(o=>{if(o.isMesh)a.push(o);});return a;};model.traverse(o=>{if(/^LOD[01]_/.test(o.name)){const key=o.name.slice(5);if(!variants.has(key))variants.set(key,[]);variants.get(key)[Number(o.name[3])]=meshRows(o).map(m=>m.geometry);remove.push(o);}});remove.forEach(o=>o.parent.remove(o));
@@ -50,13 +50,13 @@ export function createTraveler(T,keep){
    root.updateMatrixWorld(true);
    for(const side of ['l','r']){const sign=side==='r'?-1:1,reading=pose==='read',stir=pose==='cook'||pose==='fire'||pose==='roast',phase=calm?0:Math.sin(t*(stir?2.3:1.1));
     const goal=root.localToWorld(new T.Vector3(sign*(reading?.16:.15)+(side==='r'&&stir?phase*.035:0),reading?.66:pose==='pet'?.53:.79,reading?.28:stir?.37:.23));
-    reach(side,goal,root.localToWorld(new T.Vector3(sign*.42,.5,.05)));
+    const contact=p.contact?.[side==='r'?'right':'left'];reach(side,contact?new T.Vector3(...contact):goal,root.localToWorld(new T.Vector3(sign*.42,.5,.05)));
    }
   }
   const sig=JSON.stringify([gear,appearance]);if(sig!==lastStyle){lastStyle=sig;for(const o of owned){const role=o.userData.role;let tint=/Hair|Eyebrows/.test(role)?appearance?.hair:role==='FaceSkin'?appearance?.skin:/Body$|Arms$/.test(role)?(gear?.outfit?.color||'#4b514d'):role.includes('Legs')?'#383945':role.includes('Feet')?'#30252c':role.includes('Head_Hood')?gear?.head?.color:null;o.material.color.set(tint||'#ffffff');if(role==='FaceSkin'||/Hair|Eyebrows|Body$|Arms$|Legs|Feet/.test(role)){o.material.map=null;o.material.needsUpdate=true;}}}
   for(const o of owned){const n=o.userData.role;o.geometry=o.userData.lods[lod]||o.userData.lods[2];o.visible=!n.startsWith('Icosphere');if(/Arms_Bracer/.test(n))o.visible=!!gear?.outfit;if(/Acc_Pauldron/.test(n))o.visible=!!gear?.outfit;if(/Head_Hood/.test(n))o.visible=!!gear?.head&&gear.head.visual==='hood';if(/Eyebrows|Hair_Beard|Belt_2/.test(n))o.visible=lod>0;}
   if(pack)pack.visible=!!worn;
-  root.updateMatrixWorld(true);for(const o of owned)if(o.isSkinnedMesh)o.skeleton.update();
+  root.updateMatrixWorld(true);contactError=p.contact?.right&&bones.hand_r?bones.hand_r.getWorldPosition(new T.Vector3()).distanceTo(new T.Vector3(...p.contact.right)):null;for(const o of owned)if(o.isSkinnedMesh)o.skeleton.update();
  }
- return {root,update,socket(){root.updateMatrixWorld(true);return ready?socketBone.getWorldPosition(new T.Vector3()):fallback.socket();},flash(on){flash.value=on?1:0;},bounds:()=>new T.Box3().setFromObject(root),joints:()=>ready?Object.keys(bones):fallback.joints(),backSocket(){root.updateMatrixWorld(true);return ready?bones.spine_03.getWorldPosition(new T.Vector3()):root.localToWorld(new T.Vector3(0,.65,-.18));},metrics:()=>({ready,error,seatError,skinnedMeshes:owned.filter(o=>o.isSkinnedMesh).length,clip:current,lod,detail:detail.value}),dispose(){disposed=true;mixer?.stopAllAction();fallback.dispose();for(const o of owned){o.geometry.dispose();o.material.map?.dispose();}}};
+ return {root,update,socket(){root.updateMatrixWorld(true);return ready?socketBone.getWorldPosition(new T.Vector3()):fallback.socket();},flash(on){flash.value=on?1:0;},bounds:()=>new T.Box3().setFromObject(root),joints:()=>ready?Object.keys(bones):fallback.joints(),backSocket(){root.updateMatrixWorld(true);return ready?bones.spine_03.getWorldPosition(new T.Vector3()):root.localToWorld(new T.Vector3(0,.65,-.18));},metrics:()=>({ready,error,seatError,contactError,skinnedMeshes:owned.filter(o=>o.isSkinnedMesh).length,clip:current,lod,detail:detail.value}),dispose(){disposed=true;mixer?.stopAllAction();fallback.dispose();for(const o of owned){o.geometry.dispose();o.material.map?.dispose();}}};
 }

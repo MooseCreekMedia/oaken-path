@@ -1,4 +1,7 @@
 "use strict";
+// Isolated previews share a named browser lock, never two simulation/save owners.
+const livingPreview=typeof location!=='undefined'&&String(location.search||'').includes('living-preview');
+if(livingPreview){globalThis.AcrePreviewOwner=false;if(globalThis.navigator?.locks)navigator.locks.request('oaken-living-preview-owner',{ifAvailable:true},lock=>{if(!lock){document.title='Oaken Path — Preview already running';return;}globalThis.AcrePreviewOwner=true;return new Promise(()=>{});});}
 const $ = (id) => document.getElementById(id),
   KEY = "oaken-path-v1";
 let c = $("view");
@@ -349,7 +352,7 @@ async function loadJourneys() {
       );
     initializeSave(loaded.state, true);
     catalog = await Promise.all(
-      ["/fellowship-echo.json", "/neon-tidelands.json", "/oz-book-road.json"].map(async (u) =>
+      ["/fellowship-echo.json", "/neon-tidelands.json", "/oz-book-road.json", "/cinder-orchard.json"].map(async (u) =>
         AcreInventory.validateJourney(
           JourneyEngine.validate(await (await fetch(u)).json()),
         ),
@@ -444,6 +447,7 @@ function syncClock() {
   s.clockStamp = Date.now();
 }
 function save() {
+  if(livingPreview&&!globalThis.AcrePreviewOwner)return;
   if (!routeReady) return;
   syncClock();
   try {

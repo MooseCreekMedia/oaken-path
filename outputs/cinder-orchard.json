@@ -1,0 +1,258 @@
+{
+  "version": 2,
+  "id": "cinder-orchard",
+  "title": "Cinder Orchard — The Quiet Feeder",
+  "seed": "b6b555b8337a021f73274b3a",
+  "catalogVersion": 1,
+  "worldPack": {
+    "version": 1,
+    "provenance": "original: Alder / Oaken Path · Cinder Orchard — The Quiet Feeder · project:authoring/cinder-orchard.md · original; author review required; text SHA256 b6b555b8337a021f73274b3a3b7a981b430b2254ebd83592f3b2ee2a6362bbab",
+    "summary": "A source-reviewed expedition compiled from Journey DNA."
+  },
+  "stages": [
+    {
+      "name": "Lantern Orchard",
+      "biome": "meadow",
+      "steps": 10,
+      "palette": [
+        "#304b4c",
+        "#d3b677"
+      ],
+      "pool": "chapter-0",
+      "landmark": {
+        "kind": "landmark",
+        "name": "Lantern Orchard",
+        "weight": 1
+      },
+      "story": "An encounter with keeper; wolf changes the road.",
+      "campSites": [
+        {
+          "kind": "clearing",
+          "name": "Waytent · Lantern Orchard",
+          "water": false
+        }
+      ],
+      "encounters": [
+        {
+          "kind": "battle",
+          "family": "wolf",
+          "name": "wolf sentinel",
+          "weight": 4
+        },
+        {
+          "kind": "gather",
+          "name": "Road provisions",
+          "weight": 2
+        },
+        {
+          "kind": "discovery",
+          "name": "keeper’s keepsake",
+          "weight": 3
+        },
+        {
+          "kind": "sanctuary",
+          "name": "The folded home",
+          "weight": 1
+        }
+      ],
+      "templates": [
+        "lake-edge",
+        "ridge",
+        "grove"
+      ]
+    },
+    {
+      "name": "The Hollow Bellworks",
+      "biome": "meadow",
+      "steps": 10,
+      "palette": [
+        "#304b4c",
+        "#d3b677"
+      ],
+      "pool": "chapter-1",
+      "landmark": {
+        "kind": "landmark",
+        "name": "The Hollow Bellworks",
+        "weight": 1
+      },
+      "story": "An encounter with roadside stranger; sleep changes the road.",
+      "campSites": [
+        {
+          "kind": "clearing",
+          "name": "Waytent · The Hollow Bellworks",
+          "water": false
+        }
+      ],
+      "encounters": [
+        {
+          "kind": "battle",
+          "family": "wraith",
+          "name": "sleep sentinel",
+          "weight": 4
+        },
+        {
+          "kind": "gather",
+          "name": "Road provisions",
+          "weight": 2
+        },
+        {
+          "kind": "discovery",
+          "name": "roadside stranger’s keepsake",
+          "weight": 3
+        },
+        {
+          "kind": "sanctuary",
+          "name": "The folded home",
+          "weight": 1
+        }
+      ],
+      "templates": [
+        "lake-edge",
+        "ridge",
+        "grove"
+      ]
+    },
+    {
+      "name": "The Returning Stream",
+      "biome": "meadow",
+      "steps": 10,
+      "palette": [
+        "#304b4c",
+        "#d3b677"
+      ],
+      "pool": "chapter-2",
+      "landmark": {
+        "kind": "landmark",
+        "name": "The Returning Stream",
+        "weight": 1
+      },
+      "story": "An encounter with roadside stranger; rain changes the road.",
+      "campSites": [
+        {
+          "kind": "clearing",
+          "name": "Waytent · The Returning Stream",
+          "water": false
+        }
+      ],
+      "encounters": [
+        {
+          "kind": "battle",
+          "family": "wraith",
+          "name": "rain sentinel",
+          "weight": 4
+        },
+        {
+          "kind": "gather",
+          "name": "Road provisions",
+          "weight": 2
+        },
+        {
+          "kind": "discovery",
+          "name": "roadside stranger’s keepsake",
+          "weight": 3
+        },
+        {
+          "kind": "sanctuary",
+          "name": "The folded home",
+          "weight": 1
+        }
+      ],
+      "templates": [
+        "lake-edge",
+        "ridge",
+        "grove"
+      ]
+    }
+  ],
+  "loot": [
+    {
+      "key": "road-keepsake",
+      "name": "Road keepsake",
+      "kind": "charm",
+      "rarity": 1,
+      "power": 2,
+      "glow": "#b3d7bd",
+      "perk": "ward"
+    }
+  ],
+  "pools": {
+    "chapter-0": [
+      {
+        "id": "hedge-knife",
+        "weight": 1
+      },
+      {
+        "id": "bedroll-harness",
+        "weight": 1
+      },
+      {
+        "id": "camp-flint",
+        "weight": 1
+      },
+      {
+        "id": "fishing-kit",
+        "weight": 1
+      },
+      {
+        "id": "cookpot-carrier",
+        "weight": 1
+      },
+      {
+        "id": "starglass-staff",
+        "weight": 1
+      }
+    ],
+    "chapter-1": [
+      {
+        "id": "hedge-knife",
+        "weight": 1
+      },
+      {
+        "id": "bedroll-harness",
+        "weight": 1
+      },
+      {
+        "id": "camp-flint",
+        "weight": 1
+      },
+      {
+        "id": "fishing-kit",
+        "weight": 1
+      },
+      {
+        "id": "cookpot-carrier",
+        "weight": 1
+      },
+      {
+        "id": "starglass-staff",
+        "weight": 1
+      }
+    ],
+    "chapter-2": [
+      {
+        "id": "hedge-knife",
+        "weight": 1
+      },
+      {
+        "id": "bedroll-harness",
+        "weight": 1
+      },
+      {
+        "id": "camp-flint",
+        "weight": 1
+      },
+      {
+        "id": "fishing-kit",
+        "weight": 1
+      },
+      {
+        "id": "cookpot-carrier",
+        "weight": 1
+      },
+      {
+        "id": "starglass-staff",
+        "weight": 1
+      }
+    ]
+  }
+}

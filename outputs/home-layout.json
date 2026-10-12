@@ -1,0 +1,264 @@
+{
+  "version": 1,
+  "units": "metres",
+  "nodes": {
+    "camp": [
+      -4.1,
+      0.48,
+      3.1
+    ],
+    "lane": [
+      -1.2,
+      0.52,
+      2.2
+    ],
+    "porch": [
+      -1.2,
+      0.78,
+      1.2
+    ],
+    "door": [
+      -1.2,
+      0.78,
+      0.65
+    ],
+    "foyer": [
+      -1.2,
+      0.78,
+      -0.4
+    ],
+    "kitchen": [
+      -2.65,
+      0.78,
+      -1.05
+    ],
+    "plants": [
+      -0.25,
+      0.78,
+      -2
+    ],
+    "stairs": [
+      -0.8,
+      0.78,
+      -0.6
+    ],
+    "loft": [
+      -0.8,
+      3.25,
+      -3.5
+    ],
+    "bed": [
+      -1.7,
+      3.25,
+      -2
+    ],
+    "cellarStairs": [
+      -3.55,
+      0.78,
+      -1.25
+    ],
+    "cellarLanding": [
+      -3.55,
+      -1.67,
+      -3.9
+    ],
+    "cellar": [
+      -1.2,
+      -1.67,
+      -2
+    ],
+    "serviceDoor": [
+      -1.2,
+      -1.67,
+      0.8
+    ],
+    "workshop": [
+      -1.2,
+      -2.92,
+      2.9
+    ],
+    "pondLane": [
+      2,
+      0.52,
+      3.3
+    ],
+    "pond": [
+      2.5,
+      0.52,
+      3.3
+    ],
+    "dockLane": [
+      6.1,
+      0.65,
+      3.5
+    ],
+    "dock": [
+      6.1,
+      0.8,
+      2.5
+    ]
+  },
+  "edges": [
+    [
+      "camp",
+      "lane"
+    ],
+    [
+      "lane",
+      "porch"
+    ],
+    [
+      "porch",
+      "door"
+    ],
+    [
+      "door",
+      "foyer"
+    ],
+    [
+      "foyer",
+      "kitchen"
+    ],
+    [
+      "foyer",
+      "plants"
+    ],
+    [
+      "foyer",
+      "stairs"
+    ],
+    [
+      "stairs",
+      "loft"
+    ],
+    [
+      "loft",
+      "bed"
+    ],
+    [
+      "foyer",
+      "cellarStairs"
+    ],
+    [
+      "cellarStairs",
+      "cellarLanding"
+    ],
+    [
+      "cellarLanding",
+      "cellar"
+    ],
+    [
+      "cellar",
+      "serviceDoor"
+    ],
+    [
+      "serviceDoor",
+      "workshop"
+    ],
+    [
+      "lane",
+      "pondLane"
+    ],
+    [
+      "pondLane",
+      "pond"
+    ],
+    [
+      "pondLane",
+      "dockLane"
+    ],
+    [
+      "dockLane",
+      "dock"
+    ]
+  ],
+  "schedule": [
+    [
+      "kitchen",
+      "cook",
+      24
+    ],
+    [
+      "plants",
+      "read",
+      26
+    ],
+    [
+      "bed",
+      "sleep",
+      40
+    ],
+    [
+      "cellar",
+      "read",
+      20
+    ],
+    [
+      "workshop",
+      "maintain",
+      22
+    ],
+    [
+      "pond",
+      "fish",
+      36
+    ],
+    [
+      "dock",
+      "read",
+      22
+    ],
+    [
+      "camp",
+      "rest",
+      30
+    ]
+  ],
+  "rooms": {
+    "foyer": {
+      "floor": 0.78,
+      "bounds": [
+        -4.1,
+        1.7,
+        -4.1,
+        0.65
+      ]
+    },
+    "loft": {
+      "floor": 3.25,
+      "bounds": [
+        -4.1,
+        1.7,
+        -4.1,
+        0.65
+      ]
+    },
+    "cellar": {
+      "floor": -1.67,
+      "bounds": [
+        -4.1,
+        1.7,
+        -4.1,
+        0.65
+      ]
+    },
+    "workshop": {
+      "floor": -2.92,
+      "bounds": [
+        -1.9,
+        1.3,
+        2.4,
+        3.6
+      ]
+    },
+    "dock": {
+      "floor": 0.8,
+      "bounds": [
+        5.3,
+        6.9,
+        1,
+        3.2
+      ]
+    }
+  }
+}

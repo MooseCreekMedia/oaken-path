@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "source": {
+    "id": "cinder-orchard",
+    "title": "Cinder Orchard — The Quiet Feeder",
+    "author": "Alder / Oaken Path",
+    "sourceURL": "project:authoring/cinder-orchard.md",
+    "rightsBasis": "original",
+    "reviewed": true,
+    "sha256": "b6b555b8337a021f73274b3a3b7a981b430b2254ebd83592f3b2ee2a6362bbab",
+    "downloadSHA256": "b6b555b8337a021f73274b3a3b7a981b430b2254ebd83592f3b2ee2a6362bbab",
+    "form": "UTF-8 text",
+    "characters": 1451
+  },
+  "chapterCoverage": [
+    {
+      "chapter": "Lantern Orchard",
+      "sourceRange": [
+        0,
+        529
+      ],
+      "generatedBiome": "meadow",
+      "generatedPalette": [
+        "#304b4c",
+        "#d3b677"
+      ],
+      "supported": [
+        "walk",
+        "battle",
+        "gather",
+        "discovery",
+        "rest"
+      ],
+      "unsupported": [],
+      "assetRecipes": [],
+      "assetRequests": [
+        {
+          "term": "lantern",
+          "status": "curated catalog match or unsupported; manual art review",
+          "sourceOffset": 2
+        }
+      ]
+    },
+    {
+      "chapter": "The Hollow Bellworks",
+      "sourceRange": [
+        529,
+        998
+      ],
+      "generatedBiome": "meadow",
+      "generatedPalette": [
+        "#304b4c",
+        "#d3b677"
+      ],
+      "supported": [
+        "walk",
+        "battle",
+        "gather",
+        "discovery",
+        "rest"
+      ],
+      "unsupported": [],
+      "assetRecipes": [],
+      "assetRequests": []
+    },
+    {
+      "chapter": "The Returning Stream",
+      "sourceRange": [
+        998,
+        1451
+      ],
+      "generatedBiome": "meadow",
+      "generatedPalette": [
+        "#304b4c",
+        "#d3b677"
+      ],
+      "supported": [
+        "walk",
+        "battle",
+        "gather",
+        "discovery",
+        "rest"
+      ],
+      "unsupported": [],
+      "assetRecipes": [],
+      "assetRequests": []
+    }
+  ],
+  "limitations": [
+    "Lexicon extraction is approximate; manual chapter/rights review required",
+    "No film/PDF/EPUB adapter",
+    "Transport nouns are recorded, not implemented",
+    "Two curated original asset families; no arbitrary art synthesis"
+  ]
+}

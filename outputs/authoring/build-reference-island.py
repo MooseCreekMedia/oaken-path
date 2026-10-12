@@ -556,6 +556,160 @@ M['glass'].node_tree.nodes.get('Principled BSDF').inputs['Roughness'].default_va
 M['glass'].node_tree.nodes.get('Principled BSDF').inputs['Alpha'].default_value=.18
 M['glass'].node_tree.nodes.get('Principled BSDF').inputs['Emission Strength'].default_value=.08
 
+# Living V1: one navigable house, source rooms and truthful cutaway groups.
+# Replaces the decorative P13-P15 cottage, not a second building or scene.
+for name in ['home']:
+ for obj in list(collections[name].objects):bpy.data.objects.remove(obj,do_unlink=True)
+# Decorative stone-room blocks and luminous fake facades are replaced by hollow rooms.
+for name in ['undercroft','machinery']:
+ for obj in list(collections[name].objects):
+  if obj.name.startswith(('undercroft-room','chamber-','room-cornice','great-','gallery-','undercroft-window','porthole-')):bpy.data.objects.remove(obj,do_unlink=True)
+mat('plaster',(.53,.40,.27));mat('linen',(.46,.52,.43));mat('tile',(.32,.43,.40));mat('books',(.43,.19,.17))
+# House footprint [-4.1,1.7] x [-4.1,0.65], 2.55m lower room,2m loft.
+hx=-1.2;front=.65;back=-4.1;floor=.78;loft=3.25;top=5.8;half=2.9
+category='house_shell'
+# Open entrance and actual glazed front openings; warm light comes from inside.
+for x,ww in [(-3.65,.9),(1.25,.9)]:box('entry-stone-pier',(x,1.9,front),(ww,2.4,.20),'rockLight',.04)
+box('front-header',(hx,3.1,front),(5.8,.25,.20),'oak',.04)
+box('rear-wall',(hx,1.95,back),(5.8,2.4,.18),'plaster',.025)
+# Rear door to utility landing is explicitly sealed, no implied route.
+box('sealed-service-hatch',(-3.2,1.65,back-.12),(.82,1.7,.12),'bark');beam('sealed-hatch-brace',(-3.55,1.1,back-.2),(-2.85,2.2,back-.2),.05,'copper')
+for x in [-4.1,1.7]:
+ box('side-dado',(x,1.08,-1.7),(.18,.6,4.75),'rockLight',.03)
+ for z in [-3.9,-2.7,-1.5,-.3,.5]:beam('house-column',(x,.8,z),(x,3.25,z),.11,'oak')
+ beam('side-header',(x,3.18,-4.2),(x,3.18,.8),.12,'oak')
+# Floor has a real stair opening on left rear; no phantom staircase through solid floor.
+category='house_floor'
+box('ground-floor-main',(-.7,.71,-1.7),(4.8,.14,4.75),'oak')
+box('ground-floor-left-front',(-3.6,.71,-.3),(1,.14,1.9),'oak')
+category='house_glass'
+for x in [-2.8,.4]:
+ box('front-window',(x,1.95,front),(.95,1.65,.025),'glassHoney')
+ for dx in [-.5,0,.5]:beam('front-window-stile',(x+dx,1.1,front+.04),(x+dx,2.8,front+.04),.035,'copper')
+ beam('front-window-cross',(x-.5,1.9,front+.04),(x+.5,1.9,front+.04),.035,'copper')
+for x in [-4.1,1.7]:
+ for z in [-3.35,-2.15,-.95,.15]:box('conservatory-window',(x,2.15,z),(.025,1.6,1.0),'glass')
+# Roof carpentry and real broad glazed greenhouse plane.
+category='house_roof'
+for sign in [-1,1]:
+ for k in range(13):
+  z=back+k*(front-back)/12;beam('roof-rafter',(hx+sign*3.03,3.10,z),(hx,top,z),.08,'copper')
+ for j in range(12):
+  t0=j/12;t1=(j+1)/12
+  for k in range(12):
+   z0=back+k*(front-back)/12;z1=z0+(front-back)/12-.022
+   a=(hx+sign*3.04*(1-t0),3.10+(top-3.1)*t0,z0);b=(hx+sign*3.04*(1-t1),3.10+(top-3.1)*t1,z0)
+   mesh('roof-pane' if sign>0 else 'hand-laid-shingle',[a,b,(b[0],b[1],z1),(a[0],a[1],z1)],[(0,1,2,3)],'glass' if sign>0 else 'bark' if (j+k)%5 else 'copper')
+ for j in range(7):
+  t=j/6;beam('glazing-purlin',(hx+sign*3.04*(1-t),3.1+(top-3.1)*t,back),(hx+sign*3.04*(1-t),3.1+(top-3.1)*t,front),.045,'copper')
+beam('roof-ridge',(hx,top,back-.15),(hx,top,front+.2),.13,'copper')
+for z in [front,back]:
+ # Radial quad ring leaves a real circular opening, not glass pasted on a wall.
+ tri=[(hx-2.9,3.25),(hx+2.9,3.25),(hx,top)];center=(hx,4.15)
+ angles=sorted([i*math.tau/48 for i in range(48)]+[(math.atan2(y-center[1],x-center[0])+math.tau)%math.tau for x,y in tri])
+ def cross(a,b):return a[0]*b[1]-a[1]*b[0]
+ ends=[];ins=[]
+ for a in angles:
+  d=(math.cos(a),math.sin(a));hits=[]
+  for j in range(3):
+   aa=tri[j];bb=tri[(j+1)%3];e=(bb[0]-aa[0],bb[1]-aa[1]);q=(aa[0]-center[0],aa[1]-center[1]);den=cross(d,e)
+   if abs(den)<1e-8:continue
+   t=cross(q,e)/den;u=cross(q,d)/den
+   if t>0 and -.0001<=u<=1.0001:hits.append(t)
+  t=min(hits);ends.append((center[0]+d[0]*t,center[1]+d[1]*t,z));ins.append((center[0]+d[0]*.44,center[1]+d[1]*.44,z))
+ n=len(angles);mesh('loft-gable-opening',ends+ins,[(j,(j+1)%n,(j+1)%n+n,j+n) for j in range(n)],'bark')
+ torus('loft-rose-frame',(hx,4.15,z+.04),.45,.07,'copper')
+ # Pane transparently exposes the actual loft room; no emissive solid disc.
+ o=cone('loft-rose-glass',(hx,4.15,z+.05),.39,.39,.015,'glassHoney',24);o.rotation_euler.x=math.pi/2
+# Furnished kitchen and conservatory, preserve 1m central aisle.
+category='house_interior'
+box('kitchen-counter',(-3.45,1.23,-.15),(1.0,.9,1.5),'oak',.04)
+box('kitchen-top',(-3.45,1.72,-.15),(1.08,.10,1.55),'tile',.03)
+box('stove',(-3.45,1.2,-1.35),(.78,.85,.72),'iron',.06)
+box('stove-fire',(-3.45,1.15,-.97),(.38,.25,.02),'amber')
+beam('stove-flue',(-3.45,1.6,-1.35),(-3.45,4.95,-1.35),.10,'iron')
+box('chimney',(-3.45,5,-1.35),(.48,.85,.48),'rockLight',.03)
+for k in range(5):box('brick',(-3.45,4.7+k*.15,-1.35),(.53,.025,.53),'copper')
+for z in [-2.8,-1.5,-.2]:
+ box('planting-table',(.85,1.15,z),(.8,.12,.9),'oak',.025)
+ for dx in [-.28,.28]:beam('table-leg',(.85+dx,.78,z),(.85+dx,1.15,z),.035,'bark')
+ for k in range(3):
+  zz=z-.28+k*.28;cone('terracotta-pot',(.85,1.35,zz),.12,.17,.24,'copper',10)
+  for j in range(5):
+   a=j*1.26;mesh('herb-leaf',[(.85,1.44,zz),(.85+math.cos(a)*.25,1.65,zz+math.sin(a)*.25),(.85+math.cos(a+.5)*.20,1.56,zz+math.sin(a+.5)*.20)],[(0,1,2)],'leafSun' if j%2 else 'leafCool')
+box('bookcase',(-.2,1.65,back+.28),(1.2,1.75,.3),'bark')
+for yy in [1,1.5,2.0,2.5]:
+ box('book-shelf',(-.2,yy,back+.48),(1.2,.05,.38),'oak')
+ for k in range(8):box('book',(-.70+k*.14,yy+.20,back+.46),(.10,.30+random.random()*.12,.20),'books' if k%3 else 'tile')
+# Loft floor with real staircase opening at rear right; bed sized for existing rig.
+category='house_loft'
+box('loft-main',(-2.65,3.18,-1.6),(2.9,.14,4.75),'oak');box('loft-right',(1.0,3.18,-1.6),(1.4,.14,4.75),'oak')
+box('loft-front',(-.8,3.18,.10),(.95,.14,1.1),'oak')
+box('bed-frame',(-1.2,3.48,-2.3),(1.15,.38,2.05),'bark',.05)
+box('mattress',(-1.2,3.72,-2.3),(1.12,.18,2.0),'linen',.06)
+box('quilt',(-1.2,3.85,-2),(1.14,.12,1.4),'purple',.04)
+box('pillow',(-1.2,3.9,-3.0),(.80,.16,.40),'whiteflower',.04)
+box('study-desk',(-.25,3.94,-3.4),(1.2,.12,.5),'oak',.025)
+for x in [-.7,.2]:beam('desk-leg',(x,3.25,-3.4),(x,3.9,-3.4),.04,'copper')
+# Stairs run beside route, each tread matches nav sample elevation.
+category='house_stairs'
+for i in range(14):
+ t=i/13;z=-.6-t*2.9;yy=.78+t*2.47
+ box('loft-stair',(-.8,yy-.09,z),(.9,.18,.27),'oak',.018)
+beam('loft-rail',(-.30,1.6,-.6),(-.30,4.07,-3.5),.05,'copper')
+for i in range(14):
+ t=i/13;z=-1.25-t*2.65;yy=.78-t*2.45
+ box('cellar-stair',(-3.55,yy-.09,z),(.86,.18,.26),'rockLight',.018)
+# Front porch, path and low front entrance with no opaque door blocking the nav.
+category='house_shell'
+box('porch',(-1.2,.69,1.15),(6,.18,1.1),'oak',.03)
+for i in range(3):box('porch-tread',(-1.2,.64-i*.09,1.7+i*.20),(1.2,.18,.23),'rockLight',.02)
+for x in [-3.8,1.4]:
+ beam('porch-post',(x,.78,1.55),(x,1.65,1.55),.06,'oak');lamp(x,1.8,1.55)
+# Cellar and connected workshop are hollow rectangular shells, open route down stairs.
+category='cellar_shell'
+for x in [-4.1,1.7]:box('cellar-side',(x,-.5,-1.7),(.18,2.45,4.75),'undercroftStone',.04)
+box('cellar-rear',(-1.2,-.5,-4.1),(5.8,2.45,.18),'undercroftStone',.04)
+box('cellar-floor',(-1.2,-1.76,-1.7),(5.8,.18,4.75),'rockLight',.04)
+# Front wall has service opening to external catwalk at x=-1.2.
+for x in [-3.1,.7]:box('cellar-front-pier',(x,-.5,.65),(1.9,2.45,.18),'undercroftStone',.04)
+category='cellar_interior'
+for x in [-2.6,0]:
+ for yy in [-1.35,-.75,-.15]:
+  box('storage-shelf',(x,yy,-3.75),(1.2,.08,.5),'oak')
+  for k in range(4):cone('storage-jar',(x-.45+k*.3,yy+.18,-3.75),.09,.13,.26,'copper' if k%2 else 'tile',8)
+box('repair-bench',(.65,-.95,-.2),(1.4,.13,.7),'oak',.025)
+for x in [.1,1.2]:beam('repair-leg',(x,-1.7,-.2),(x,-.95,-.2),.06,'iron')
+box('tool-chest',(-2.8,-1.38,-.3),(1.1,.6,.65),'oak',.04)
+category='service_bridge'
+# Downhill bridge from cellar mouth toward cyan engine gallery, both endpoints real.
+for i in range(19):
+ t=i/18;z=.9+t*2.0;yy=-1.67-t*1.25;box('workshop-step',(-1.2,yy-.1,z),(1,.18,.18),'oak')
+for x in [-1.8,-.6]:beam('service-rail',(x,-.9,.9),(x,-2.15,2.9),.055,'copper')
+box('engine-gallery',(-.35,-3.02,3),(3.1,.2,1.3),'iron',.04)
+box('engine-workbench',(.6,-2.32,2.7),(1.2,.12,.5),'oak')
+for x in [-1.8,1.2]:beam('gallery-support',(x,-3.1,3),(x*.4,-5,1),.09,'copper')
+# Dock shed, reachable threshold and contents. Open front exposes true workspace.
+category='dock_shell'
+box('dock-deck',(6.1,.72,2.1),(1.65,.16,2.2),'oak')
+for x in [5.4,6.8]:beam('dock-post',(x,.8,1.2),(x,2.4,1.2),.07,'oak')
+box('shed-back',(6.1,1.6,1),(1.6,1.7,.10),'bark')
+for sign in [-1,1]:mesh('shed-roof',[(6.1,.0+2.9,.9),(6.1+sign*.95,2.2,.9),(6.1+sign*.95,2.2,3.2),(6.1,2.9,3.2)],[(0,1,2,3)],'copper')
+box('tackle-bench',(6.1,1.3,1.35),(1.2,.10,.5),'oak');box('tackle-box',(6.3,1.55,1.35),(.40,.35,.3),'tile',.03)
+# Stable production metadata IDs survive material batching via companion manifest.
+rooms={'foyer':{'floor':.78,'bounds':[-4.1,1.7,-4.1,.65]},'loft':{'floor':3.25,'bounds':[-4.1,1.7,-4.1,.65]},'cellar':{'floor':-1.67,'bounds':[-4.1,1.7,-4.1,.65]},'workshop':{'floor':-2.92,'bounds':[-1.9,1.3,2.4,3.6]},'dock':{'floor':.80,'bounds':[5.3,6.9,1,3.2]}}
+layout=json.load(open(os.path.join(os.path.dirname(__file__),'..','home-layout.json')))
+category='navigation'
+for node,point in layout['nodes'].items():
+ obj=bpy.data.objects.new('home-nav-'+node,None);obj.location=P(point);obj['stable_id']='home:'+node;coll(category).objects.link(obj)
+anchors.update({'door':(-1.2,.78,.65),'kitchen':(-2.6,.78,-.5),'conservatory':(-.25,.78,-2),'bed':(-2.3,3.25,-2.0),'cellar':(-1.2,-1.67,-2),'workshop':(-.35,-2.92,3),'dock':(6.1,.8,2.5)})
+# Organic strata are not evenly alternating light/dark cliff rings.
+for obj in collections['terrain'].objects:
+ if obj.name.startswith('cliff-layer'):
+  obj.data.materials.clear();obj.data.materials.append(M['rock'])
+# Remove obsolete glass-pane light emissions: lighting comes from shared real lights.
+M['glassHoney'].node_tree.nodes.get('Principled BSDF').inputs['Emission Strength'].default_value=.03
+
 # Consistent face-projected paint UVs on authored meshes, including direct mesh primitives.
 for c in collections.values():
  for o in c.objects:
@@ -597,7 +751,7 @@ for c in collections.values():
  for o in c.objects:
   if not o.hide_render:o.select_set(True)
 bpy.ops.export_scene.gltf(filepath=os.path.join(out,'reference-island.glb'),use_selection=True,export_format='GLB',export_yup=True,export_materials='EXPORT',export_cameras=False,export_lights=False)
-manifest={'version':15,'originalAuthor':'Alder / Oaken Path','license':'Original project artwork; private repository','referenceSHA256':'59afae70e2e20c410567923cfe2924e520a8f36bc5c365063020aa060986f655','units':'metres','sourceAxis':'Blender Z up; glTF Y up','anchors':anchors,'surface':'0.48 + 0.08*sin(x*0.7) + 0.045*cos(z*1.3)','bounds':[8.5,5.5],'collections':list(collections),'files':{}}
+manifest={'version':16,'rooms':rooms,'navigation':layout,'originalAuthor':'Alder / Oaken Path','license':'Original project artwork; private repository','referenceSHA256':'59afae70e2e20c410567923cfe2924e520a8f36bc5c365063020aa060986f655','units':'metres','sourceAxis':'Blender Z up; glTF Y up','anchors':anchors,'surface':'0.48 + 0.08*sin(x*0.7) + 0.045*cos(z*1.3)','bounds':[8.5,5.5],'collections':list(collections),'files':{}}
 for name in ['reference-island.blend','reference-island.glb','reference-island-blender.png']:
  p=os.path.join(out,name);manifest['files'][name]={'bytes':os.path.getsize(p),'sha256':hashlib.sha256(open(p,'rb').read()).hexdigest()}
 json.dump(manifest,open(os.path.join(out,'reference-island.json'),'w'),indent=2)

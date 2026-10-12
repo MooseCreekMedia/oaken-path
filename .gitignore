@@ -127,3 +127,10 @@
 !/outputs/assets/reference/reference-island.blend
 !/outputs/assets/reference/reference-island.json
 !/outputs/assets/reference/README.md
+
+# Living V1 source only; runtime evidence and private profiles stay outside Git.
+!/outputs/home-life.js
+!/outputs/home-layout.json
+!/outputs/launch-living-preview.py
+!/outputs/cinder-orchard.json
+!/outputs/cinder-orchard.coverage.json

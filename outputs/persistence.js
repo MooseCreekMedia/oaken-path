@@ -203,6 +203,8 @@
     if(s.campFeedback!==undefined)requireValue(object(s.campFeedback)&&typeof s.campFeedback.text==='string'&&s.campFeedback.text.length<120&&nonnegative(s.campFeedback.until),"camp feedback");
     if (s.coins !== undefined) requireValue(nonnegative(s.coins), "coins");
     if(s.worldClock!==undefined)requireValue(root.AcreWorldClock?.valid(s.worldClock),'world clock');
+    if(s.homeLifeV1!==undefined)requireValue(root.AcreHomeLife?.valid(s.homeLifeV1),'connected home life');
+    if(s.homeRepairV1!==undefined)requireValue(object(s.homeRepairV1)&&s.homeRepairV1.version===1&&s.homeRepairV1.feeder===true,'home feeder repair');
     if(s.homePondV1!==undefined)requireValue(object(s.homePondV1)&&s.homePondV1.version===1&&s.homePondV1.visited===true,'home pond geography');
     if(s.environmentMemoryV1!==undefined)requireValue(root.AcreGroundMemory?.valid(s.environmentMemoryV1),'ground memory');
     if(s.lifeDay!==undefined){const l=s.lifeDay;

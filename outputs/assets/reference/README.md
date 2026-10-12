@@ -1,3 +1,5 @@
+Living V1 partial update: original home replaced with connected kitchen/conservatory, loft, cellar and service bridge; room-dependent runtime cutaways and optional home routine. See `../../../docs/LIVING-V1-CHECKPOINT-2026-10-12.md` for current verified scope and limitations. Earlier pass notes below are historical.
+
 # Reference living island — original P1.3 artwork
 
 Editable source: `reference-island.blend`. Reproducible authoring: `../../authoring/build-reference-island.py` (Blender 5.2). Export: `reference-island.glb`, batched by collection/material, metre scale, glTF Y up. Manifest records byte hashes, source-coordinate anchors and collection names. Source retains individually editable geometry; runtime export batches it for bounded draw calls. No source reference pixels or third-party pack geometry are embedded.

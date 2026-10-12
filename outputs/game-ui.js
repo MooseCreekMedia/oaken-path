@@ -648,7 +648,7 @@ $('dangerCue').onclick=()=>$('travelerHUD').click();
 addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='Escape'){closePanels();showInstruments(false);}else if(e.key.toLowerCase()==='i'){showInstruments(!document.body.classList.contains('instruments-open'));}else if(e.key.toLowerCase()==='b'){$('gear').click();}else if(e.key.toLowerCase()==='j'){$('portals').click();}else if(e.key.toLowerCase()==='h'){$('travelerHUD').click();}});
 
 // Field instruments are view/access controls, never a second task/reward loop.
-for(const [button,target] of Object.entries({quickPack:'gear',quickRoad:'journey',quickCamp:'camp',quickView:'camera',quickCenter:'center',buildBadge:'gear',intentBadge:'travelerHUD'}))$(button).onclick=()=>$(target).click();
+for(const [button,target] of Object.entries({quickPack:'gear',quickRoad:'portals',quickCamp:'camp',quickView:'camera',quickCenter:'center',buildBadge:'gear',intentBadge:'travelerHUD'}))$(button).onclick=()=>$(target).click();
 function fieldInstruments(){
  const camping=mode==='camp'||mode==='home'||run().state==='packing',p=camping?AcreCamp.presentation(s):null;
  const outing=s.lifeDay?.outing,stage=journey?.stages?.[run().stage]||{};
@@ -686,3 +686,10 @@ $("visitHomePond").onclick=()=>{if((mode==='camp'||mode==='home')&&AcreCamp.visi
   links.setAttribute('viewBox','0 0 '+w+' '+h);links.innerHTML=paths.join('');const vital=document.getElementById('fieldVitals'),core=anchors.instruments;if(vital){vital.style.left=Math.max(8,Math.min(w-76,core.x-40))+'px';vital.style.top=Math.max(8,Math.min(h-44,core.y-38))+'px';vital.style.bottom='auto';}
  });
 })();
+
+// The preview retains its own save; home traversal uses the existing owner tick.
+if(globalThis.AcreHomeLife&&worldView){
+ const b=document.createElement('button');b.id='homeLife';b.textContent='⌂ Live in the house';b.onclick=()=>{if(!['camp','home'].includes(mode))setCamp(false);if(AcreHomeLife.begin(s)){autoCamp=false;save();closePanels();worldView.setCameraGoal('traveler');}};$('settings').append(b);
+ const repair=document.createElement('button');repair.id='repairFeeder';repair.textContent='⚒ Repair pond feeder · 3 wood + 2 scrap';repair.onclick=()=>{if(AcreHomeLife.repair(s)){save();repair.textContent='✓ Feeder repaired';}else repair.textContent=s.homeRepairV1?'✓ Already repaired':'Need 3 wood + 2 scrap';};$('settings').append(repair);
+ if(new URLSearchParams(location.search).has('living-preview')){const label=document.createElement('div');label.id='previewLabel';label.textContent='LIVING SHELL · SEPARATE PREVIEW SAVE';$('gameScene').append(label);document.title='Oaken Path — Living Preview';}
+}

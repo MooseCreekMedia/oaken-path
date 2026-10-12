@@ -1,0 +1,172 @@
+{
+  "format": "JourneyDNA-0.1",
+  "id": "cinder-orchard",
+  "title": "Cinder Orchard — The Quiet Feeder",
+  "source": {
+    "id": "cinder-orchard",
+    "title": "Cinder Orchard — The Quiet Feeder",
+    "author": "Alder / Oaken Path",
+    "sourceURL": "project:authoring/cinder-orchard.md",
+    "rightsBasis": "original",
+    "reviewed": true,
+    "sha256": "b6b555b8337a021f73274b3a3b7a981b430b2254ebd83592f3b2ee2a6362bbab",
+    "downloadSHA256": "b6b555b8337a021f73274b3a3b7a981b430b2254ebd83592f3b2ee2a6362bbab",
+    "form": "UTF-8 text",
+    "characters": 1451
+  },
+  "sections": [
+    {
+      "title": "Lantern Orchard",
+      "start": 0,
+      "end": 529
+    },
+    {
+      "title": "The Hollow Bellworks",
+      "start": 529,
+      "end": 998
+    },
+    {
+      "title": "The Returning Stream",
+      "start": 998,
+      "end": 1451
+    }
+  ],
+  "paragraphs": [
+    {
+      "start": 0,
+      "end": 17
+    },
+    {
+      "start": 19,
+      "end": 527
+    },
+    {
+      "start": 529,
+      "end": 551
+    },
+    {
+      "start": 553,
+      "end": 996
+    },
+    {
+      "start": 998,
+      "end": 1020
+    },
+    {
+      "start": 1022,
+      "end": 1450
+    }
+  ],
+  "candidates": [
+    {
+      "category": "locations",
+      "term": "orchard",
+      "offset": 10,
+      "confidence": 0.65,
+      "evidence": "# Lantern Orchard The traveler leaves the greenhouse carryi"
+    },
+    {
+      "category": "locations",
+      "term": "orchard",
+      "offset": 111,
+      "confidence": 0.65,
+      "evidence": "pper gate opens onto an orchard of black-barked trees. Fireflies gather ab"
+    },
+    {
+      "category": "locations",
+      "term": "river",
+      "offset": 1024,
+      "confidence": 0.65,
+      "evidence": "The Returning Stream A river runs beneath the roots. Reeds bend in the ra"
+    },
+    {
+      "category": "roles",
+      "term": "keeper",
+      "offset": 185,
+      "confidence": 0.65,
+      "evidence": "ove fallen fruit, and a keeper has hung small bells where the safe trail c"
+    },
+    {
+      "category": "food",
+      "term": "fruit",
+      "offset": 172,
+      "confidence": 0.65,
+      "evidence": "ies gather above fallen fruit, and a keeper has hung small bells where the"
+    },
+    {
+      "category": "food",
+      "term": "water",
+      "offset": 266,
+      "confidence": 0.65,
+      "evidence": "the roots. The garden's water channel has gone quiet. Gather herbs, wood a"
+    },
+    {
+      "category": "tools",
+      "term": "lantern",
+      "offset": 2,
+      "confidence": 0.65,
+      "evidence": "# Lantern Orchard The traveler leaves the greenhous"
+    },
+    {
+      "category": "hazards",
+      "term": "wolf",
+      "offset": 420,
+      "confidence": 0.65,
+      "evidence": " grand prophecy. A lost wolf follows the scent of the meal and threatens t"
+    },
+    {
+      "category": "hazards",
+      "term": "sleep",
+      "offset": 951,
+      "confidence": 0.65,
+      "evidence": "r patient craftsperson. Sleep beneath the dry arch before continuing. # T"
+    },
+    {
+      "category": "hazards",
+      "term": "rain",
+      "offset": 1072,
+      "confidence": 0.65,
+      "evidence": "oots. Reeds bend in the rain; a fisherman has left a safe shoreline and a "
+    },
+    {
+      "category": "actions",
+      "term": "rest",
+      "offset": 479,
+      "confidence": 0.65,
+      "evidence": "and threatens the pack. Rest in the clearing before following the bells. "
+    },
+    {
+      "category": "actions",
+      "term": "sleep",
+      "offset": 951,
+      "confidence": 0.65,
+      "evidence": "r patient craftsperson. Sleep beneath the dry arch before continuing. # T"
+    },
+    {
+      "category": "actions",
+      "term": "cook",
+      "offset": 1196,
+      "confidence": 0.65,
+      "evidence": "atch food here. Gather, cook and recover before the return. The greenhouse"
+    }
+  ],
+  "orderedAnchors": [
+    {
+      "id": "chapter-0",
+      "next": "chapter-1",
+      "sourceStart": 0
+    },
+    {
+      "id": "chapter-1",
+      "next": "chapter-2",
+      "sourceStart": 529
+    },
+    {
+      "id": "chapter-2",
+      "next": null,
+      "sourceStart": 998
+    }
+  ],
+  "sourceText": "# Lantern Orchard\n\nThe traveler leaves the greenhouse carrying the same worn pack. A copper gate opens onto an orchard of black-barked trees. Fireflies gather above fallen fruit, and a keeper has hung small bells where the safe trail crosses the roots. The garden's water channel has gone quiet. Gather herbs, wood and spare brass; an ordinary cooking pot and fishing rod are more useful than any grand prophecy. A lost wolf follows the scent of the meal and threatens the pack. Rest in the clearing before following the bells.\n\n# The Hollow Bellworks\n\nInside the old stone cavern, a cracked mechanism rings without wind. A brass sentinel guards an abandoned workbench. Defend the pack, recover, and search the shelves. The traveler finds a modest keepsake, not an invincible weapon. Repairing the feeder will still require real wood and scrap at home. The lamps reveal moss between the stones, a worn stair and signs of another patient craftsperson. Sleep beneath the dry arch before continuing.\n\n# The Returning Stream\n\nA river runs beneath the roots. Reeds bend in the rain; a fisherman has left a safe shoreline and a kettle by the shelter. The owned fishing rod can catch food here. Gather, cook and recover before the return. The greenhouse is waiting in the same place, with the same bed and tools. Surplus materials can mend its little copper regulator, leaving a visible mark of the journey without replacing the traveler's older belongings.\n",
+  "reviewRequired": true
+}

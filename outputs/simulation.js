@@ -1,4 +1,5 @@
 function tick(dt) {
+  if(globalThis.AcrePreviewOwner===false)return;
   if(s.paused||!routeReady)return;
   globalThis.AcreWorldClock?.advance(s,dt);
   if(s.worldClock)globalThis.AcreWorldClock?.holiday(s.worldClock);
@@ -21,7 +22,8 @@ function tickGameplay(dt) {
     }
     if (r.state !== "complete") r.state = "camp";
     campTime += dt;
-    const finished = AcreCamp.step(s,dt,campTime);
+    const homeActive = globalThis.AcreHomeLife?.step(s,dt);
+    const finished = homeActive ? false : AcreCamp.step(s,dt,campTime);
     for(const p of s.plots) if(s.campSite?.kind!=="shelter") p.growth=Math.min(100,p.growth+dt*.7);
     s.hp = Math.min(
       100,

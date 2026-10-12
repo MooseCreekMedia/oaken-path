@@ -1,5 +1,316 @@
 {
-  "version": 15,
+  "version": 16,
+  "rooms": {
+    "foyer": {
+      "floor": 0.78,
+      "bounds": [
+        -4.1,
+        1.7,
+        -4.1,
+        0.65
+      ]
+    },
+    "loft": {
+      "floor": 3.25,
+      "bounds": [
+        -4.1,
+        1.7,
+        -4.1,
+        0.65
+      ]
+    },
+    "cellar": {
+      "floor": -1.67,
+      "bounds": [
+        -4.1,
+        1.7,
+        -4.1,
+        0.65
+      ]
+    },
+    "workshop": {
+      "floor": -2.92,
+      "bounds": [
+        -1.9,
+        1.3,
+        2.4,
+        3.6
+      ]
+    },
+    "dock": {
+      "floor": 0.8,
+      "bounds": [
+        5.3,
+        6.9,
+        1,
+        3.2
+      ]
+    }
+  },
+  "navigation": {
+    "version": 1,
+    "units": "metres",
+    "nodes": {
+      "camp": [
+        -4.1,
+        0.48,
+        3.1
+      ],
+      "lane": [
+        -1.2,
+        0.52,
+        2.2
+      ],
+      "porch": [
+        -1.2,
+        0.78,
+        1.2
+      ],
+      "door": [
+        -1.2,
+        0.78,
+        0.65
+      ],
+      "foyer": [
+        -1.2,
+        0.78,
+        -0.4
+      ],
+      "kitchen": [
+        -2.65,
+        0.78,
+        -1.05
+      ],
+      "plants": [
+        -0.25,
+        0.78,
+        -2
+      ],
+      "stairs": [
+        -0.8,
+        0.78,
+        -0.6
+      ],
+      "loft": [
+        -0.8,
+        3.25,
+        -3.5
+      ],
+      "bed": [
+        -1.7,
+        3.25,
+        -2
+      ],
+      "cellarStairs": [
+        -3.55,
+        0.78,
+        -1.25
+      ],
+      "cellarLanding": [
+        -3.55,
+        -1.67,
+        -3.9
+      ],
+      "cellar": [
+        -1.2,
+        -1.67,
+        -2
+      ],
+      "serviceDoor": [
+        -1.2,
+        -1.67,
+        0.8
+      ],
+      "workshop": [
+        -1.2,
+        -2.92,
+        2.9
+      ],
+      "pondLane": [
+        2,
+        0.52,
+        3.3
+      ],
+      "pond": [
+        2.5,
+        0.52,
+        3.3
+      ],
+      "dockLane": [
+        6.1,
+        0.65,
+        3.5
+      ],
+      "dock": [
+        6.1,
+        0.8,
+        2.5
+      ]
+    },
+    "edges": [
+      [
+        "camp",
+        "lane"
+      ],
+      [
+        "lane",
+        "porch"
+      ],
+      [
+        "porch",
+        "door"
+      ],
+      [
+        "door",
+        "foyer"
+      ],
+      [
+        "foyer",
+        "kitchen"
+      ],
+      [
+        "foyer",
+        "plants"
+      ],
+      [
+        "foyer",
+        "stairs"
+      ],
+      [
+        "stairs",
+        "loft"
+      ],
+      [
+        "loft",
+        "bed"
+      ],
+      [
+        "foyer",
+        "cellarStairs"
+      ],
+      [
+        "cellarStairs",
+        "cellarLanding"
+      ],
+      [
+        "cellarLanding",
+        "cellar"
+      ],
+      [
+        "cellar",
+        "serviceDoor"
+      ],
+      [
+        "serviceDoor",
+        "workshop"
+      ],
+      [
+        "lane",
+        "pondLane"
+      ],
+      [
+        "pondLane",
+        "pond"
+      ],
+      [
+        "pondLane",
+        "dockLane"
+      ],
+      [
+        "dockLane",
+        "dock"
+      ]
+    ],
+    "schedule": [
+      [
+        "kitchen",
+        "cook",
+        24
+      ],
+      [
+        "plants",
+        "read",
+        26
+      ],
+      [
+        "bed",
+        "sleep",
+        40
+      ],
+      [
+        "cellar",
+        "read",
+        20
+      ],
+      [
+        "workshop",
+        "maintain",
+        22
+      ],
+      [
+        "pond",
+        "fish",
+        36
+      ],
+      [
+        "dock",
+        "read",
+        22
+      ],
+      [
+        "camp",
+        "rest",
+        30
+      ]
+    ],
+    "rooms": {
+      "foyer": {
+        "floor": 0.78,
+        "bounds": [
+          -4.1,
+          1.7,
+          -4.1,
+          0.65
+        ]
+      },
+      "loft": {
+        "floor": 3.25,
+        "bounds": [
+          -4.1,
+          1.7,
+          -4.1,
+          0.65
+        ]
+      },
+      "cellar": {
+        "floor": -1.67,
+        "bounds": [
+          -4.1,
+          1.7,
+          -4.1,
+          0.65
+        ]
+      },
+      "workshop": {
+        "floor": -2.92,
+        "bounds": [
+          -1.9,
+          1.3,
+          2.4,
+          3.6
+        ]
+      },
+      "dock": {
+        "floor": 0.8,
+        "bounds": [
+          5.3,
+          6.9,
+          1,
+          3.2
+        ]
+      }
+    }
+  },
   "originalAuthor": "Alder / Oaken Path",
   "license": "Original project artwork; private repository",
   "referenceSHA256": "59afae70e2e20c410567923cfe2924e520a8f36bc5c365063020aa060986f655",
@@ -8,8 +319,8 @@
   "anchors": {
     "door": [
       -1.2,
-      0.65,
-      0.5
+      0.78,
+      0.65
     ],
     "rest": [
       -4.1,
@@ -35,6 +346,36 @@
       -0.3,
       5.3,
       -2.9
+    ],
+    "kitchen": [
+      -2.6,
+      0.78,
+      -0.5
+    ],
+    "conservatory": [
+      -0.25,
+      0.78,
+      -2
+    ],
+    "bed": [
+      -2.3,
+      3.25,
+      -2.0
+    ],
+    "cellar": [
+      -1.2,
+      -1.67,
+      -2
+    ],
+    "workshop": [
+      -0.35,
+      -2.92,
+      3
+    ],
+    "dock": [
+      6.1,
+      0.8,
+      2.5
     ]
   },
   "surface": "0.48 + 0.08*sin(x*0.7) + 0.045*cos(z*1.3)",
@@ -55,20 +396,32 @@
     "machinery",
     "undercroft",
     "fragments",
-    "anchors"
+    "anchors",
+    "house_shell",
+    "house_floor",
+    "house_glass",
+    "house_roof",
+    "house_interior",
+    "house_loft",
+    "house_stairs",
+    "cellar_shell",
+    "cellar_interior",
+    "service_bridge",
+    "dock_shell",
+    "navigation"
   ],
   "files": {
     "reference-island.blend": {
-      "bytes": 3441805,
-      "sha256": "c6b91996221822d29a315575b582a752a353c87b5add86d85848e017a6b2395a"
+      "bytes": 3241071,
+      "sha256": "2237e17114a520274b1bccc8280f9a6ab2c51f6dd825cfa36a7a353e12b46c7d"
     },
     "reference-island.glb": {
-      "bytes": 13829516,
-      "sha256": "a1420c1bb6aa896f977df09f90976a11539bf5ad616dde97d998e798f9869ae1"
+      "bytes": 11801988,
+      "sha256": "d989d850e2d3e3dc39ea43fac873cd9f239063fc373e0094d66d1dfc11f7625b"
     },
     "reference-island-blender.png": {
-      "bytes": 808301,
-      "sha256": "f899998174c1f17290435733452b4a0f533fdebf4c73f40aa4d4945551c0258e"
+      "bytes": 810750,
+      "sha256": "945ce038038db2c28264a9c2df7e67ad409bc04b91212abaafba32a846785aa9"
     }
   }
 }

@@ -95,3 +95,7 @@ Quiet optional world-first preview, four animated action petals, temporary non-p
 ## 2026-10-13 — Physical TCL review
 
 EDID-verified Show on TCL ↔ Return to Mini for the same living companion, private mini-placement preservation, real1080p rendering and scaled interaction-only TV controls. Tested actual30s gameplay and roundtrip; native/profile and projector preserved. See TCL release for evidence and limitations.
+
+## 2026-10-14 — Blender-led living-world art
+
+Ground-reaching A-frame/real glazing; loft-slope clearance, visible cellar rails and dry destination paths; stove moved out of cellar entry with backwards-compatible kitchen-coordinate correction. Original PBR paint/normal maps and bent wind grass, lit density smoke/clouds, bounded actual pond reflections, tone-mapping and warm contact shadows. Same saves/one writer/TCL controls; ~29.5FPS live1080p. See art release for genuine before/after footage, limitations and coordinate-aware rollback.

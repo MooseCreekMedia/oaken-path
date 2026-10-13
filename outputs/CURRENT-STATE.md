@@ -1,3 +1,7 @@
+## 14 October2026 — Living Preview art18 (owner review pending)
+
+Existing6099 companion has the Blender-led A-frame/material/light/atmosphere pass; native6090/Profile1 remains unchanged. TCL↔Mini actions remain. Source branch `codex/living-v1-shell`; baseline290dfce. [Current tested report and coordinate-aware recovery](../docs/LIVING-WORLD-ART-RELEASE-2026-10-14.md). Reference fidelity is PARTIAL, not artistic acceptance. Stop for owner review.
+
 P1.1 integrated home-life source pass; release docs/DEMO-P11-RELEASE-2026-10-12.md records tested/deployed status and limitations. Single original simulation/native save remains authoritative.
 
 # Current state — 11 October 2026

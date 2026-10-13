@@ -35,7 +35,7 @@ if audit.get('count')==1:
  desktop();print('Existing preview restored without CDP; no duplicate opened.');sys.exit(0)
 profile=Path.home()/'.var/app/com.google.Chrome/config/oaken-living-preview'
 profile.mkdir(mode=0o700,parents=True,exist_ok=True)
-subprocess.Popen(['flatpak','run','com.google.Chrome','--user-data-dir='+str(profile),'--profile-directory=Default','--no-first-run','--no-default-browser-check','--remote-debugging-port=9238','--window-size=460,240','--app=http://127.0.0.1:6099/oaken-path.html?living-preview&companion'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,start_new_session=True)
+subprocess.Popen(['flatpak','run','com.google.Chrome','--user-data-dir='+str(profile),'--profile-directory=Default','--no-first-run','--no-default-browser-check','--remote-debugging-port=9238','--window-size=460,240','--app=http://127.0.0.1:6099/oaken-path.html?living-preview&companion&art=18'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,start_new_session=True)
 
 import time
 for _ in range(30):

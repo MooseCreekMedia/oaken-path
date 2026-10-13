@@ -38,3 +38,11 @@ Coordinates: model source uses metres with Blender Z up; exporter converts to gl
 Water shader distinguishes horizontal surfaces by their Y normal: horizontal waves advance along +Z; vertical crests advance in negative Y. Geometry transforms are applied before export. Bounded falling spray and lower-reach mist share the outlet location. These are stylized effects, not fluid simulation or physically traced reflections. Cloud volumes are below/behind the island, depth-tested, and intentionally subdued. No desktop transparency claim is made.
 
 Known art debt: the cottage massing, conifers, small-scale plant density, glass lighting/reflections and character detail remain below the approved P13 image. A passing technical suite does not establish owner art acceptance.
+
+### Living-world art18 (14 October2026)
+
+The editable source now carries the true ground-reaching A-frame, glazed gables, loft clearance, original packed256px albedo/normal textures, denser bent grass and a calibrated lantern/porch lookdev rig. `outputs/authoring/refine-living-world.py` opens the existing source, applies deterministic original modeling/material refinements, saves editable geometry before batching and exports the GLB. Run on Deck from project root with absolute paths:
+
+`flatpak run org.blender.Blender --background --python "$PWD/outputs/authoring/refine-living-world.py" -- "$PWD"`
+
+Runtime lighting/material calibration and bounded atmospheric/water shaders are in reference-island.js/living-air.js; Blender volumetrics are not magically exported. The private local `living-world-blender-final.png` is lookdev evidence, not a shipped background or authoritative simulation. Cellar/kitchen clearance uses the matching stable home-layout nodes; preserve the coordinate migration on rollback. Original artwork/reference inputs remain private, unmodified and unembedded.

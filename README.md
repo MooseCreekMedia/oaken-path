@@ -99,3 +99,7 @@ This is an honest **frameless opaque fallback**, not compositor transparency. Ex
 ## Physical TCL review
 
 Desktop **Oaken Path — Show on TCL** puts the same companion/save on the EDID-identified connected TCL. **Oaken Path — Return to Mini** restores a small draggable window safely on the physical Deck screen. Both actions are also under the Companion petal. No second simulation, native6090 change or projector work. See [TCL review evidence and recovery](docs/TCL-TV-REVIEW-2026-10-13.md).
+
+## Blender-led living-world art review — 14 October
+
+The existing6099 companion now uses a ground-reaching glazed A-frame, clarified cellar/kitchen circulation, original painted/normal-mapped surfaces, denser wind-driven grass, warm contact lighting and soft lit atmosphere/water reflections. Native6090 is unchanged. **Show on TCL / Return to Mini** remain the two desktop actions. See [art release/evidence/recovery](docs/LIVING-WORLD-ART-RELEASE-2026-10-14.md). Source checkpoint: `art-quality-baseline-20261013` at290dfce. Artistic fidelity is still partial; await owner review.

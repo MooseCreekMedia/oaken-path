@@ -66,3 +66,7 @@ Review work stays on `codex/reference-p13`; live P1.2 deployment/Profile1 were n
 ## TCL review checkpoint
 
 `tcl-tv-baseline-20261013` =37d2927. Private `work/tcl-tv-preservation/` contains current native/preview storage and companion/config source checkpoints. Use **Oaken Path — Return to Mini** to recover window visibility on physical eDP-1, including when TCL is unplugged. `tv-mode.json` under the private companion state directory separates TV placement from the mini. Revert reviewed source only as a new commit if needed; do not import old saves, rewrite profiles or change streaming/display settings. See TCL-TV-REVIEW-2026-10-13.md.
+
+## Living-world art checkpoint — 14 October2026
+
+`art-quality-baseline-20261013` =290dfce; private `work/art-quality-preservation/` holds original source/Blender, native deployment/profile and settings, native logical exports and preview snapshots. Native6090 was never redeployed. The new kitchen node moved from z=-1.05 to-.3; forward loading accepts/corrects the exact old coordinate inside the original owner. **Full rollback must first pause/save the current6099 owner and normalize only that exact kitchen path/position back**, not import old inventory or raw databases. Follow LIVING-WORLD-ART-RELEASE-2026-10-14.md, restore the prior pause flag after cache-refresh, and verify protected state. Source checkpoint alone is not a runtime backup.

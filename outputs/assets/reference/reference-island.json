@@ -1,5 +1,5 @@
 {
-  "version": 17,
+  "version": 18,
   "rooms": {
     "foyer": {
       "floor": 0.78,
@@ -79,7 +79,7 @@
       "kitchen": [
         -2.65,
         0.78,
-        -1.05
+        -0.3
       ],
       "plants": [
         -0.25,
@@ -415,20 +415,27 @@
   ],
   "files": {
     "reference-island.blend": {
-      "bytes": 4129345,
-      "sha256": "bea290d8fe440821a5fa20a3cd68730ca4149b1e4168ea324ba7e27da39e0e50"
+      "bytes": 6744392,
+      "sha256": "05c76f0fa24ff825f185406c5a7b1c9777609b2492246e3ee1abbff63a43a1eb"
     },
     "reference-island.glb": {
-      "bytes": 12263076,
-      "sha256": "3bd527a73c4bd8fef00f80ab89016f67cb9b6f8edcf279818892620df00a4479"
-    },
-    "reference-island-blender.png": {
-      "bytes": 817079,
-      "sha256": "13fbc66830deca93c4f2f01f873275a2c72a875f71325cc853343dcc56b8ea37"
+      "bytes": 13493444,
+      "sha256": "c390eaf8b310ab147f36a9ecc04264f6c3ea25dbe65c37ebb0218fb32caac5c0"
     },
     "traveler-coat.glb": {
       "bytes": 72604,
       "sha256": "8e6ef09891602a479cd18c03e13531f93669fbb351032869483785d4903ad725"
     }
+  },
+  "livingArt": {
+    "aFrame": {
+      "eaves": 0.65,
+      "ridge": 7.25,
+      "halfWidth": 3.65
+    },
+    "textures": "original baked256px albedo+normal",
+    "cellar": "existing nav stairs, open side inspection",
+    "path": "actual camp/porch/pond/dock routes",
+    "lookdev": "living-world-blender-final.png (private local render, not shipped)"
   }
 }

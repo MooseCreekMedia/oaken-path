@@ -142,3 +142,5 @@
 !/outputs/companion-view.js
 !/outputs/companion-view.css
 !/outputs/companion-desktop.py
+
+!/outputs/show-companion.py

@@ -62,3 +62,7 @@ Review work stays on `codex/reference-p13`; live P1.2 deployment/Profile1 were n
 ## Companion miniature checkpoint — 13 October 2026
 
 `companion-miniature-baseline-20261013` = `9cb9b45`. Native6090/Profile1 was not deployed or reset. Private `work/companion-miniature-preservation` holds hashed deployed source, validated logical native and preview save backups, best-effort hot profile copies and integration settings (0700/0600). Review the companion release for exact checks. Revert only presentation/helper source as a new commit; never import old saves for a visual rollback. The optional helper is `oaken-companion-desktop.service`, port6107, private geometry at `~/.local/state/oaken-companion`. Its stop does not stop the game; the existing preview shortcut starts it again and restores the existing single window. Ordinary native/projector services need no restart. Classic 6099 presentation is obtained by removing the companion query in the same page, never opening a second writer.
+
+## TCL review checkpoint
+
+`tcl-tv-baseline-20261013` =37d2927. Private `work/tcl-tv-preservation/` contains current native/preview storage and companion/config source checkpoints. Use **Oaken Path — Return to Mini** to recover window visibility on physical eDP-1, including when TCL is unplugged. `tv-mode.json` under the private companion state directory separates TV placement from the mini. Revert reviewed source only as a new commit if needed; do not import old saves, rewrite profiles or change streaming/display settings. See TCL-TV-REVIEW-2026-10-13.md.

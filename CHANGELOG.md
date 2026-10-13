@@ -91,3 +91,7 @@ Corrected vertical waterfall phase direction, lower-reach spray/mist, and far-LO
 ## 2026-10-13 — Companion miniature presentation
 
 Quiet optional world-first preview, four animated action petals, temporary non-pausing menus, wider whole-world framing and preserved house silhouette. Scoped KDE helper adds movable/resizable frameless presentation, pin/hide/restore and private geometry memory. Native source/profile and projector settings unchanged. True desktop alpha remains blocked; premium art is partial. See companion release for measured tests and private recovery paths.
+
+## 2026-10-13 — Physical TCL review
+
+EDID-verified Show on TCL ↔ Return to Mini for the same living companion, private mini-placement preservation, real1080p rendering and scaled interaction-only TV controls. Tested actual30s gameplay and roundtrip; native/profile and projector preserved. See TCL release for evidence and limitations.

@@ -95,3 +95,7 @@ P1.4 remains a **partial, undeployed art review branch**, not an exact reference
 Use the existing **Oaken Path Living Preview** desktop shortcut. It restores the single isolated 6099 preview; native Profile1/6090 is unchanged. Click the world for four petals, drag to orbit and scroll to zoom. Companion → Move/Resize invokes KDE placement; move the pointer then click. Pin, size, Hide and scene Recenter are there too. The shortcut restores a hidden companion. Position/size/pin are private under `~/.local/state/oaken-companion/`, sampled every15s.
 
 This is an honest **frameless opaque fallback**, not compositor transparency. Existing activities and saves are reused. Hidden/minimized Chrome can throttle/pause activity. See [the companion release](docs/COMPANION-MINIATURE-RELEASE-2026-10-13.md) for evidence, limits and recovery. Do not open a duplicate simulator or import a test save.
+
+## Physical TCL review
+
+Desktop **Oaken Path — Show on TCL** puts the same companion/save on the EDID-identified connected TCL. **Oaken Path — Return to Mini** restores a small draggable window safely on the physical Deck screen. Both actions are also under the Companion petal. No second simulation, native6090 change or projector work. See [TCL review evidence and recovery](docs/TCL-TV-REVIEW-2026-10-13.md).
